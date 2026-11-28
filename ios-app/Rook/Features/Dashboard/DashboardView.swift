@@ -116,8 +116,8 @@ struct DashboardView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 StatsRow(stats: model.stats, steps: steps.state)
-                if !model.personalRecords.isEmpty {
-                    PersonalRecordsCard(records: model.personalRecords)
+                if model.hasAnyPersonalRecords {
+                    PersonalRecordsCard(model: model)
                 }
                 WeekStrip(days: model.currentWeek)
                     .accessibilityIdentifier("dashboard.week")
@@ -233,13 +233,28 @@ private struct StatsRow: View {
 }
 
 private struct PersonalRecordsCard: View {
-    let records: [DashboardModel.PersonalRecord]
+    @Bindable var model: DashboardModel
 
     var body: some View {
+        let records = model.personalRecords
         VStack(alignment: .leading, spacing: Theme.Spacing.s) {
             Label("Personal Records", systemImage: "trophy.fill")
                 .font(.headline)
                 .labelStyle(TintedIconLabelStyle(tint: Color(hex: 0xFBBF24)))
+            Picker("Range", selection: $model.recordRange.animation(.smooth(duration: 0.35))) {
+                ForEach(DashboardModel.recordRanges) { range in
+                    Text(range.title).tag(range)
+                }
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("dashboard.records.range")
+            if records.isEmpty {
+                Text("No weighted lifts \(model.recordRange.phrase).")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.vertical, 6)
+            }
             ForEach(records) { record in
                 NavigationLink(value: AppRoute.exerciseTrend(id: record.id, name: record.exerciseName)) {
                     HStack {

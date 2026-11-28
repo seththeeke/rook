@@ -136,9 +136,60 @@ struct DashboardModelTests {
         ]
         let model = makeModel()
         await model.load()
+        model.recordRange = .allTime
         #expect(model.personalRecords.map(\.id) == ["dead", "squat", "curl"])
         #expect(model.personalRecords[0].unit == .kg)
         #expect(model.personalRecords[2].unit == .lbs) // falls back to the profile unit
+    }
+
+    @Test func personalRecordsDefaultToThePast30Days() async {
+        func lift(_ id: String, _ weight: Double, _ unit: WeightUnit = .lbs, skipped: Bool = false) -> WorkoutExercise {
+            WorkoutExercise(exerciseId: id, exerciseName: id.capitalized, modality: .setsReps, sets: 3, reps: 5, weight: weight, weightUnit: unit, skipped: skipped)
+        }
+        api.exerciseMetrics = [
+            ExerciseMetricsSummary(exerciseId: "squat", exerciseName: "Squat", totalSessions: 9, maxWeight: 315, maxWeightUnit: .lbs),
+            ExerciseMetricsSummary(exerciseId: "dead", exerciseName: "Deadlift", totalSessions: 4, maxWeight: 405, maxWeightUnit: .lbs),
+            ExerciseMetricsSummary(exerciseId: "press", exerciseName: "Press", totalSessions: 2, maxWeight: 100, maxWeightUnit: .lbs),
+        ]
+        api.workoutPages = [nil: WorkoutListPage(items: [
+            .completed("a", completedAt: daysAgo(2), exercises: [lift("squat", 225), lift("squat", 245), lift("press", 300, skipped: true)]),
+            .completed("b", completedAt: daysAgo(20), exercises: [lift("squat", 235), lift("dead", 140, .kg)]), // 140 kg ≈ 309 lbs
+            .completed("c", completedAt: daysAgo(60), exercises: [lift("squat", 275), lift("press", 95)]),
+            .completed("d", completedAt: daysAgo(120), exercises: [lift("dead", 405)]),
+        ], nextToken: nil)]
+        let model = makeModel()
+        await model.load()
+
+        #expect(model.recordRange == .days30)
+        let last30 = model.personalRecords
+        #expect(last30.map(\.id) == ["dead", "squat"]) // skipped press is ignored
+        #expect(last30[0].weight == 140 && last30[0].unit == .kg)
+        #expect(last30[1].weight == 245 && last30[1].sessions == 2)
+
+        model.recordRange = .days90
+        #expect(model.personalRecords.map(\.id) == ["dead", "squat", "press"])
+        #expect(model.personalRecords[1].weight == 275 && model.personalRecords[1].sessions == 3)
+
+        model.recordRange = .allTime
+        #expect(model.personalRecords.map { $0.weight } == [405, 315, 100])
+        #expect(model.personalRecords[0].sessions == 4)
+    }
+
+    @Test func windowedRecordsUseSummarySessionsAndStayVisibleWhenEmpty() async {
+        api.exerciseMetrics = [
+            ExerciseMetricsSummary(
+                exerciseId: "row", exerciseName: "Row", totalSessions: 3, maxWeight: 150, maxWeightUnit: .lbs,
+                recentSessions: [RecentSession(completedAt: daysAgo(80), weight: 140), RecentSession(completedAt: daysAgo(45), weight: 150)]
+            ),
+        ]
+        let model = makeModel()
+        await model.load()
+        #expect(model.hasAnyPersonalRecords)
+        #expect(model.personalRecords.isEmpty) // nothing in the past 30 days
+        model.recordRange = .days90
+        #expect(model.personalRecords.map(\.weight) == [150])
+        #expect(model.personalRecords.first?.sessions == 2)
+        #expect(model.personalRecords.first?.trend == [140, 150])
     }
 
     @Test func weekStripRunsMondayToSundayAndMarksToday() async {

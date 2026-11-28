@@ -35,6 +35,11 @@ public final class DashboardModel {
         public var exerciseName: String
         public var weight: Double
         public var unit: WeightUnit
+    /// The Personal Records card's filter. Defaults to the past 30 days.
+    public var recordRange: TrendRange = .days30
+    /// The filters the Personal Records card offers.
+    public static let recordRanges: [TrendRange] = [.days30, .days90, .allTime]
+        /// Sessions in the selected range (all sessions for All Time).
         public var sessions: Int
         /// The last (up to 10) sessions' values, oldest first, in `unit` (the row's sparkline).
         public var trend: [Double] = []
@@ -59,6 +64,10 @@ public final class DashboardModel {
     public private(set) var completedWorkouts: [WorkoutInstance] = []
 
     public var unit: WeightUnit
+    /// The Personal Records card's filter. Defaults to the past 30 days.
+    public var recordRange: TrendRange = .days30
+    /// The filters the Personal Records card offers.
+    public static let recordRanges: [TrendRange] = [.days30, .days90, .allTime]
 
     private let api: RookAPI
     private let clock: Clock
@@ -109,7 +118,8 @@ public final class DashboardModel {
         refreshError = nil
         defer { isRefreshing = false }
         do {
-            let cutoff = thirtyDaysAgo
+            // 90 days back covers both the 30-day stats and the 90-day Personal Records filter.
+            let cutoff = clock.now().addingTimeInterval(-90 * 86_400)
             async let metrics = api.fetchGlobalMetrics()
             async let perExercise = api.fetchExerciseMetrics()
             async let history = Self.loadRecentHistory(api: api, cutoff: cutoff)
@@ -151,8 +161,21 @@ public final class DashboardModel {
         return Stats(workoutsLast30Days: recent.count - saunas, saunaSessionsLast30Days: saunas)
     }
 
-    /// Top five lifts by max weight. Mixed units are compared fairly by converting to pounds.
+    /// Top five lifts by max weight in `recordRange`. Mixed units are compared fairly by converting to pounds.
     public var personalRecords: [PersonalRecord] {
+        personalRecords(in: recordRange)
+    }
+
+    /// True when the account has any weighted lift, so the card stays visible (with its filter) even
+    /// when the selected range has no records.
+    public var hasAnyPersonalRecords: Bool { exerciseMetrics.contains { $0.maxWeight > 0 } }
+
+    public func personalRecords(in range: TrendRange) -> [PersonalRecord] {
+        guard let start = range.start(now: clock.now(), calendar: calendar) else { return allTimeRecords }
+        return windowedRecords(since: start)
+    }
+
+    private var allTimeRecords: [PersonalRecord] {
         exerciseMetrics
             .filter { $0.maxWeight > 0 }
             .sorted { Self.pounds($0.maxWeight, $0.maxWeightUnit) > Self.pounds($1.maxWeight, $1.maxWeightUnit) }
@@ -163,6 +186,54 @@ public final class DashboardModel {
                     id: $0.exerciseId, exerciseName: $0.exerciseName, weight: $0.maxWeight,
                     unit: recordUnit, sessions: $0.totalSessions,
                     trend: Self.sparkline($0, unit: recordUnit)
+                )
+            }
+    }
+
+    /// Heaviest session per lift since `start`, from the loaded workouts (one session per exercise per
+    /// workout, heaviest entry wins, skipped ones ignored: the same rule the backend's session history uses)
+    /// plus each summary's recent sessions, in case paging stopped before `start`.
+    private func windowedRecords(since start: Date) -> [PersonalRecord] {
+        struct Best { var name: String; var weight: Double; var unit: WeightUnit; var sessions: Set<Date> }
+        var best: [String: Best] = [:]
+        func add(_ id: String, _ name: String, _ weight: Double, _ unit: WeightUnit, _ at: Date) {
+            guard weight > 0, at >= start else { return }
+            var entry = best[id] ?? Best(name: name, weight: weight, unit: unit, sessions: [])
+            if Self.pounds(weight, unit) > Self.pounds(entry.weight, entry.unit) {
+                entry.weight = weight
+                entry.unit = unit
+            }
+            entry.sessions.insert(at)
+            best[id] = entry
+        }
+        for workout in completedWorkouts {
+            guard let completedAt = workout.completedAt else { continue }
+            var heaviest: [String: WorkoutExercise] = [:]
+            for exercise in workout.exercises where !exercise.skipped {
+                if let existing = heaviest[exercise.exerciseId], (existing.weight ?? 0) >= (exercise.weight ?? 0) { continue }
+                heaviest[exercise.exerciseId] = exercise
+            }
+            for exercise in heaviest.values {
+                add(exercise.exerciseId, exercise.exerciseName, exercise.weight ?? 0, exercise.weightUnit ?? unit, completedAt)
+            }
+        }
+        let summaries = Dictionary(exerciseMetrics.map { ($0.exerciseId, $0) }, uniquingKeysWith: { first, _ in first })
+        for summary in exerciseMetrics {
+            for session in summary.recentSessions {
+                add(summary.exerciseId, summary.exerciseName, session.weight, session.weightUnit ?? summary.maxWeightUnit ?? unit, session.completedAt)
+            }
+        }
+        return best
+            .sorted { lhs, rhs in
+                let (l, r) = (Self.pounds(lhs.value.weight, lhs.value.unit), Self.pounds(rhs.value.weight, rhs.value.unit))
+                return l != r ? l > r : lhs.value.name < rhs.value.name
+            }
+            .prefix(5)
+            .map { id, entry in
+                PersonalRecord(
+                    id: id, exerciseName: summaries[id]?.exerciseName ?? entry.name, weight: entry.weight,
+                    unit: entry.unit, sessions: entry.sessions.count,
+                    trend: summaries[id].map { Self.sparkline($0, unit: entry.unit) } ?? []
                 )
             }
     }

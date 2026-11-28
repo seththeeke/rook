@@ -120,7 +120,7 @@ export function Footer() {
             {[
               ['How it works', '/#how-it-works'],
               ['Live Activity', '/#live-activity'],
-              ['Features', '/#features'],
+              ['Analytics', '/#analytics'],
               ['Widgets', '/#widgets'],
             ].map(([label, href]) => (
               <li key={href}>

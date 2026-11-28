@@ -1,10 +1,8 @@
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { Dumbbell, Flame, Trophy } from 'lucide-react';
+import { Flame, Trophy } from 'lucide-react';
 import { PulseCanvas } from './PulseCanvas';
-import { EarlyAccessButton, Phone } from '../site/ui';
-import { DashboardScreen } from '../site/screens';
-import { formatClock, useReducedMotion, useWorkoutClock } from '../site/hooks';
+import { EarlyAccessButton, ScreenPhone } from '../site/ui';
 
 const HEADLINE = [['Build', 'it.'], ['Start', 'it.'], ['Log', 'every', 'rep.']];
 const WORD_DELAY_MS = 90;
@@ -36,19 +34,6 @@ function KineticHeadline() {
         </span>
       ))}
     </h1>
-  );
-}
-
-function FloatingIsland() {
-  const reduced = useReducedMotion();
-  const seconds = useWorkoutClock(18 * 60 + 4, reduced);
-  return (
-    <div className="flex items-center gap-6 rounded-full bg-black px-4 py-2.5 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.9)] ring-1 ring-white/10">
-      <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/30">
-        <Dumbbell className="h-3 w-3 text-primary-light" />
-      </span>
-      <span className="font-mono text-sm font-medium tabular-nums text-primary-light">{formatClock(seconds)}</span>
-    </div>
   );
 }
 
@@ -108,19 +93,14 @@ export function Hero() {
           transition={{ duration: 1.1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <div aria-hidden className="absolute -inset-10 rounded-full bg-primary/25 blur-[90px]" />
-          <div className="absolute -top-7 left-1/2 z-30 -translate-x-1/2">
-            <FloatingIsland />
-          </div>
           <div className="animate-[rk-float_7s_ease-in-out_infinite]">
-            <Phone>
-              <DashboardScreen />
-            </Phone>
+            <ScreenPhone src="/app/dashboard.jpg" alt="The Rook dashboard: 6-day streak, 20 workouts this month, steps and personal records" eager />
           </div>
           <Chip className="-left-24 top-28 animate-[rk-float_6s_ease-in-out_infinite]">
-            <Flame className="h-4 w-4 text-heat" /> 12-day streak
+            <Flame className="h-4 w-4 text-heat" /> 6-day streak
           </Chip>
           <Chip className="-right-24 bottom-10 animate-[rk-float_8s_ease-in-out_infinite_1s]">
-            <Trophy className="h-4 w-4 text-gold" /> New PR · 225 lb
+            <Trophy className="h-4 w-4 text-gold" /> New PR · Deadlift
           </Chip>
         </motion.div>
       </div>

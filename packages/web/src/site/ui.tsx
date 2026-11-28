@@ -76,3 +76,52 @@ export function Phone({ children, className = '' }: { children: ReactNode; class
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <div className={`rounded-2xl border border-white/[0.07] bg-rook-surface p-4 ${className}`}>{children}</div>;
 }
+
+/** Where a tap lands on a screenshot, as fractions of its width and height. */
+export type TapPoint = { x: number; y: number };
+
+/**
+ * An iPhone frame around a real app screenshot (captured from the iOS app in demo mode; see
+ * packages/web/scripts/import-app-screens.py). Simulator captures have no camera cutout, so the frame
+ * draws the Dynamic Island. `tap` shows a pulsing touch where the next tap lands.
+ */
+export function ScreenPhone({
+  src,
+  alt,
+  tap,
+  className = '',
+  eager = false,
+}: {
+  src: string;
+  alt: string;
+  tap?: TapPoint;
+  className?: string;
+  eager?: boolean;
+}) {
+  return (
+    <div
+      className={`relative mx-auto w-[300px] rounded-[3rem] border border-white/15 bg-gradient-to-b from-[#2a2a33] to-[#121218] p-[9px] shadow-[0_40px_120px_-20px_rgba(124,92,250,0.45)] ${className}`}
+    >
+      <div className="relative aspect-[1320/2868] overflow-hidden rounded-[2.5rem] bg-black">
+        <img
+          src={src}
+          alt={alt}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div aria-hidden className="absolute left-1/2 top-[1.15%] h-[4%] w-[29%] -translate-x-1/2 rounded-full bg-black" />
+        {tap && (
+          <span
+            aria-hidden
+            className="pointer-events-none absolute h-12 w-12 -translate-x-1/2 -translate-y-1/2"
+            style={{ left: `${tap.x * 100}%`, top: `${tap.y * 100}%` }}
+          >
+            <span className="absolute inset-0 animate-[rk-ping_1.4s_ease-out_infinite] rounded-full bg-white/40" />
+            <span className="absolute inset-3 rounded-full border-2 border-white/90 bg-white/30 shadow-[0_0_20px_rgba(255,255,255,0.6)]" />
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}

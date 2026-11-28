@@ -4,7 +4,7 @@ import { EarlyAccessButton } from '../site/ui';
 const NAV = [
   { label: 'How it works', href: '/#how-it-works' },
   { label: 'Live Activity', href: '/#live-activity' },
-  { label: 'Features', href: '/#features' },
+  { label: 'Analytics', href: '/#analytics' },
   { label: 'FAQ', href: '/#faq' },
 ];
 

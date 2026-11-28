@@ -1,9 +1,8 @@
 import { Header } from './sections/Header';
 import { Hero } from './sections/Hero';
-import { LiftMarquee, StatsBand } from './sections/Marquee';
 import { HowItWorks } from './sections/HowItWorks';
+import { Analytics } from './sections/Analytics';
 import { LiveActivity } from './sections/LiveActivity';
-import { Features } from './sections/Features';
 import { Widgets } from './sections/Widgets';
 import { Faq, FinalCta, Footer } from './sections/Closing';
 
@@ -18,11 +17,9 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <LiftMarquee />
-        <StatsBand />
         <HowItWorks />
+        <Analytics />
         <LiveActivity />
-        <Features />
         <Widgets />
         <Faq />
         <FinalCta />

@@ -13,6 +13,8 @@ public final class AppModel {
         case launching
         case signedOut
         case loadingProfile
+        /// Signed in, but the current Terms of Use haven't been accepted yet (comes before onboarding).
+        case termsRequired(UserProfile)
         case onboarding(UserProfile)
         case ready(UserProfile)
         case failed(String)
@@ -24,6 +26,8 @@ public final class AppModel {
     public private(set) var unlockError: String?
     /// Shown on the sign-in screen after an involuntary sign-out.
     public private(set) var signOutNotice: String?
+    public private(set) var isAcceptingTerms = false
+    public private(set) var termsError: String?
 
     public let auth: AuthService
     public let api: RookAPI
@@ -53,7 +57,7 @@ public final class AppModel {
 
     public var profile: UserProfile? {
         switch phase {
-        case .ready(let p), .onboarding(let p): p
+        case .ready(let p), .onboarding(let p), .termsRequired(let p): p
         default: nil
         }
     }
@@ -77,8 +81,7 @@ public final class AppModel {
     public func loadProfile() async {
         phase = .loadingProfile
         do {
-            let profile = try await api.fetchProfile()
-            phase = profile.needsOnboarding ? .onboarding(profile) : .ready(profile)
+            route(try await api.fetchProfile())
         } catch {
             if isSessionExpired(error) {
                 await signOut(notice: AuthNotice.sessionExpired)
@@ -87,6 +90,28 @@ public final class AppModel {
             } else {
                 phase = .failed(userMessage(for: error))
             }
+        }
+    }
+
+    private func route(_ profile: UserProfile) {
+        if profile.needsTermsAcceptance {
+            phase = .termsRequired(profile)
+        } else {
+            phase = profile.needsOnboarding ? .onboarding(profile) : .ready(profile)
+        }
+    }
+
+    /// Records acceptance of the current Terms on the server, then continues to onboarding or the app.
+    public func acceptTerms() async {
+        guard case .termsRequired = phase, !isAcceptingTerms else { return }
+        isAcceptingTerms = true
+        termsError = nil
+        defer { isAcceptingTerms = false }
+        do {
+            route(try await api.updateProfile(UserProfileUpdate(acceptTermsVersion: LegalDocuments.termsVersion)))
+        } catch {
+            if isSessionExpired(error) { await signOut(notice: AuthNotice.sessionExpired); return }
+            termsError = "Couldn't save your agreement. \(userMessage(for: error))"
         }
     }
 
@@ -110,6 +135,7 @@ public final class AppModel {
         await onSignedOut?()
         isLocked = false
         unlockError = nil
+        termsError = nil
         signOutNotice = notice
         phase = .signedOut
     }

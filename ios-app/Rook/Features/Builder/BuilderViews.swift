@@ -10,6 +10,7 @@ enum BuilderStep: Hashable {
 /// Full-screen flow: New workout → AI / Manual / Past workout → Review → Start.
 struct BuilderFlowView: View {
     @State private var model: BuilderModel
+    @State private var aiConsent: AIConsentModel
     @State private var path: [BuilderStep] = []
     let makeHistory: () -> HistoryModel
     let onStarted: (WorkoutInstance) async -> Void
@@ -19,11 +20,13 @@ struct BuilderFlowView: View {
 
     init(
         model: BuilderModel,
+        aiConsent: AIConsentModel,
         makeHistory: @escaping () -> HistoryModel,
         onStarted: @escaping (WorkoutInstance) async -> Void,
         onSaunaLogged: @escaping (WorkoutInstance) -> Void
     ) {
         _model = State(initialValue: model)
+        _aiConsent = State(initialValue: aiConsent)
         self.makeHistory = makeHistory
         self.onStarted = onStarted
         self.onSaunaLogged = onSaunaLogged
@@ -40,7 +43,20 @@ struct BuilderFlowView: View {
                 .navigationDestination(for: BuilderStep.self) { step in
                     switch step {
                     case .ai:
-                        AIWorkoutView(model: model) { path.append(.review) }
+                        if aiConsent.isGranted {
+                            AIWorkoutView(model: model) { path.append(.review) }
+                        } else {
+                            AIConsentGateView(
+                                consent: aiConsent,
+                                onAllowed: { model.aiAllowed = true },
+                                onBuildManually: {
+                                    path.removeLast()
+                                    path.append(.manual)
+                                }
+                            )
+                            .navigationTitle("AI Workout")
+                            .navigationBarTitleDisplayMode(.inline)
+                        }
                     case .manual:
                         SelectExercisesView(model: model) { path.append(.review) }
                     case .pastWorkout:
@@ -344,6 +360,9 @@ private struct AIWorkoutView: View {
                         .font(.subheadline)
                         .foregroundStyle(Theme.danger)
                 }
+
+                AIReviewNotice()
+                    .padding(.top, Theme.Spacing.s)
             }
             .padding(Theme.Spacing.m)
         }
@@ -467,6 +486,9 @@ private struct ReviewWorkoutView: View {
                     Label(prompt, systemImage: "sparkles")
                         .font(.subheadline)
                         .foregroundStyle(Theme.textSecondary)
+                }
+                if model.source == .aiGenerated {
+                    AIReviewNotice()
                 }
             }
             .rookRow()

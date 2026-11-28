@@ -12,6 +12,12 @@ public struct UserProfile: Codable, Equatable, Sendable {
     public var defaultGymId: String?
     public var onboardingCompletedAt: Date?
     public var createdAt: Date?
+    /// The Terms of Use version the user last accepted (`LegalDocuments.termsVersion`), and when.
+    public var termsAcceptedVersion: String?
+    public var termsAcceptedAt: Date?
+    /// The user's choice about sharing data with the AI provider; nil until they've been asked.
+    public var aiConsentGranted: Bool?
+    public var aiConsentUpdatedAt: Date?
 
     public init(
         userId: String,
@@ -23,7 +29,11 @@ public struct UserProfile: Codable, Equatable, Sendable {
         weightUnit: WeightUnit? = nil,
         defaultGymId: String? = nil,
         onboardingCompletedAt: Date? = nil,
-        createdAt: Date? = nil
+        createdAt: Date? = nil,
+        termsAcceptedVersion: String? = nil,
+        termsAcceptedAt: Date? = nil,
+        aiConsentGranted: Bool? = nil,
+        aiConsentUpdatedAt: Date? = nil
     ) {
         self.userId = userId
         self.email = email
@@ -35,6 +45,10 @@ public struct UserProfile: Codable, Equatable, Sendable {
         self.defaultGymId = defaultGymId
         self.onboardingCompletedAt = onboardingCompletedAt
         self.createdAt = createdAt
+        self.termsAcceptedVersion = termsAcceptedVersion
+        self.termsAcceptedAt = termsAcceptedAt
+        self.aiConsentGranted = aiConsentGranted
+        self.aiConsentUpdatedAt = aiConsentUpdatedAt
     }
 
     /// The unit the user logs in. The server defaults new profiles to LBS.
@@ -47,6 +61,34 @@ public struct UserProfile: Codable, Equatable, Sendable {
     }
 
     public var needsOnboarding: Bool { onboardingCompletedAt == nil }
+
+    /// True until the user has accepted the current Terms of Use.
+    public var needsTermsAcceptance: Bool { termsAcceptedVersion != LegalDocuments.termsVersion }
+
+    public var aiConsent: AIConsent {
+        switch aiConsentGranted {
+        case .none: .notAsked
+        case .some(true): .granted
+        case .some(false): .withdrawn
+        }
+    }
+}
+
+/// Whether the user lets Rook send their data to the AI provider (App Review Guideline 5.1.2(i)).
+public enum AIConsent: Equatable, Sendable {
+    case notAsked, granted, withdrawn
+}
+
+/// The legal documents the app links to and asks users to accept. They're published on the marketing site
+/// (`packages/web/src/pages`).
+public enum LegalDocuments {
+    /// Must match `TERMS_VERSION` in `packages/web/src/site/config.ts`. Changing it makes every user accept
+    /// the Terms again on their next launch.
+    public static let termsVersion = "2026-11-28"
+    public static let termsURL = URL(string: "https://rookjournal.com/terms")!
+    public static let privacyURL = URL(string: "https://rookjournal.com/policy")!
+    public static let privacyAIURL = URL(string: "https://rookjournal.com/policy#ai")!
+    public static let supportURL = URL(string: "https://rookjournal.com/support")!
 }
 
 /// Fields accepted by `PATCH /users/me` that Rook writes. `nil` fields are omitted from the body.
@@ -54,11 +96,23 @@ public struct UserProfileUpdate: Encodable, Equatable, Sendable {
     public var weightUnit: WeightUnit?
     public var defaultGymId: String?
     public var onboardingCompletedAt: Date?
+    /// Records acceptance of this Terms version (the server stamps the time).
+    public var acceptTermsVersion: String?
+    /// Grants or withdraws AI data sharing (the server stamps the time).
+    public var aiDataConsent: Bool?
 
-    public init(weightUnit: WeightUnit? = nil, defaultGymId: String? = nil, onboardingCompletedAt: Date? = nil) {
+    public init(
+        weightUnit: WeightUnit? = nil,
+        defaultGymId: String? = nil,
+        onboardingCompletedAt: Date? = nil,
+        acceptTermsVersion: String? = nil,
+        aiDataConsent: Bool? = nil
+    ) {
         self.weightUnit = weightUnit
         self.defaultGymId = defaultGymId
         self.onboardingCompletedAt = onboardingCompletedAt
+        self.acceptTermsVersion = acceptTermsVersion
+        self.aiDataConsent = aiDataConsent
     }
 }
 

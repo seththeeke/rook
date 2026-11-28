@@ -4,13 +4,15 @@ import SwiftUI
 
 struct SettingsView: View {
     @State private var model: SettingsModel
+    @State private var aiConsent: AIConsentModel
     @State private var confirmingSignOut = false
     @State private var showingDelete = false
 
     let onSignOut: () async -> Void
 
-    init(model: SettingsModel, onSignOut: @escaping () async -> Void) {
+    init(model: SettingsModel, aiConsent: AIConsentModel, onSignOut: @escaping () async -> Void) {
         _model = State(initialValue: model)
+        _aiConsent = State(initialValue: aiConsent)
         self.onSignOut = onSignOut
     }
 
@@ -39,6 +41,26 @@ struct SettingsView: View {
                 Text("Workouts")
             } footer: {
                 Text("Used when logging weights and generating workouts.")
+            }
+
+            Section {
+                Toggle(isOn: Binding(
+                    get: { aiConsent.isGranted },
+                    set: { granted in Task { await aiConsent.set(granted) } }
+                )) {
+                    Label("AI Workout Builder", systemImage: "sparkles")
+                }
+                .tint(Theme.primary)
+                .disabled(aiConsent.isSaving)
+                .accessibilityIdentifier("settings.aiConsent")
+                .rookRow()
+                if let error = aiConsent.errorMessage {
+                    Text(error).font(.footnote).foregroundStyle(Theme.danger).rookRow()
+                }
+            } header: {
+                Text("AI")
+            } footer: {
+                Text("When on, Rook sends your request, gym equipment, goals and recent workouts to Amazon Bedrock to build workouts. When off, nothing is shared and the AI builder is unavailable.")
             }
 
             if let biometry = model.biometry {
@@ -71,6 +93,17 @@ struct SettingsView: View {
             }
 
             Section {
+                Link(destination: LegalDocuments.supportURL) { legalRow("Support", icon: "questionmark.circle") }
+                    .rookRow()
+                Link(destination: LegalDocuments.privacyURL) { legalRow("Privacy Policy", icon: "hand.raised") }
+                    .rookRow()
+                Link(destination: LegalDocuments.termsURL) { legalRow("Terms of Use", icon: "doc.text") }
+                    .rookRow()
+            } header: {
+                Text("Help & Legal")
+            }
+
+            Section {
                 LabeledContent("Version", value: model.appVersion)
                     .rookRow()
             }
@@ -85,6 +118,14 @@ struct SettingsView: View {
             DeleteAccountSheet(model: model)
                 .presentationDetents([.medium])
         }
+    }
+}
+
+private func legalRow(_ title: String, icon: String) -> some View {
+    HStack {
+        Label(title, systemImage: icon).foregroundStyle(Theme.textPrimary)
+        Spacer()
+        Image(systemName: "arrow.up.right").font(.footnote).foregroundStyle(Theme.textSecondary)
     }
 }
 

@@ -126,6 +126,8 @@ public final class BuilderModel {
 
     public let unit: WeightUnit
     public let search: ExerciseSearchModel
+    /// Whether the user allows AI data sharing. Generation and AI replacement refuse to run without it.
+    public var aiAllowed: Bool
 
     public static let quickPrompts = ["Push day", "Pull day", "Leg day", "Full body", "30 min quick"]
 
@@ -140,6 +142,7 @@ public final class BuilderModel {
         api: RookAPI,
         aiStream: AIWorkoutStreaming,
         unit: WeightUnit,
+        aiAllowed: Bool,
         search: ExerciseSearchModel? = nil,
         makeSessionId: @escaping @Sendable () -> String = { UUID().uuidString },
         onSessionExpired: @escaping @MainActor () async -> Void
@@ -147,6 +150,7 @@ public final class BuilderModel {
         self.api = api
         self.aiStream = aiStream
         self.unit = unit
+        self.aiAllowed = aiAllowed
         self.search = search ?? ExerciseSearchModel(api: api)
         self.makeSessionId = makeSessionId
         self.builderSessionId = makeSessionId()
@@ -305,7 +309,7 @@ public final class BuilderModel {
 
     // MARK: - AI
 
-    public var canGenerate: Bool { !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !isGenerating }
+    public var canGenerate: Bool { aiAllowed && !prompt.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !isGenerating }
 
     public func appendQuickPrompt(_ text: String) {
         prompt = prompt.isEmpty ? text : "\(prompt) \(text)"
@@ -343,7 +347,7 @@ public final class BuilderModel {
     }
 
     public var canRegenerate: Bool {
-        source == .aiGenerated && !selectedForRegenerate.isEmpty && !isRegenerating
+        aiAllowed && source == .aiGenerated && !selectedForRegenerate.isEmpty && !isRegenerating
     }
 
     public func toggleRegenerateSelection(_ index: Int) {

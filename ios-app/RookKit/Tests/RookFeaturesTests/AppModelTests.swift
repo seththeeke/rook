@@ -44,6 +44,39 @@ struct AppModelTests {
         #expect(model.phase == .ready(done))
     }
 
+    @Test func termsMustBeAcceptedBeforeOnboarding() async {
+        api.profile.termsAcceptedVersion = nil
+        let model = makeModel()
+        await model.start()
+        guard case .termsRequired = model.phase else { Issue.record("expected termsRequired, got \(model.phase)"); return }
+        #expect(model.profile != nil) // the lock and settings still know who's signed in
+
+        await model.acceptTerms()
+        #expect(api.updates.get().last?.acceptTermsVersion == LegalDocuments.termsVersion)
+        #expect(model.phase == .onboarding(api.profile))
+        #expect(model.termsError == nil)
+    }
+
+    @Test func outdatedTermsVersionIsAskedAgain() async {
+        api.profile.termsAcceptedVersion = "2020-01-01"
+        api.profile.onboardingCompletedAt = Date()
+        let model = makeModel()
+        await model.start()
+        guard case .termsRequired = model.phase else { Issue.record("expected termsRequired"); return }
+        await model.acceptTerms()
+        #expect(model.phase == .ready(api.profile))
+    }
+
+    @Test func failedTermsAcceptanceStaysOnTheTermsScreen() async {
+        api.profile.termsAcceptedVersion = nil
+        let model = makeModel()
+        await model.start()
+        api.fail(.updateProfile, with: APIError.network(.notConnectedToInternet))
+        await model.acceptTerms()
+        guard case .termsRequired = model.phase else { Issue.record("expected termsRequired"); return }
+        #expect(model.termsError?.hasPrefix("Couldn't save your agreement.") == true)
+    }
+
     @Test func expiredSessionSignsOutWithNotice() async {
         api.fail(.profile, with: APIError.unauthorized)
         var cleanedUp = false

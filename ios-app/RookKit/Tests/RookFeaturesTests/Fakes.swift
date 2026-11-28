@@ -62,7 +62,10 @@ final class FakeAPI: RookAPI, @unchecked Sendable {
     let createdGyms = Locked<[CreateGymRequest]>([])
     let exerciseQueries = Locked<[(String?, String?)]>([])
 
-    var profile = UserProfile(userId: "u1", username: "lifter", displayName: "Lee Lifter", weightUnit: .lbs, createdAt: Date(timeIntervalSince1970: 1_772_000_000))
+    var profile = UserProfile(
+        userId: "u1", username: "lifter", displayName: "Lee Lifter", weightUnit: .lbs, createdAt: Date(timeIntervalSince1970: 1_772_000_000),
+        termsAcceptedVersion: LegalDocuments.termsVersion
+    )
     var gyms = GymsListResponse(gyms: [], defaultGymId: nil)
     var global = GlobalMetrics.empty
     var exerciseMetrics: [ExerciseMetricsSummary] = []
@@ -89,6 +92,8 @@ final class FakeAPI: RookAPI, @unchecked Sendable {
         if let unit = update.weightUnit { profile.weightUnit = unit }
         if let gym = update.defaultGymId { profile.defaultGymId = gym }
         if let done = update.onboardingCompletedAt { profile.onboardingCompletedAt = done }
+        if let version = update.acceptTermsVersion { profile.termsAcceptedVersion = version; profile.termsAcceptedAt = Date() }
+        if let consent = update.aiDataConsent { profile.aiConsentGranted = consent; profile.aiConsentUpdatedAt = Date() }
         return profile
     }
     func deleteAccount() async throws { try record(.delete) }

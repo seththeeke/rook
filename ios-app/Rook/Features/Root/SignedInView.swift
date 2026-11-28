@@ -66,8 +66,14 @@ struct SignedInView: View {
         .fullScreenCover(isPresented: $showingBuilder) {
             BuilderFlowView(
                 model: BuilderModel(
-                    api: dependencies.api, aiStream: dependencies.aiStream, unit: profile.preferredUnit
+                    api: dependencies.api, aiStream: dependencies.aiStream, unit: profile.preferredUnit,
+                    aiAllowed: profile.aiConsent == .granted
                 ) { await appModel.sessionExpired() },
+                aiConsent: AIConsentModel(
+                    profile: profile, api: dependencies.api,
+                    onProfileChanged: { appModel.profileDidChange($0) },
+                    onSessionExpired: { await appModel.sessionExpired() }
+                ),
                 makeHistory: { HistoryModel(api: dependencies.api) { await appModel.sessionExpired() } },
                 onStarted: { workout in
                     await controller.begin(with: workout)
@@ -126,6 +132,11 @@ struct SignedInView: View {
                     onProfileChanged: { appModel.profileDidChange($0) },
                     onSessionExpired: { await appModel.sessionExpired() },
                     onAccountDeleted: { await appModel.signOut(notice: AuthNotice.accountDeleted) }
+                ),
+                aiConsent: AIConsentModel(
+                    profile: profile, api: dependencies.api,
+                    onProfileChanged: { appModel.profileDidChange($0) },
+                    onSessionExpired: { await appModel.sessionExpired() }
                 ),
                 onSignOut: { await appModel.signOut() }
             )

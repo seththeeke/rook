@@ -51,13 +51,43 @@ struct BuilderModelTests {
     let ai = FakeAIStream()
     let expired = Locked(0)
 
-    func makeModel(unit: WeightUnit = .lbs) -> BuilderModel {
+    func makeModel(unit: WeightUnit = .lbs, aiAllowed: Bool = true) -> BuilderModel {
         let counter = Locked(0)
         return BuilderModel(
-            api: api, aiStream: ai, unit: unit,
+            api: api, aiStream: ai, unit: unit, aiAllowed: aiAllowed,
             search: ExerciseSearchModel(api: api),
             makeSessionId: { "session-\(counter.mutate { $0 += 1; return $0 })" }
         ) { [expired] in expired.mutate { $0 += 1 } }
+    }
+
+    // MARK: AI consent
+
+    @Test func withoutAIConsentNothingIsGenerated() async {
+        let model = makeModel(aiAllowed: false)
+        model.prompt = "Push day"
+        #expect(!model.canGenerate)
+        #expect(await model.generate() == false)
+        #expect(ai.generated.get().isEmpty)
+    }
+
+    @Test func aiConsentModelSavesAndReportsTheChoice() async {
+        let reported = Locked<[Bool?]>([])
+        let consent = AIConsentModel(profile: api.profile, api: api, onProfileChanged: { profile in reported.mutate { $0.append(profile.aiConsentGranted) } }, onSessionExpired: {})
+        #expect(consent.consent == .notAsked)
+        #expect(await consent.set(true))
+        #expect(consent.isGranted)
+        #expect(await consent.set(false))
+        #expect(consent.consent == .withdrawn)
+        #expect(api.updates.get().map(\.aiDataConsent) == [true, false])
+        #expect(reported.get() == [true, false])
+    }
+
+    @Test func aiConsentFailureKeepsThePreviousChoice() async {
+        let consent = AIConsentModel(profile: api.profile, api: api, onProfileChanged: { _ in }, onSessionExpired: {})
+        api.fail(.updateProfile, with: APIError.network(.notConnectedToInternet))
+        #expect(await consent.set(true) == false)
+        #expect(consent.consent == .notAsked)
+        #expect(consent.errorMessage != nil)
     }
 
     // MARK: Gyms
@@ -381,7 +411,7 @@ struct BuilderQuickStartTests {
     let api = FakeAPI()
 
     func makeModel() -> BuilderModel {
-        BuilderModel(api: api, aiStream: FakeAIStream(), unit: .lbs, search: ExerciseSearchModel(api: api)) {}
+        BuilderModel(api: api, aiStream: FakeAIStream(), unit: .lbs, aiAllowed: true, search: ExerciseSearchModel(api: api)) {}
     }
 
     private func workout(_ id: String, _ exerciseIds: [String], daysAgo: Double) -> WorkoutInstance {

@@ -42,6 +42,8 @@ struct RootView: View {
             AuthView(model: AuthFlowModel(auth: dependencies.auth, notice: appModel.signOutNotice) {
                 await appModel.didSignIn()
             })
+        case .termsRequired(let profile):
+            TermsAcceptanceView(appModel: appModel, isUpdate: profile.termsAcceptedVersion != nil)
         case .onboarding:
             OnboardingView(appModel: appModel, model: OnboardingModel(api: dependencies.api))
         case .ready(let profile):

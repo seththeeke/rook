@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { EarlyAccessButton } from '../site/ui';
 
 const NAV = [
-  { label: 'How it works', href: '#how-it-works' },
-  { label: 'Live Activity', href: '#live-activity' },
-  { label: 'Features', href: '#features' },
-  { label: 'FAQ', href: '#faq' },
+  { label: 'How it works', href: '/#how-it-works' },
+  { label: 'Live Activity', href: '/#live-activity' },
+  { label: 'Features', href: '/#features' },
+  { label: 'FAQ', href: '/#faq' },
 ];
 
 /** Transparent over the hero, frosted once the page scrolls. */
@@ -25,7 +25,7 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
-        <a href="#top" aria-label="Rook home">
+        <a href="/" aria-label="Rook home">
           <img src="/rook-wordmark.png" alt="Rook" className="h-5 w-auto sm:h-6" />
         </a>
         <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">

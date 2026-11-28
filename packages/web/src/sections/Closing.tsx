@@ -107,7 +107,7 @@ export function FinalCta() {
 export function Footer() {
   return (
     <footer className="border-t border-white/[0.06] bg-black/30">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <img src="/rook-wordmark.png" alt="Rook" className="mb-4 h-6 w-auto" />
           <p className="max-w-xs text-sm text-rook-muted">
@@ -118,10 +118,26 @@ export function Footer() {
           <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-rook-faint">Explore</h3>
           <ul className="space-y-2 text-sm">
             {[
-              ['How it works', '#how-it-works'],
-              ['Live Activity', '#live-activity'],
-              ['Features', '#features'],
-              ['Widgets', '#widgets'],
+              ['How it works', '/#how-it-works'],
+              ['Live Activity', '/#live-activity'],
+              ['Features', '/#features'],
+              ['Widgets', '/#widgets'],
+            ].map(([label, href]) => (
+              <li key={href}>
+                <a href={href} className="text-rook-muted transition hover:text-white">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-rook-faint">Help &amp; legal</h3>
+          <ul className="space-y-2 text-sm">
+            {[
+              ['Support', '/support'],
+              ['Privacy Policy', '/policy'],
+              ['Terms of Use', '/terms'],
             ].map(([label, href]) => (
               <li key={href}>
                 <a href={href} className="text-rook-muted transition hover:text-white">

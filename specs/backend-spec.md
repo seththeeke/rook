@@ -729,7 +729,7 @@ export const handler = async (event: PostConfirmationTriggerEvent) => {
 
 **Routes handled:**
 - `GET /users/me`
-- `PATCH /users/me`
+- `PATCH /users/me`: profile fields (`displayName`, `bio`, `weightUnit`, `profilePhoto`, `defaultGymId`, `onboardingCompletedAt`) plus two consent records whose timestamps the server sets: `acceptTermsVersion: string` → `termsAcceptedVersion` + `termsAcceptedAt`, and `aiDataConsent: boolean` → `aiConsentGranted` + `aiConsentUpdatedAt`. All four are returned by `GET /users/me` (see `specs/app-store-readiness.md`).
 - `GET /users/{username}`
 - `GET /users/me/followers`
 - `GET /users/me/following`

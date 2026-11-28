@@ -18,6 +18,10 @@ function toMeProfile(p: UserProfile): Record<string, unknown> {
     defaultPermissionType: p.defaultPermissionType,
     defaultGymId: p.defaultGymId,
     onboardingCompletedAt: p.onboardingCompletedAt,
+    termsAcceptedVersion: p.termsAcceptedVersion,
+    termsAcceptedAt: p.termsAcceptedAt,
+    aiConsentGranted: p.aiConsentGranted,
+    aiConsentUpdatedAt: p.aiConsentUpdatedAt,
     followersCount: p.followersCount,
     followingCount: p.followingCount,
     streakCount: p.streakCount,
@@ -97,6 +101,20 @@ export const handler = async (
       const updates: Record<string, unknown> = {};
       for (const k of allowed) {
         if (body[k] !== undefined) updates[k] = body[k];
+      }
+      // Consent records: the client names what it agreed to; the timestamp is always server time.
+      const now = new Date().toISOString();
+      if (body.acceptTermsVersion !== undefined) {
+        if (typeof body.acceptTermsVersion !== 'string' || !body.acceptTermsVersion.trim()) {
+          return res.badRequest('acceptTermsVersion must be a non-empty string');
+        }
+        updates.termsAcceptedVersion = body.acceptTermsVersion.trim();
+        updates.termsAcceptedAt = now;
+      }
+      if (body.aiDataConsent !== undefined) {
+        if (typeof body.aiDataConsent !== 'boolean') return res.badRequest('aiDataConsent must be a boolean');
+        updates.aiConsentGranted = body.aiDataConsent;
+        updates.aiConsentUpdatedAt = now;
       }
       if (Object.keys(updates).length === 0) {
         const profile = await getProfile(userId);

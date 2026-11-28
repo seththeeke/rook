@@ -36,6 +36,12 @@ export interface UserProfile {
   defaultPermissionType: PermissionType;
   defaultGymId?: string;
   onboardingCompletedAt?: string;
+  /** Version (date string) of the Terms of Use the user last accepted, and when (server time). */
+  termsAcceptedVersion?: string;
+  termsAcceptedAt?: string;
+  /** Whether the user allows their data to be sent to the AI provider (Amazon Bedrock), and when that last changed. */
+  aiConsentGranted?: boolean;
+  aiConsentUpdatedAt?: string;
   createdAt: string;
   followersCount: number;
   followingCount: number;

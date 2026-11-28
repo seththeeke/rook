@@ -11,7 +11,10 @@ struct RookApp: App {
     @State private var toasts = ToastCenter()
 
     init() {
-        let dependencies = AppDependencies.live(configuration: .fromMainBundle())
+        var dependencies = AppDependencies.live(configuration: .fromMainBundle())
+        #if DEBUG
+        if DemoMode.isEnabled { dependencies = .demo(configuration: dependencies.configuration) }
+        #endif
         let appModel = AppModel(
             auth: dependencies.auth,
             api: dependencies.api,

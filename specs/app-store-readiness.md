@@ -1,0 +1,112 @@
+# App Store readiness checklist (Rook iOS)
+
+Started 2026-11-28. The gap between today's `ios-app/` and (1) a TestFlight beta for external testers, then (2) an App Store launch. It replaces Phase 5 of [ios-native-rebuild-plan.md](ios-native-rebuild-plan.md) as the working list. The plan's §9 runbook still describes the build-and-upload steps.
+
+**Legend:** `[x]` done in the repo · `[ ]` open · **Gate:** **TF** = needed for TestFlight with external testers (Beta App Review), **Store** = needed for App Store submission, **Rec** = recommended, not required. Internal TestFlight (up to 100 people on your App Store Connect team) needs only section 1 and a build that uploads.
+
+## Already in place
+
+- [x] Bundle IDs `com.rookfitness.app` and `.LiveActivity`, team `2C568CVX27`, automatic signing (`project.yml`).
+- [x] App icon: a single 1024 px universal `AppIcon` asset. Launch screen with the brand color and wordmark.
+- [x] In-app **account deletion**: Settings → Delete account → `DELETE /users/me`, which also removes the Cognito user (Guideline 5.1.1(v)).
+- [x] `PrivacyInfo.xcprivacy`: no tracking. Collected data is email, user ID and fitness data, all linked to the user and used for app functionality. UserDefaults reason `CA92.1`.
+- [x] Permission strings: `NSFaceIDUsageDescription`, `NSMotionUsageDescription` (app and widget). The app makes no tracking prompt and uses no HealthKit, push, camera or location.
+- [x] `ITSAppUsesNonExemptEncryption = false` (the app only uses HTTPS, so export compliance doesn't prompt on each upload).
+- [x] No third-party login, so **Sign in with Apple isn't required** (Guideline 4.8). Email and password only.
+- [x] No social feed or other user-generated content in the iOS app, so the UGC rules (1.2: report, block, filter) don't apply to v1. They would apply if the feed is added to iOS.
+- [x] Built with Xcode 27.2. Apple requires Xcode 26 and the iOS 26 SDK or newer for uploads since 2026-04-28.
+- [x] Brand check (`make lint`): no legacy name anywhere in `ios-app/`.
+
+## 1. Accounts and App Store Connect setup (TF)
+
+- [ ] Apple Developer Program membership active for team `2C568CVX27` (individual or organization; an organization needs a D-U-N-S number).
+- [ ] Agreements, Tax, and Banking: accept the latest Program License Agreement. The Paid Apps agreement and banking are only needed if Rook will charge money.
+- [ ] Register the App IDs (`com.rookfitness.app`, `com.rookfitness.app.LiveActivity`) and the App Group `group.com.rookfitness.app`. Automatic signing can do this on the first device build.
+- [ ] App Store Connect → **New App**: name **Rook**, primary language English (US), bundle ID `com.rookfitness.app`, SKU `rook-ios`. The name must be unused on the Store, so check early and have a fallback such as "Rook: Workout Journal".
+- [ ] Create an internal TestFlight group.
+
+## 2. Build, signing and upload (TF)
+
+- [ ] Add `make archive` and `make export` targets plus an `ExportOptions.plist` (method `app-store-connect`). They're described in the rebuild plan §9 but not in the Makefile yet.
+- [ ] Release configuration: `Config/Base.xcconfig` serves both Debug and Release today. That's fine while production is the only environment, but confirm that Release has no debug-only code paths, logging of personal data or test hooks (for example, UI-test launch arguments).
+- [ ] Versioning: `MARKETING_VERSION` is `0.1.0`. Pick the first version number for the beta (for example `1.0.0`) and bump `CURRENT_PROJECT_VERSION` for every upload (each must be unique).
+- [ ] Refresh the stale Amplify pin comment in `project.yml`, which mentions Xcode 16.3, and decide whether to move to the latest Amplify 2.x now that Xcode 27 is in use. Re-run `make test` after any bump.
+- [ ] First upload through Xcode Organizer or `altool`, and confirm App Store Connect processes it without ITMS warnings (missing icons, privacy manifest issues, entitlements).
+- [ ] Generate the **privacy report** for the archive (Organizer → right-click the archive → Generate Privacy Report), and check that the app plus its SDKs (Amplify, the AWS SDK and smithy) declare every required-reason API. Add a `PrivacyInfo.xcprivacy` to the widget extension if the report shows it uses one. The rebuild plan says the manifest declares file timestamps, but the current file only declares UserDefaults, so confirm which is right.
+
+## 3. Privacy, legal and compliance (TF unless noted)
+
+- [x] **Privacy policy URL**: `https://rookjournal.com/policy` (`packages/web/src/pages/PrivacyPage.tsx`; `/privacy` also works). Written for Rook's actual practices: account, profile, workouts, on-device steps, Face ID, logs, the AI section (`/policy#ai`), AWS us-east-1, deletion, rights, children. *Not reviewed by a lawyer.* Goes live with the next website deploy.
+- [x] **Link the privacy policy in the app**: Settings → Help & Legal, the Terms acceptance screen, and the AI consent screen.
+- [x] **AI data-sharing disclosure and consent (5.1.2(i), updated November 2025).** The workout builder sends the user's prompt, goals, equipment and recent workouts to **Amazon Bedrock** (Amazon Nova). Built:
+  - [x] `AIConsentGateView` replaces the AI builder until the user taps "Allow and Continue". It lists what's sent and to whom and links `/policy#ai`; "Build it myself instead" goes to the manual builder. After withdrawal the same screen explains that the AI builder is off and why.
+  - [x] Stored on the profile (`aiConsentGranted`, `aiConsentUpdatedAt`, server time) through `PATCH /users/me` `aiDataConsent`. Settings → AI → "AI Workout Builder" toggles it. `BuilderModel.aiAllowed` blocks generation and AI replacement without consent. Not enforced server-side (the AI Lambda doesn't check it); add that if older or other clients matter.
+  - [x] Covered in the privacy policy (`#ai`) and the Terms (§3).
+  - [ ] Decide what goes to the model: consider sending less (for example, no free-text notes) to keep the disclosure short.
+- [ ] **App Privacy "nutrition labels"** in App Store Connect, matching `PrivacyInfo.xcprivacy` and what the backend stores: Contact Info → Email; Identifiers → User ID; Health & Fitness → Fitness; User Content → other (AI prompts, workout notes, if stored). Not used for tracking. Linked to identity. Recheck the manifest's collected types against these answers so the two agree. (Store; required before submission.)
+- [ ] **Age rating**: answer the updated questionnaire (the 4+/9+/13+/16+/18+ tiers introduced in 2025). Expected answers: no objectionable content, no UGC or chat, AI-generated content present (workout plans). Likely 4+ or 9+, so confirm from the answers.
+- [ ] **Export compliance**: already declared in Info.plist; answer "uses only exempt encryption (HTTPS)" if App Store Connect asks.
+- [ ] **EU Digital Services Act trader status** (Store): Apple requires every account to declare whether it's a trader, even when not distributing in the EU. A trader must publish an address, phone and email on the product page. Either declare yourself a trader and accept that, or leave the EU out of the launch territories for v1.
+- [x] **Health positioning** (Store): "Not medical advice" in the Terms (§2), on the Terms acceptance screen, and an AI review reminder (`AIReviewNotice`) on the AI builder, consent and review screens. The privacy policy states fitness data is never used for ads or marketing, sold, or shared with brokers.
+- [x] **Terms of Use** at `https://rookjournal.com/terms`: assumption of risk and release for gym injuries, AI workouts must be reviewed and matched to the user's skill, not medical advice, warranty disclaimer, liability cap, indemnity, Apple's required terms. Users must accept them in the app (the `termsRequired` phase after sign-in, before onboarding). Acceptance is recorded on the profile as `termsAcceptedVersion` plus a server-time `termsAcceptedAt`. Bumping `LegalDocuments.termsVersion` (iOS) together with `TERMS_VERSION` (web) asks everyone again. *Not reviewed by a lawyer; it has no governing-law or dispute clause yet.* In App Store Connect, keep Apple's standard EULA (these Terms add to it).
+
+## 4. In-app requirements and review readiness (TF)
+
+- [x] **Demo account for reviewers**: the owner has several. Make sure the one used for review has realistic data and has already accepted the Terms (or that reviewers know to accept them), and put its credentials in Beta App Review and App Review information.
+- [ ] **Review notes**: explain the Live Activity (start a workout → lock screen or Dynamic Island), where account deletion is (Settings → Delete account), the AI builder and its consent, and that steps come from Core Motion on the device.
+- [x] **Support URL** (Store): `https://rookjournal.com/support`, with a "Request Support" mailto button and common questions. Also linked from Settings → Help & Legal and the site footer.
+- [ ] **Marketing URL** (Rec): `https://rookjournal.com`.
+- [ ] **No beta or placeholder content** in the build (2.1, 2.3): no "coming soon" screens, test labels or dead buttons. Every screen reachable from the tab bar works against production.
+- [ ] **Sign-up works end to end on review devices**: Cognito sends the verification email from `no-reply@verificationemail.com` by default, which has low sending limits and often lands in spam. Consider SES with a `rookjournal.com` sender before external testing (also listed in `specs/polishing/polishing-auth-security.md`).
+- [ ] **Reviewer-facing failure modes**: offline at launch, the AI builder timing out, a denied motion permission and Live Activities turned off all fail gracefully (rebuild plan Phase 5 reliability items).
+- [ ] **iPad**: `TARGETED_DEVICE_FAMILY = 1` (iPhone only). It runs on iPad in compatibility mode, and reviewers may test there, so make sure nothing breaks in the iPhone-on-iPad window.
+
+## 5. Quality gates (TF)
+
+- [ ] Phase 1–4 **device verification**: live Cognito sign-in, real API responses, and the Phase 4a manual Live Activity checklist (Dynamic Island, lock-screen ticking over 10 minutes, pause, kill and relaunch).
+- [ ] **Accessibility pass** ([polishing-accessibility.md](polishing/polishing-accessibility.md)): Dynamic Type up to XXL, VoiceOver labels on icon buttons, contrast in dark mode.
+- [ ] **Network resilience**: Network Link Conditioner runs, and token expiry mid-workout (autosave keeps working).
+- [ ] **Crash-free on oldest and newest supported devices**: the deployment target is iOS 17.0. Test one iOS 17 device or simulator plus the current iOS release.
+- [ ] Open items in [bug-tracker.md](bug-tracker.md) triaged: fix anything a reviewer could hit.
+- [ ] **Crash and diagnostics visibility** (Rec): at least review Xcode Organizer crash reports and MetricKit for TestFlight builds. A third-party crash SDK would need privacy manifest and label updates.
+
+## 6. Store listing and assets (Store)
+
+- [ ] **Name** (30 chars) and **subtitle** (30 chars), for example "Rook" / "AI workout journal".
+- [ ] **Description**, **keywords** (100 chars), **promotional text** (170 chars, editable without review).
+- [ ] **Category**: primary Health & Fitness. Apple added regulatory-status fields for Health & Fitness and Medical apps in some regions in 2026; Rook isn't a regulated device, so answer that way.
+- [ ] **Screenshots**: 6.9" iPhone set required (1320 × 2868 portrait; Apple scales it down for smaller devices), 1–10 images. Suggested set: dashboard, AI builder, workout execution, Live Activity on the lock screen, exercise trend, history. No iPad screenshots while the app is iPhone-only.
+- [ ] **App preview video** (Rec): up to 30 s; the Live Activity and builder are good subjects.
+- [ ] **Copyright** line (for example "2026 <your name or company>").
+- [ ] **Pricing and availability**: free for v1; pick territories (see the DSA item).
+- [ ] Website (`packages/web`): add App Store and TestFlight links once there's a public beta or listing. Today every CTA is a `mailto:`.
+
+## 7. TestFlight rollout
+
+- [ ] Internal testing: upload → available to the internal group with no review. Install on your own devices and run section 5.
+- [ ] External group: fill in **Test Information** (beta app description, feedback email, privacy policy URL, sign-in details for the demo account) and submit the first build for **Beta App Review**. Later builds of the same version usually don't need a full review.
+- [ ] Decide between a public TestFlight link and invite-only email testers.
+- [ ] Collect feedback and fix → bump the build → re-upload.
+
+## 8. App Store submission and launch
+
+- [ ] Every Store-gated item above is done.
+- [ ] Submit for review with release set to **manual**, so the launch date is your choice.
+- [ ] Plan for a rejection round: the most likely triggers are 5.1.2(i) (AI consent), 2.1 (an empty or broken reviewer experience) and 5.1.1 (privacy policy or labels mismatched).
+- [ ] After launch: monitor crash reports and reviews; keep the backend (`RepwiseStack`) deploys backward compatible with the shipped app version, since users update slowly.
+
+## Watch list
+
+- Apple raises the minimum SDK each spring (Xcode 26 since 2026-04-28). Expect an Xcode 27 / iOS 27 SDK requirement around April 2027. Already met locally, but recheck before each submission.
+- Guideline 5.1.2(i) enforcement is still settling (developer forum reports differ on what consent UI is enough). Reread the current guideline text right before submitting.
+
+## Sources
+
+- [Apple: SDK minimum requirements (2026-04-28)](https://developer.apple.com/news/upcoming-requirements/?id=04282026a)
+- [TechCrunch: guidelines on sharing personal data with third-party AI (2025-11-13)](https://techcrunch.com/2025/11/13/apples-new-app-review-guidelines-clamp-down-on-apps-sharing-personal-data-with-third-party-ai), [developer forum: rejection over a third-party AI service](https://developer.apple.com/forums/thread/816140)
+- [Apple: updated age ratings in App Store Connect](https://developer.apple.com/news/?id=ks775ehf)
+- [Apple: screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications)
+- [Apple: EU Digital Services Act trader requirements](https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-trader-requirements)
+- [Apple: TestFlight overview](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview), [enter test information](https://developer.apple.com/help/app-store-connect/test-a-beta-version/enter-test-information)
+- [Apple: health and fitness apps (5.1.3)](https://developer.apple.com/healthkit/)
+- [App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/): reread before each submission.

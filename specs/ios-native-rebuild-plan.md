@@ -12,7 +12,7 @@
 | 2: Dashboard + history | **Built**, awaiting device test | Streak, corrected 30-day stats, PRs, week strip + calendar, recent workouts, history, detail. |
 | 3: Workout building | **Built**, awaiting device test | AI (stream, progress, cancel, regenerate), manual, past workout, review, start. |
 | 4a / 4b: Execution + Live Activity | **Built**, awaiting device test | Execution screen, session controller, widget extension, interactive Pause/Next. |
-| 5: Release readiness | Not started | Accessibility pass, TestFlight upload. |
+| 5: Release readiness | Not started | Tracked in [app-store-readiness.md](app-store-readiness.md). |
 
 **Verification so far:** 208 RookKit tests (every module ≥ 93% line coverage, gated) and 17 app/UI tests pass on the iOS 18.4 simulator, and the signed-out UI was checked visually. **Not yet verified:** live Cognito sign-in, real API responses, and everything in the Phase 4a manual device checklist (Dynamic Island, lock-screen ticking, background intents). These need a real account and an iPhone.
 

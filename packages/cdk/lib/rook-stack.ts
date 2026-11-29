@@ -7,6 +7,7 @@ import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as eventsources from 'aws-cdk-lib/aws-lambda-event-sources';
 import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
 import * as route53 from 'aws-cdk-lib/aws-route53';
+import * as ses from 'aws-cdk-lib/aws-ses';
 import { Construct } from 'constructs';
 import { ApiConstruct } from './api';
 import { AuthConstruct } from './auth';
@@ -29,6 +30,22 @@ export class RookStack extends cdk.Stack {
 
     const hostedZone = route53.HostedZone.fromLookup(this, 'HostedZone', {
       domainName: ROOT_DOMAIN,
+    });
+
+    // SES sending domain for auth emails (verification codes, password resets) from no-reply@rookjournal.com.
+    // The identity writes its DKIM and MAIL FROM (MX + SPF) records into the hosted zone; DMARC is added below.
+    const publicZone = route53.PublicHostedZone.fromPublicHostedZoneAttributes(this, 'PublicHostedZone', {
+      hostedZoneId: hostedZone.hostedZoneId,
+      zoneName: hostedZone.zoneName,
+    });
+    new ses.EmailIdentity(this, 'EmailIdentity', {
+      identity: ses.Identity.publicHostedZone(publicZone),
+      mailFromDomain: `mail.${ROOT_DOMAIN}`,
+    });
+    new route53.TxtRecord(this, 'DmarcRecord', {
+      zone: hostedZone,
+      recordName: '_dmarc',
+      values: ['v=DMARC1; p=none;'],
     });
 
     const certificate = new acm.Certificate(this, 'Certificate', {
@@ -69,9 +86,22 @@ export class RookStack extends cdk.Stack {
           }
         : undefined;
 
+    // Branded verification / password-reset emails (packages/lambdas/cognito-custom-message).
+    const customMessageLambda = new NodejsFunction(this, 'CognitoCustomMessage', {
+      entry: path.join(__dirname, '../../lambdas/cognito-custom-message/src/index.ts'),
+      handler: 'handler',
+      runtime: lambda.Runtime.NODEJS_20_X,
+    });
+
     const auth = new AuthConstruct(this, 'Auth', {
       postConfirmLambda,
       appleSignIn,
+      email: {
+        domain: ROOT_DOMAIN,
+        fromEmail: `no-reply@${ROOT_DOMAIN}`,
+        fromName: 'Rook',
+        customMessageLambda,
+      },
     });
 
     const userLambda = new NodejsFunction(this, 'UserLambda', {

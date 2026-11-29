@@ -6,7 +6,7 @@ import { PageLayout } from './PageLayout';
 const FAQS: { q: string; a: React.ReactNode }[] = [
   {
     q: 'I didn’t get my verification code.',
-    a: 'Check your spam or junk folder for an email from no-reply@verificationemail.com. On the code screen, tap “Send a new code” to get another one. Codes expire after a while, so use the newest one.',
+    a: 'Check your spam or junk folder for an email from Rook (no-reply@rookjournal.com). On the code screen, tap “Send a new code” to get another one. Codes expire after a while, so use the newest one.',
   },
   {
     q: 'How do I reset my password?',

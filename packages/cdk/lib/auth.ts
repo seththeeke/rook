@@ -13,8 +13,21 @@ export interface AppleSignInConfig {
   readonly privateKeyPem: string;
 }
 
+/** Auth emails (codes, password resets) sent through SES from a verified domain. */
+export interface AuthEmailConfig {
+  /** Verified SES domain, e.g. `rookjournal.com`. */
+  readonly domain: string;
+  /** Sender address on that domain, e.g. `no-reply@rookjournal.com`. */
+  readonly fromEmail: string;
+  readonly fromName: string;
+  /** Cognito CustomMessage trigger that writes the branded subject and HTML for each flow. */
+  readonly customMessageLambda: lambda.Function;
+}
+
 export interface AuthConstructProps {
   readonly postConfirmLambda: lambda.Function;
+  /** Branded emails through SES. Without it, Cognito sends its default emails. */
+  readonly email?: AuthEmailConfig;
   /** If set, registers Sign in with Apple as a federated IdP on the user pool. */
   readonly appleSignIn?: AppleSignInConfig;
 }
@@ -32,7 +45,7 @@ export class AuthConstruct extends Construct {
   constructor(scope: Construct, id: string, props: AuthConstructProps) {
     super(scope, id);
 
-    const { postConfirmLambda, appleSignIn } = props;
+    const { postConfirmLambda, appleSignIn, email } = props;
 
     this.userPool = new cognito.UserPool(this, 'UserPool', {
       // Stateful: the pool name can't change without replacing the pool (and every user).
@@ -49,7 +62,18 @@ export class AuthConstruct extends Construct {
       },
       lambdaTriggers: {
         postConfirmation: postConfirmLambda,
+        ...(email ? { customMessage: email.customMessageLambda } : {}),
       },
+      ...(email
+        ? {
+            email: cognito.UserPoolEmail.withSES({
+              sesRegion: cdk.Stack.of(this).region,
+              sesVerifiedDomain: email.domain,
+              fromEmail: email.fromEmail,
+              fromName: email.fromName,
+            }),
+          }
+        : {}),
     });
 
     const account = cdk.Stack.of(this).account;

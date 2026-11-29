@@ -9,7 +9,6 @@ Started 2026-11-28. The gap between today's `ios-app/` and (1) a TestFlight beta
 Built and deployed: legal pages and in-app Terms acceptance, AI consent, branded auth emails from `no-reply@rookjournal.com`, gym management in Profile, version 1.0.0, owner sign-off, and the full quality pass, including network resilience.
 
 **Still open before external TestFlight:**
-- Apple account and App Store Connect setup (section 1).
 - Archive/export tooling, the first upload and the privacy report (section 2).
 - App Store Connect forms: App Privacy labels, age rating, export compliance and EU trader status (section 3).
 - Reviewer notes, a check for placeholder content, graceful failure modes and an iPad check (section 4).
@@ -33,11 +32,11 @@ Built and deployed: legal pages and in-app Terms acceptance, AI consent, branded
 
 ## 1. Accounts and App Store Connect setup (TF)
 
-- [ ] Apple Developer Program membership active for team `2C568CVX27` (individual or organization; an organization needs a D-U-N-S number).
-- [ ] Agreements, Tax, and Banking: accept the latest Program License Agreement. The Paid Apps agreement and banking are only needed if Rook will charge money.
-- [ ] Register the App IDs (`com.rookfitness.app`, `com.rookfitness.app.LiveActivity`) and the App Group `group.com.rookfitness.app`. Automatic signing can do this on the first device build.
-- [ ] App Store Connect → **New App**: name **Rook**, primary language English (US), bundle ID `com.rookfitness.app`, SKU `rook-ios`. The name must be unused on the Store, so check early and have a fallback such as "Rook: Workout Journal".
-- [ ] Create an internal TestFlight group.
+- [x] Apple Developer Program membership active for team `2C568CVX27` (individual or organization; an organization needs a D-U-N-S number). **Verified 2026-11-29:** individual account (Seth Theeke); the Free Apps Agreement is active until 2027-03-21, so renew the membership before then.
+- [x] Agreements, Tax, and Banking: accept the latest Program License Agreement. The Paid Apps agreement and banking are only needed if Rook will charge money. **Verified 2026-11-29:** the Free Apps Agreement is active. The Paid Apps Agreement isn't signed, and isn't needed while Rook is free.
+- [x] Register the App IDs (`com.rookfitness.app`, `com.rookfitness.app.LiveActivity`) and the App Group `group.com.rookfitness.app`. Automatic signing can do this on the first device build. **Verified 2026-11-29:** both App IDs were registered by Xcode's automatic signing. Device builds with the widget sign, so the App Group is set up too.
+- [x] App Store Connect → **New App**: name **Rook**, primary language English (US), bundle ID `com.rookfitness.app`, SKU `rook-ios`. The name must be unused on the Store, so check early and have a fallback such as "Rook: Workout Journal". **Created 2026-11-29 as "Rook: Fitness Journal"** (plain "Rook" is taken): Apple ID `6840678923`, bundle `com.rookfitness.app`, SKU `rook-ios`, English (U.S.). Version 1.0 is in Prepare for Submission. The display name under the icon stays "Rook" (`CFBundleDisplayName`).
+- [x] Create an internal TestFlight group. **Created 2026-11-29:** "Rook Team", with automatic distribution of every uploaded build. The owner is added as a tester.
 
 ## 2. Build, signing and upload (TF)
 
@@ -60,6 +59,7 @@ Built and deployed: legal pages and in-app Terms acceptance, AI consent, branded
 - [ ] **App Privacy "nutrition labels"** in App Store Connect, matching `PrivacyInfo.xcprivacy` and what the backend stores: Contact Info → Email; Identifiers → User ID; Health & Fitness → Fitness; User Content → other (AI prompts, workout notes, if stored). Not used for tracking. Linked to identity. Recheck the manifest's collected types against these answers so the two agree. (Store; required before submission.)
 - [ ] **Age rating**: answer the updated questionnaire (the 4+/9+/13+/16+/18+ tiers introduced in 2025). Expected answers: no objectionable content, no UGC or chat, AI-generated content present (workout plans). Likely 4+ or 9+, so confirm from the answers.
 - [ ] **Export compliance**: already declared in Info.plist; answer "uses only exempt encryption (HTTPS)" if App Store Connect asks.
+- [ ] **China mainland** (Store): App Store Connect now requires an AI-generated content (AIGC) services declaration and a security assessment for China mainland distribution. Rook uses generative AI, so leave China mainland out of the launch territories unless you plan to file those.
 - [ ] **EU Digital Services Act trader status** (Store): Apple requires every account to declare whether it's a trader, even when not distributing in the EU. A trader must publish an address, phone and email on the product page. Either declare yourself a trader and accept that, or leave the EU out of the launch territories for v1.
 - [x] **Health positioning** (Store): "Not medical advice" in the Terms (§2), on the Terms acceptance screen, and an AI review reminder (`AIReviewNotice`) on the AI builder, consent and review screens. The privacy policy states fitness data is never used for ads or marketing, sold, or shared with brokers.
 - [x] **Terms of Use** at `https://rookjournal.com/terms`: assumption of risk and release for gym injuries, AI workouts must be reviewed and matched to the user's skill, not medical advice, warranty disclaimer, liability cap, indemnity, Apple's required terms. Users must accept them in the app (the `termsRequired` phase after sign-in, before onboarding). Acceptance is recorded on the profile as `termsAcceptedVersion` plus a server-time `termsAcceptedAt`. Bumping `LegalDocuments.termsVersion` (iOS) together with `TERMS_VERSION` (web) asks everyone again. *Not reviewed by a lawyer; it has no governing-law or dispute clause yet.* In App Store Connect, keep Apple's standard EULA (these Terms add to it).

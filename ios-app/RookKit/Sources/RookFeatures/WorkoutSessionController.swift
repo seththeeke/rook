@@ -31,8 +31,12 @@ public final class WorkoutSessionController {
 
     public private(set) var session: WorkoutSessionState?
     public private(set) var syncStatus: SyncStatus = .synced
+    /// The finishing action that failed, so the screen can retry the right one.
+    public enum FinishAction: Equatable, Sendable { case complete, cancel }
+
     public private(set) var isFinishing = false
     public private(set) var finishError: String?
+    public private(set) var failedAction: FinishAction?
     public var unit: WeightUnit
 
     private let api: RookAPI
@@ -162,7 +166,7 @@ public final class WorkoutSessionController {
     public func complete() async -> Bool {
         guard let session, session.canComplete, !isFinishing else { return false }
         isFinishing = true
-        finishError = nil
+        dismissFinishError()
         autosaveTask?.cancel()
         defer { isFinishing = false }
         do {
@@ -176,6 +180,7 @@ public final class WorkoutSessionController {
         } catch {
             if isSessionExpired(error) { await onSessionExpired(); return false }
             finishError = "Couldn't save your workout. \(userMessage(for: error)) Your progress is kept on this phone."
+            failedAction = .complete
             return false
         }
     }
@@ -185,7 +190,7 @@ public final class WorkoutSessionController {
     public func cancel() async -> Bool {
         guard let session, !isFinishing else { return false }
         isFinishing = true
-        finishError = nil
+        dismissFinishError()
         autosaveTask?.cancel()
         defer { isFinishing = false }
         do {
@@ -195,16 +200,32 @@ public final class WorkoutSessionController {
         } catch {
             if isSessionExpired(error) { await onSessionExpired(); return false }
             finishError = "Couldn't cancel on the server. \(userMessage(for: error))"
+            failedAction = .cancel
             return false
         }
         await finishLocally(workoutId: session.workoutId)
         return true
     }
 
+    /// Clears a finishing error once the user has seen it. The screen must call this when its error alert
+    /// is dismissed: while the error is set, that alert counts as presented and blocks every other
+    /// confirmation on the screen (Complete, Cancel).
+    public func dismissFinishError() {
+        finishError = nil
+        failedAction = nil
+    }
+
+    /// When the connection comes back: retry a progress save that failed while offline.
+    public func networkDidReconnect() async {
+        guard session != nil, syncStatus == .pending else { return }
+        scheduleAutosave(immediately: true)
+    }
+
     /// Discards the local session without contacting the server (e.g. "Discard anyway", or sign-out).
     public func discardLocally() async {
         guard let session else { return }
         autosaveTask?.cancel()
+        dismissFinishError()
         await finishLocally(workoutId: session.workoutId)
     }
 

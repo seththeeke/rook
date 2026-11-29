@@ -44,6 +44,10 @@ struct RookApp: App {
                 .safeAreaInset(edge: .top, spacing: 0) {
                     if !network.isOnline { OfflineBanner() }
                 }
+                // Back online: retry a workout save that failed while offline.
+                .onChange(of: network.isOnline) { _, online in
+                    if online { Task { await workout.controller.networkDidReconnect() } }
+                }
                 .toasts(toasts)
                 .environment(toasts)
                 .tint(Theme.primary)

@@ -178,6 +178,45 @@ struct WorkoutSessionControllerTests {
         #expect(await c.complete())
     }
 
+    @Test func offlineFinishErrorsCanBeDismissedAndRetried() async {
+        let c = makeController()
+        await c.begin(with: serverWorkout())
+        await c.setWeight(135)
+        await c.goToNext(); await c.goToNext()
+        await c.skipCurrent()
+        api.fail(.update, with: APIError.network(.notConnectedToInternet))
+
+        #expect(await c.complete() == false)
+        #expect(c.failedAction == .complete)
+        c.dismissFinishError() // "Not Now": the alert must stop counting as presented
+        #expect(c.finishError == nil && c.failedAction == nil)
+
+        #expect(await c.cancel() == false)
+        #expect(c.failedAction == .cancel)
+        #expect(c.finishError?.hasPrefix("Couldn't cancel") == true)
+        #expect(c.isActive) // nothing lost
+
+        // Back online: completing works, and any earlier error is gone.
+        api.succeed(.update)
+        #expect(await c.complete())
+        #expect(c.finishError == nil && c.failedAction == nil)
+        #expect(!c.isActive)
+    }
+
+    @Test func reconnectingRetriesAPendingSave() async {
+        let c = makeController()
+        await c.begin(with: serverWorkout())
+        api.fail(.update, with: APIError.network(.notConnectedToInternet))
+        await c.setWeight(100)
+        await c.waitForAutosave()
+        #expect(c.syncStatus == .pending)
+        api.succeed(.update)
+        await c.networkDidReconnect()
+        await c.waitForAutosave()
+        #expect(c.syncStatus == .synced)
+        #expect(api.workoutUpdates.get().last?.1.exercises?.first?.weight == 100)
+    }
+
     @Test func completingAnAlreadyFinishedWorkoutClearsIt() async {
         let c = makeController()
         await c.begin(with: serverWorkout())

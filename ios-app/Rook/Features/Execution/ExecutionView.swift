@@ -56,11 +56,17 @@ struct ExecutionView: View {
         } message: {
             Text("Log a weight (0 for bodyweight) or skip: \(blockerNames).")
         }
-        .alert("Workout not saved", isPresented: Binding(
+        // Dismissing must clear the error: while it's set this alert counts as presented, and SwiftUI then
+        // silently refuses to show the Complete / Cancel confirmations.
+        .alert(controller.failedAction == .cancel ? "Workout not cancelled" : "Workout not saved", isPresented: Binding(
             get: { controller.finishError != nil && !controller.isFinishing },
-            set: { if !$0 { /* dismissed; error stays until next attempt */ } }
+            set: { if !$0 { controller.dismissFinishError() } }
         )) {
-            Button("Try Again") { Task { await finish() } }
+            if controller.failedAction == .cancel {
+                Button("Try Again") { Task { await controller.cancel() } }
+            } else {
+                Button("Try Again") { Task { await finish() } }
+            }
             Button("Discard Workout", role: .destructive) { Task { await controller.discardLocally() } }
             Button("Not Now", role: .cancel) {}
         } message: {

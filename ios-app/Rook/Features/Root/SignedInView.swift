@@ -120,7 +120,11 @@ struct SignedInView: View {
     private func destination(_ route: AppRoute) -> some View {
         switch route {
         case .profile:
-            ProfileView(profile: profile)
+            ProfileView(profile: profile, gyms: GymsModel(
+                api: dependencies.api,
+                onProfileChanged: { appModel.profileDidChange($0) },
+                onSessionExpired: { await appModel.sessionExpired() }
+            ))
         case .settings:
             SettingsView(
                 model: SettingsModel(

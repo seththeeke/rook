@@ -49,6 +49,13 @@ public enum Endpoints {
     public static func createGym(_ request: CreateGymRequest) -> Endpoint<Gym> {
         .init(method: .post, path: "/users/me/gyms", json: request)
     }
+    public static func updateGym(id: String, _ request: UpdateGymRequest) -> Endpoint<Gym> {
+        .init(method: .patch, path: "/users/me/gyms/\(pathEscaped(id))", json: request)
+    }
+    /// Deleting the default gym also clears the profile's `defaultGymId` on the server.
+    public static func deleteGym(id: String) -> Endpoint<EmptyResponse> {
+        .init(method: .delete, path: "/users/me/gyms/\(pathEscaped(id))")
+    }
 
     // MARK: Metrics
     public static let globalMetrics = Endpoint<GlobalMetrics>(method: .get, path: "/metrics/me/global")

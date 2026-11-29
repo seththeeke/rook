@@ -211,6 +211,7 @@ actor DemoAPI: RookAPI {
     private let data: DemoData
     private var profile: UserProfile
     private var active: [String: WorkoutInstance] = [:]
+    private var gyms: [Gym] = [DemoData.gym]
 
     init(data: DemoData) {
         self.data = data
@@ -225,13 +226,28 @@ actor DemoAPI: RookAPI {
     func fetchProfile() async throws -> UserProfile { profile }
     func updateProfile(_ update: UserProfileUpdate) async throws -> UserProfile {
         if let unit = update.weightUnit { profile.weightUnit = unit }
+        if let gym = update.defaultGymId { profile.defaultGymId = gym }
         if let consent = update.aiDataConsent { profile.aiConsentGranted = consent }
         if let version = update.acceptTermsVersion { profile.termsAcceptedVersion = version }
         return profile
     }
     func deleteAccount() async throws {}
-    func fetchGyms() async throws -> GymsListResponse { GymsListResponse(gyms: [DemoData.gym], defaultGymId: DemoData.gym.gymId) }
-    func createGym(_ request: CreateGymRequest) async throws -> Gym { DemoData.gym }
+    func fetchGyms() async throws -> GymsListResponse { GymsListResponse(gyms: gyms, defaultGymId: profile.defaultGymId) }
+    func createGym(_ request: CreateGymRequest) async throws -> Gym {
+        let gym = Gym(gymId: "demo-gym-\(UUID().uuidString.prefix(6))", name: request.name, equipmentTypes: request.equipmentTypes)
+        gyms.append(gym)
+        return gym
+    }
+    func updateGym(id: String, _ request: UpdateGymRequest) async throws -> Gym {
+        guard let index = gyms.firstIndex(where: { $0.gymId == id }) else { throw APIError.notFound("Gym") }
+        if let name = request.name { gyms[index].name = name }
+        if let equipment = request.equipmentTypes { gyms[index].equipmentTypes = equipment }
+        return gyms[index]
+    }
+    func deleteGym(id: String) async throws {
+        gyms.removeAll { $0.gymId == id }
+        if profile.defaultGymId == id { profile.defaultGymId = nil }
+    }
     func fetchGlobalMetrics() async throws -> GlobalMetrics { data.globalMetrics }
     func fetchExerciseMetrics() async throws -> [ExerciseMetricsSummary] { data.exerciseMetrics }
     func fetchExerciseSessions(exerciseId: String) async throws -> [ExerciseSession] { data.sessions(exerciseId) }

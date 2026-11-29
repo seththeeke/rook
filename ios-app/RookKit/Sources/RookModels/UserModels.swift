@@ -158,6 +158,17 @@ public struct CreateGymRequest: Encodable, Equatable, Sendable {
     }
 }
 
+/// `PATCH /users/me/gyms/{gymId}` body. `nil` fields are left unchanged.
+public struct UpdateGymRequest: Encodable, Equatable, Sendable {
+    public var name: String?
+    public var equipmentTypes: [String]?
+
+    public init(name: String? = nil, equipmentTypes: [String]? = nil) {
+        self.name = name
+        self.equipmentTypes = equipmentTypes
+    }
+}
+
 /// Equipment type IDs stored on a gym. Must match `packages/web/src/constants/equipment.ts`.
 public enum EquipmentType: String, CaseIterable, Sendable {
     case dumbbells

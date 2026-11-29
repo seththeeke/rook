@@ -10,6 +10,8 @@ public protocol RookAPI: Sendable {
 
     func fetchGyms() async throws -> GymsListResponse
     func createGym(_ request: CreateGymRequest) async throws -> Gym
+    func updateGym(id: String, _ request: UpdateGymRequest) async throws -> Gym
+    func deleteGym(id: String) async throws
 
     /// Global metrics, or `.empty` for users who haven't completed a workout (server returns 404).
     func fetchGlobalMetrics() async throws -> GlobalMetrics
@@ -42,6 +44,10 @@ public final class LiveRookAPI: RookAPI {
     public func createGym(_ request: CreateGymRequest) async throws -> Gym {
         try await client.send(Endpoints.createGym(request))
     }
+    public func updateGym(id: String, _ request: UpdateGymRequest) async throws -> Gym {
+        try await client.send(Endpoints.updateGym(id: id, request))
+    }
+    public func deleteGym(id: String) async throws { _ = try await client.send(Endpoints.deleteGym(id: id)) }
 
     public func fetchGlobalMetrics() async throws -> GlobalMetrics {
         do {

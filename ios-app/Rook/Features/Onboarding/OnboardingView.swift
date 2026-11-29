@@ -23,20 +23,7 @@ struct OnboardingView: View {
                             .foregroundStyle(Theme.textSecondary)
                     }
 
-                    HStack(spacing: Theme.Spacing.s) {
-                        ForEach(EquipmentType.Preset.allCases, id: \.self) { preset in
-                            Button(preset.rawValue.capitalized) { model.apply(preset) }
-                                .buttonStyle(ChipStyle(isSelected: model.isPresetActive(preset)))
-                        }
-                    }
-
-                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: Theme.Spacing.m) {
-                        ForEach(EquipmentType.allCases, id: \.self) { type in
-                            EquipmentTile(type: type, isSelected: model.selected.contains(type)) {
-                                model.toggle(type)
-                            }
-                        }
-                    }
+                    EquipmentPicker(selected: $model.selected)
 
                     if let error = model.errorMessage {
                         Text(error)
@@ -70,6 +57,30 @@ struct OnboardingView: View {
                 if let profile { appModel.completeOnboarding(with: profile) }
             } catch {
                 await appModel.sessionExpired()
+            }
+        }
+    }
+}
+
+/// Equipment presets (Commercial / Home / Minimalist) plus a tile per equipment type. Shared by
+/// onboarding and the gym editor in Profile.
+struct EquipmentPicker: View {
+    @Binding var selected: Set<EquipmentType>
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Theme.Spacing.l) {
+            HStack(spacing: Theme.Spacing.s) {
+                ForEach(EquipmentType.Preset.allCases, id: \.self) { preset in
+                    Button(preset.rawValue.capitalized) { selected = Set(preset.equipment) }
+                        .buttonStyle(ChipStyle(isSelected: selected == Set(preset.equipment)))
+                }
+            }
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: Theme.Spacing.m) {
+                ForEach(EquipmentType.allCases, id: \.self) { type in
+                    EquipmentTile(type: type, isSelected: selected.contains(type)) {
+                        if selected.contains(type) { selected.remove(type) } else { selected.insert(type) }
+                    }
+                }
             }
         }
     }

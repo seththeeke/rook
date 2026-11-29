@@ -2,9 +2,11 @@ import RookFeatures
 import RookModels
 import SwiftUI
 
-/// Simplified profile: name, @username, and Member since.
+/// Simplified profile: name, @username, Member since, and the user's gyms. (Bio and profile photo
+/// editing are deferred until the social features return.)
 struct ProfileView: View {
     let profile: UserProfile
+    @State var gyms: GymsModel
 
     var body: some View {
         let summary = ProfileSummary(profile: profile)
@@ -44,6 +46,8 @@ struct ProfileView: View {
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("profile.memberSince")
                 }
+
+                GymsCard(model: gyms)
             }
             .padding(Theme.Spacing.m)
         }

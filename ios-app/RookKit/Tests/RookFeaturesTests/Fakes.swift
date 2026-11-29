@@ -52,7 +52,7 @@ final class FakeAuth: AuthService, @unchecked Sendable {
 /// Configurable fake backend. Each operation returns its configured result (or throws `failures[op]`)
 /// and appends its name to `calls`.
 final class FakeAPI: RookAPI, @unchecked Sendable {
-    enum Op: String { case profile, updateProfile, delete, gyms, createGym, global, exerciseMetrics, sessions, exercises, workouts, workout, create, update }
+    enum Op: String { case profile, updateProfile, delete, gyms, createGym, updateGym, deleteGym, global, exerciseMetrics, sessions, exercises, workouts, workout, create, update }
 
     let calls = Locked<[String]>([])
     let failures = Locked<[Op: Error]>([:])
@@ -90,7 +90,7 @@ final class FakeAPI: RookAPI, @unchecked Sendable {
         try record(.updateProfile)
         updates.mutate { $0.append(update) }
         if let unit = update.weightUnit { profile.weightUnit = unit }
-        if let gym = update.defaultGymId { profile.defaultGymId = gym }
+        if let gym = update.defaultGymId { profile.defaultGymId = gym; gyms.defaultGymId = gym }
         if let done = update.onboardingCompletedAt { profile.onboardingCompletedAt = done }
         if let version = update.acceptTermsVersion { profile.termsAcceptedVersion = version; profile.termsAcceptedAt = Date() }
         if let consent = update.aiDataConsent { profile.aiConsentGranted = consent; profile.aiConsentUpdatedAt = Date() }
@@ -101,7 +101,22 @@ final class FakeAPI: RookAPI, @unchecked Sendable {
     func createGym(_ request: CreateGymRequest) async throws -> Gym {
         try record(.createGym)
         createdGyms.mutate { $0.append(request) }
-        return Gym(gymId: "gym-new", name: request.name, equipmentTypes: request.equipmentTypes)
+        let count = createdGyms.get().count
+        let gym = Gym(gymId: count == 1 ? "gym-new" : "gym-new-\(count)", name: request.name, equipmentTypes: request.equipmentTypes)
+        gyms.gyms.append(gym)
+        return gym
+    }
+    func updateGym(id: String, _ request: UpdateGymRequest) async throws -> Gym {
+        try record(.updateGym, id)
+        guard let index = gyms.gyms.firstIndex(where: { $0.gymId == id }) else { throw APIError.notFound("Gym") }
+        if let name = request.name { gyms.gyms[index].name = name }
+        if let equipment = request.equipmentTypes { gyms.gyms[index].equipmentTypes = equipment }
+        return gyms.gyms[index]
+    }
+    func deleteGym(id: String) async throws {
+        try record(.deleteGym, id)
+        gyms.gyms.removeAll { $0.gymId == id }
+        if profile.defaultGymId == id { profile.defaultGymId = nil; gyms.defaultGymId = nil }
     }
     func fetchGlobalMetrics() async throws -> GlobalMetrics { try record(.global); return global }
     func fetchExerciseMetrics() async throws -> [ExerciseMetricsSummary] { try record(.exerciseMetrics); return exerciseMetrics }

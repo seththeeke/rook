@@ -163,6 +163,6 @@ Terms: https://rookjournal.com/terms
 Privacy: https://rookjournal.com/policy
 ```
 
-**Screenshots:** run `ios-app/scripts/capture-screenshots.sh`, which gives the 6.9" set at 1320 × 2868. Suggested order: dashboard, AI builder (prompt or review), workout screen, Lock Screen Live Activity, exercise trend, home-screen widget.
+**Screenshots:** App Store Connect requires the **iPhone with Dynamic Island (medium display)** set (1206 × 2622): `SIMULATOR="iPhone 16 Pro" ios-app/scripts/capture-screenshots.sh <dir>`. The default (iPhone 16 Pro Max) gives the optional 6.9" set at 1320 × 2868. Suggested order: dashboard, AI builder (prompt or review), workout screen, Lock Screen Live Activity, exercise trend, home-screen widget.
 
 **Territories:** all except **China mainland** (see the AIGC note in the readiness doc), plus the EU depending on your trader-status decision.

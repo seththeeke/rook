@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 # Captures marketing / App Store screenshots of the real app in demo mode (no account or network needed).
 #   scripts/capture-screenshots.sh [output-dir]
-# Uses an iPhone 16 Pro Max simulator (6.9", 1320x2868: the App Store's required size) with a clean
-# 9:41 status bar, then runs RookUITests/MarketingScreenshots, which writes numbered PNGs.
+# Runs RookUITests/MarketingScreenshots with a clean 9:41 status bar and writes numbered PNGs.
+# App Store Connect (2026) requires the "iPhone with Dynamic Island (medium display)" set:
+#   SIMULATOR="iPhone 16 Pro" scripts/capture-screenshots.sh out-6.3   # 1206x2622 (required)
+# The default iPhone 16 Pro Max gives the optional large-display set (1320x2868), also used by the website.
+# Use a simulator with no other apps installed: the home-screen shot shows every icon on the first page.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

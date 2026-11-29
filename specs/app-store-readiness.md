@@ -6,14 +6,13 @@ Started 2026-11-28. The gap between today's `ios-app/` and (1) a TestFlight beta
 
 ## Status (2026-11-29)
 
-Built and deployed: legal pages and in-app Terms acceptance, AI consent, branded auth emails from `no-reply@rookjournal.com`, gym management in Profile, version 1.0.0, owner sign-off, and the quality pass except network resilience.
+Built and deployed: legal pages and in-app Terms acceptance, AI consent, branded auth emails from `no-reply@rookjournal.com`, gym management in Profile, version 1.0.0, owner sign-off, and the full quality pass, including network resilience.
 
 **Still open before external TestFlight:**
 - Apple account and App Store Connect setup (section 1).
 - Archive/export tooling, the first upload and the privacy report (section 2).
 - App Store Connect forms: App Privacy labels, age rating, export compliance and EU trader status (section 3).
 - Reviewer notes, a check for placeholder content, graceful failure modes and an iPad check (section 4).
-- Network resilience testing (section 5).
 
 **Then, for App Store submission:** the store listing and assets, including the real App Store link and badge on the website (section 6), TestFlight rollout (section 7) and submission (section 8).
 
@@ -92,7 +91,7 @@ Built and deployed: legal pages and in-app Terms acceptance, AI consent, branded
 
 - [x] Phase 1–4 **device verification**: live Cognito sign-in, real API responses, and the Phase 4a manual Live Activity checklist (Dynamic Island, lock-screen ticking over 10 minutes, pause, kill and relaunch).
 - [x] **Accessibility pass** ([polishing-accessibility.md](polishing/polishing-accessibility.md)): Dynamic Type up to XXL, VoiceOver labels on icon buttons, contrast in dark mode.
-- [ ] **Network resilience**: Network Link Conditioner runs, and token expiry mid-workout (autosave keeps working). **Owner test 2026-11-29 found a bug, now fixed (pending re-test):** after Complete failed offline and the "Workout not saved" alert was dismissed, the alert still counted as presented, so Complete and Cancel silently did nothing even once back online. The alert now clears its error on dismissal, "Try Again" retries the action that failed (Complete or Cancel), and a pending progress save is retried as soon as the connection returns.
+- [x] **Network resilience**: Network Link Conditioner runs, and token expiry mid-workout (autosave keeps working). **Owner test 2026-11-29 found a bug, now fixed and re-tested by the owner on 2026-11-29:** after Complete failed offline and the "Workout not saved" alert was dismissed, the alert still counted as presented, so Complete and Cancel silently did nothing even once back online. The alert now clears its error on dismissal, "Try Again" retries the action that failed (Complete or Cancel), and a pending progress save is retried as soon as the connection returns.
 - [x] **Crash-free on oldest and newest supported devices**: the deployment target is iOS 17.0. Test one iOS 17 device or simulator plus the current iOS release.
 - [x] Open items in [bug-tracker.md](bug-tracker.md) triaged: fix anything a reviewer could hit.
 - [x] **Crash and diagnostics visibility** (Rec): at least review Xcode Organizer crash reports and MetricKit for TestFlight builds. A third-party crash SDK would need privacy manifest and label updates.

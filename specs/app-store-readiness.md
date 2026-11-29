@@ -4,6 +4,22 @@ Started 2026-11-28. The gap between today's `ios-app/` and (1) a TestFlight beta
 
 **Legend:** `[x]` done in the repo · `[ ]` open · **Gate:** **TF** = needed for TestFlight with external testers (Beta App Review), **Store** = needed for App Store submission, **Rec** = recommended, not required. Internal TestFlight (up to 100 people on your App Store Connect team) needs only section 1 and a build that uploads.
 
+## Status (2026-11-29)
+
+Built and deployed: legal pages and in-app Terms acceptance, AI consent, branded auth emails from `no-reply@rookjournal.com`, gym management in Profile, version 1.0.0, owner sign-off, and the quality pass except network resilience.
+
+**Still open before external TestFlight:**
+- Apple account and App Store Connect setup (section 1).
+- Archive/export tooling, the first upload and the privacy report (section 2).
+- App Store Connect forms: App Privacy labels, age rating, export compliance and EU trader status (section 3).
+- Reviewer notes, a check for placeholder content, graceful failure modes and an iPad check (section 4).
+- Delivery test of the new auth emails (section 4).
+- Network resilience testing (section 5).
+
+**Then, for App Store submission:** the store listing and assets, including the real App Store link and badge on the website (section 6), TestFlight rollout (section 7) and submission (section 8).
+
+**repwisefit.com cleanup** before 2027-03-22: the one user with an `@repwisefit.com` email, the old hosted zone, local leftovers, and Apple-side references.
+
 ## Already in place
 
 - [x] Bundle IDs `com.rookfitness.app` and `.LiveActivity`, team `2C568CVX27`, automatic signing (`project.yml`).
@@ -70,7 +86,7 @@ Started 2026-11-28. The gap between today's `ios-app/` and (1) a TestFlight beta
 - [ ] **Reviewer-facing failure modes**: offline at launch, the AI builder timing out, a denied motion permission and Live Activities turned off all fail gracefully (rebuild plan Phase 5 reliability items).
 - [ ] **iPad**: `TARGETED_DEVICE_FAMILY = 1` (iPhone only). It runs on iPad in compatibility mode, and reviewers may test there, so make sure nothing breaks in the iPhone-on-iPad window.
 
-- [ ] **Profile and gym features the privacy policy describes** (TF). The policy's "Profile and preferences" paragraph says Rook stores "your weight unit (lbs or kg), the gyms you set up and the equipment they have, and, if you add them, a bio and profile photo", but the iOS app only partly supports this today. Onboarding creates a single gym named "My Gym" with the equipment picked there, and after that there's no way in the app to rename it, change its equipment, add or delete gyms, or change the default. There's also no way to edit the display name, bio or profile photo: the profile screen is read-only, and the backend already accepts `displayName`, `bio` and `profilePhoto` on `PATCH /users/me` and has full gym CRUD. Either build these (gym management in Settings, profile editing with a photo picker and upload) or trim the policy to what the app collects before launch.
+- [x] **Profile and gym features the privacy policy describes** (TF). **Done 2026-11-29.** Profile now has a Gyms card: list the user's gyms (default first, with an equipment summary), add a gym, edit its name and equipment using the same equipment picker as onboarding (`EquipmentPicker`), make a gym the default, and delete gyms. The last gym can't be deleted, and deleting the default promotes another. It's backed by the existing `/users/me/gyms` endpoints (`GymsModel`, `GymEditorModel`; covered by `GymsModelTests` and the demo-mode UI test `GymsUITests`). **Bio and profile photo are descoped** until the social features return, and the privacy policy and terms no longer mention them.
 
 ## 5. Quality gates (TF)
 

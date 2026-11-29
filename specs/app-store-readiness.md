@@ -13,7 +13,6 @@ Built and deployed: legal pages and in-app Terms acceptance, AI consent, branded
 - Archive/export tooling, the first upload and the privacy report (section 2).
 - App Store Connect forms: App Privacy labels, age rating, export compliance and EU trader status (section 3).
 - Reviewer notes, a check for placeholder content, graceful failure modes and an iPad check (section 4).
-- Delivery test of the new auth emails (section 4).
 - Network resilience testing (section 5).
 
 **Then, for App Store submission:** the store listing and assets, including the real App Store link and badge on the website (section 6), TestFlight rollout (section 7) and submission (section 8).
@@ -82,7 +81,7 @@ Built and deployed: legal pages and in-app Terms acceptance, AI consent, branded
     - `CustomMessage_ForgotPassword`: "Reset your Rook password", with the code, its expiry, and "didn't ask? your password hasn't changed".
     - HTML with the Rook wordmark and colors plus a plain-text fallback; footer links to `/support` and `/policy`. Keep it simple, since email clients strip most CSS.
   - [x] **Password reset fixed (2026-11-29).** Resets failed with "PostConfirmation failed … ConditionalCheckFailed": Cognito also runs the PostConfirmation trigger after `ConfirmForgotPassword`, and the trigger tried to re-create the profile. It now only acts on `PostConfirmation_ConfirmSignUp`, and treats an existing profile as success. Deployed and checked with a test invoke.
-  - [ ] **Deliverability test**: sign up and reset a password with Gmail, iCloud and Outlook addresses. Codes should arrive within a minute, in the inbox, rendered correctly in light and dark mode.
+  - [x] **Deliverability test**: sign up and reset a password with Gmail, iCloud and Outlook addresses. Codes should arrive within a minute, in the inbox, rendered correctly in light and dark mode. **Verified by the owner on 2026-11-29**: the branded codes arrive, and both sign-up and password reset work end to end. Gmail was the only provider tested; spot-check iCloud and Outlook during external TestFlight.
   - [x] **Replace the support FAQ answer** once SES is live. `/support` (`packages/web/src/pages/SupportPage.tsx`) currently says: "Check your spam or junk folder for an email from no-reply@verificationemail.com. On the code screen, tap “Send a new code” to get another one. Codes expire after a while, so use the newest one." Change the sender to the custom `rookjournal.com` address. Done: it now names Rook (no-reply@rookjournal.com).
 - [ ] **Reviewer-facing failure modes**: offline at launch, the AI builder timing out, a denied motion permission and Live Activities turned off all fail gracefully (rebuild plan Phase 5 reliability items).
 - [ ] **iPad**: `TARGETED_DEVICE_FAMILY = 1` (iPhone only). It runs on iPad in compatibility mode, and reviewers may test there, so make sure nothing breaks in the iPhone-on-iPad window.

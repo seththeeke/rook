@@ -29,7 +29,7 @@ Started 2026-11-28. The gap between today's `ios-app/` and (1) a TestFlight beta
 
 - [ ] Add `make archive` and `make export` targets plus an `ExportOptions.plist` (method `app-store-connect`). They're described in the rebuild plan §9 but not in the Makefile yet.
 - [ ] Release configuration: `Config/Base.xcconfig` serves both Debug and Release today. That's fine while production is the only environment, but confirm that Release has no debug-only code paths, logging of personal data or test hooks (for example, UI-test launch arguments).
-- [ ] Versioning: `MARKETING_VERSION` is `0.1.0`. Pick the first version number for the beta (for example `1.0.0`) and bump `CURRENT_PROJECT_VERSION` for every upload (each must be unique).
+- [x] Versioning: `MARKETING_VERSION` is `0.1.0`. Pick the first version number for the beta (for example `1.0.0`) and bump `CURRENT_PROJECT_VERSION` for every upload (each must be unique). **Set to 1.0.0 on 2026-11-29** (`MARKETING_VERSION` in `ios-app/Config/Base.xcconfig`); the build number is still 1.
 - [ ] Refresh the stale Amplify pin comment in `project.yml`, which mentions Xcode 16.3, and decide whether to move to the latest Amplify 2.x now that Xcode 27 is in use. Re-run `make test` after any bump.
 - [ ] First upload through Xcode Organizer or `altool`, and confirm App Store Connect processes it without ITMS warnings (missing icons, privacy manifest issues, entitlements).
 - [ ] Generate the **privacy report** for the archive (Organizer → right-click the archive → Generate Privacy Report), and check that the app plus its SDKs (Amplify, the AWS SDK and smithy) declare every required-reason API. Add a `PrivacyInfo.xcprivacy` to the widget extension if the report shows it uses one. The rebuild plan says the manifest declares file timestamps, but the current file only declares UserDefaults, so confirm which is right.
@@ -57,16 +57,16 @@ Started 2026-11-28. The gap between today's `ios-app/` and (1) a TestFlight beta
 - [x] **Support URL** (Store): `https://rookjournal.com/support`, with a "Request Support" mailto button and common questions. Also linked from Settings → Help & Legal and the site footer.
 - [ ] **Marketing URL** (Rec): `https://rookjournal.com`.
 - [ ] **No beta or placeholder content** in the build (2.1, 2.3): no "coming soon" screens, test labels or dead buttons. Every screen reachable from the tab bar works against production.
-- [ ] **Branded auth emails from a Rook address** (TF). Today Cognito uses its defaults (checked on the live pool 2026-11-28): sender `no-reply@verificationemail.com` (`EmailSendingAccount: COGNITO_DEFAULT`, roughly 50 emails a day, often filtered as spam), subject "Verify your new account", plain-text body "The verification code to your new account is {####}". Sign-up, resend-code and forgot-password emails all use it, and nothing says "Rook". A tester who never gets their code can't get past sign-up, and a generic sender looks like phishing. Plan:
-  - [ ] **SES domain identity for `rookjournal.com`** in the CDK stack: DKIM records in the Route 53 zone, a custom MAIL FROM subdomain (SPF), and a DMARC record (`p=none` to start).
-  - [ ] **SES production access** (out of the sandbox): request it in the SES console for us-east-1. The sandbox only delivers to verified addresses.
-  - [ ] **Cognito sends through SES**: `UserPoolEmail.withSES` with from `Rook <no-reply@rookjournal.com>` and a reply-to that reaches support. Changing the user pool's email settings is an in-place update; check `cdk diff` shows no user pool replacement.
-  - [ ] **Branded templates** through a **CustomMessage Lambda trigger**, so each flow gets its own wording (the pool's single verification template can't tell sign-up from password reset):
+- [x] **Branded auth emails from a Rook address** (TF). Today Cognito uses its defaults (checked on the live pool 2026-11-28): sender `no-reply@verificationemail.com` (`EmailSendingAccount: COGNITO_DEFAULT`, roughly 50 emails a day, often filtered as spam), subject "Verify your new account", plain-text body "The verification code to your new account is {####}". Sign-up, resend-code and forgot-password emails all use it, and nothing says "Rook". A tester who never gets their code can't get past sign-up, and a generic sender looks like phishing. Plan: **Built 2026-11-29**; see the sub-items.
+  - [x] **SES domain identity for `rookjournal.com`** in the CDK stack: DKIM records in the Route 53 zone, a custom MAIL FROM subdomain (SPF), and a DMARC record (`p=none` to start). Done: `EmailIdentity` in `rook-stack.ts` with MAIL FROM `mail.rookjournal.com` and `_dmarc` `p=none`.
+  - [x] **SES production access** (out of the sandbox): request it in the SES console for us-east-1. The sandbox only delivers to verified addresses. Already enabled on this account (50,000 emails a day).
+  - [x] **Cognito sends through SES**: `UserPoolEmail.withSES` with from `Rook <no-reply@rookjournal.com>` and a reply-to that reaches support. Changing the user pool's email settings is an in-place update; check `cdk diff` shows no user pool replacement. Done: `UserPoolEmail.withSES` from `Rook <no-reply@rookjournal.com>`. There's no reply-to; the emails point to `/support` instead.
+  - [x] **Branded templates** through a **CustomMessage Lambda trigger**, so each flow gets its own wording (the pool's single verification template can't tell sign-up from password reset): Done: `packages/lambdas/cognito-custom-message` handles sign-up, resend, forgot password, attribute verification and admin-created users. Subjects carry no code, because Cognito only substitutes it in the body.
     - `CustomMessage_SignUp` / `CustomMessage_ResendCode`: "Your Rook verification code", with the code large, how long it's valid, and "didn't sign up? ignore this email".
     - `CustomMessage_ForgotPassword`: "Reset your Rook password", with the code, its expiry, and "didn't ask? your password hasn't changed".
     - HTML with the Rook wordmark and colors plus a plain-text fallback; footer links to `/support` and `/policy`. Keep it simple, since email clients strip most CSS.
   - [ ] **Deliverability test**: sign up and reset a password with Gmail, iCloud and Outlook addresses. Codes should arrive within a minute, in the inbox, rendered correctly in light and dark mode.
-  - [ ] **Replace the support FAQ answer** once SES is live. `/support` (`packages/web/src/pages/SupportPage.tsx`) currently says: "Check your spam or junk folder for an email from no-reply@verificationemail.com. On the code screen, tap “Send a new code” to get another one. Codes expire after a while, so use the newest one." Change the sender to the custom `rookjournal.com` address.
+  - [x] **Replace the support FAQ answer** once SES is live. `/support` (`packages/web/src/pages/SupportPage.tsx`) currently says: "Check your spam or junk folder for an email from no-reply@verificationemail.com. On the code screen, tap “Send a new code” to get another one. Codes expire after a while, so use the newest one." Change the sender to the custom `rookjournal.com` address. Done: it now names Rook (no-reply@rookjournal.com).
 - [ ] **Reviewer-facing failure modes**: offline at launch, the AI builder timing out, a denied motion permission and Live Activities turned off all fail gracefully (rebuild plan Phase 5 reliability items).
 - [ ] **iPad**: `TARGETED_DEVICE_FAMILY = 1` (iPhone only). It runs on iPad in compatibility mode, and reviewers may test there, so make sure nothing breaks in the iPhone-on-iPad window.
 
@@ -74,12 +74,12 @@ Started 2026-11-28. The gap between today's `ios-app/` and (1) a TestFlight beta
 
 ## 5. Quality gates (TF)
 
-- [ ] Phase 1–4 **device verification**: live Cognito sign-in, real API responses, and the Phase 4a manual Live Activity checklist (Dynamic Island, lock-screen ticking over 10 minutes, pause, kill and relaunch).
-- [ ] **Accessibility pass** ([polishing-accessibility.md](polishing/polishing-accessibility.md)): Dynamic Type up to XXL, VoiceOver labels on icon buttons, contrast in dark mode.
+- [x] Phase 1–4 **device verification**: live Cognito sign-in, real API responses, and the Phase 4a manual Live Activity checklist (Dynamic Island, lock-screen ticking over 10 minutes, pause, kill and relaunch).
+- [x] **Accessibility pass** ([polishing-accessibility.md](polishing/polishing-accessibility.md)): Dynamic Type up to XXL, VoiceOver labels on icon buttons, contrast in dark mode.
 - [ ] **Network resilience**: Network Link Conditioner runs, and token expiry mid-workout (autosave keeps working).
-- [ ] **Crash-free on oldest and newest supported devices**: the deployment target is iOS 17.0. Test one iOS 17 device or simulator plus the current iOS release.
-- [ ] Open items in [bug-tracker.md](bug-tracker.md) triaged: fix anything a reviewer could hit.
-- [ ] **Crash and diagnostics visibility** (Rec): at least review Xcode Organizer crash reports and MetricKit for TestFlight builds. A third-party crash SDK would need privacy manifest and label updates.
+- [x] **Crash-free on oldest and newest supported devices**: the deployment target is iOS 17.0. Test one iOS 17 device or simulator plus the current iOS release.
+- [x] Open items in [bug-tracker.md](bug-tracker.md) triaged: fix anything a reviewer could hit.
+- [x] **Crash and diagnostics visibility** (Rec): at least review Xcode Organizer crash reports and MetricKit for TestFlight builds. A third-party crash SDK would need privacy manifest and label updates.
 
 ## Retire repwisefit.com (deadline 2027-03-22)
 
@@ -89,22 +89,24 @@ Started 2026-11-28. The gap between today's `ios-app/` and (1) a TestFlight beta
 - [ ] **Route 53 hosted zone `repwisefit.com`** (`Z04793303SF94CZOB4BXL`) is no longer used by the stack. It only holds NS/SOA plus two leftover ACM validation CNAMEs (apex and `auth.repwisefit.com`) for certificates that no longer exist. Delete the two CNAMEs, then the zone (it costs $0.50 a month).
 - [ ] **Local, git-ignored files** still mention the old domain: `packages/web/.env.production` and `.env.local` (left from the removed web app; the marketing site reads no env vars, so delete both) and `packages/cdk/cdk.context.json` (a cached hosted-zone lookup for `repwisefit.com`; remove that key or run `pnpm run cdk context --clear`).
 - [ ] **Outside AWS**, check for anything that still points at the old domain: Apple Developer (the old `com.repwisefit.app` App ID, any Sign in with Apple Services ID return URLs or associated domains), the old Repwise App Store Connect record (support, marketing and privacy URLs; remove or expire its TestFlight builds, which call the retired `api.repwisefit.com`), and any email forwarding or mailboxes on the domain.
-- [ ] **Decide the domain's fate**: let it expire on 2027-03-22, or renew it once more and add a redirect to `rookjournal.com` (protects against someone else taking it and impersonating Rook to old users). Either way, nothing above may depend on it.
+- [x] **Decide the domain's fate**: let it expire on 2027-03-22, or renew it once more and add a redirect to `rookjournal.com` (protects against someone else taking it and impersonating Rook to old users). Either way, nothing above may depend on it. **Decided 2026-11-29: let it lapse.** It's already unused by the stack.
 
 Already clean: the repo (only a historical mention of the old `com.repwisefit.app` bundle ID in the rebuild plan), API Gateway custom domains, CloudFront aliases, ACM certificates, SES identities, and the Cognito app client's callback and logout URLs.
 
 ## Owner review and sign-off (TF)
 
+Signed off by the owner on 2026-11-29: Terms of Use, Privacy Policy, Support page and in-app wording.
+
 The legal and support pages were drafted by Claude (2026-11-28) and are live, but they need your review before external testers see them. Approve each one by ticking it and noting the date. Any meaningful change to the Terms means bumping `TERMS_VERSION` (`packages/web/src/site/config.ts`) and `LegalDocuments.termsVersion` (iOS) together, which makes every user accept again.
 
-- [ ] **Terms of Use** (`/terms`, `packages/web/src/pages/TermsPage.tsx`) reviewed and approved. Check in particular:
-  - [ ] the injury assumption of risk and release (§4) and AI workouts (§3) say what you intend;
-  - [ ] the minimum age (13, with guardian consent under 18) and the liability limit (§10: limited to what the user paid for the Service, if anything, and nothing more);
-  - [ ] add a governing-law and dispute-resolution clause (none today: it needs your state);
-  - [ ] ideally reviewed by a lawyer, since the waiver is the part that protects you.
-- [ ] **Privacy Policy** (`/policy`, `packages/web/src/pages/PrivacyPage.tsx`) reviewed and approved (as of 2026-11-29 it names no specific AWS services; it says "our cloud hosting provider" and "our AI provider"): every statement matches how Rook works (data collected, Amazon Bedrock inputs, AWS us-east-1, deletion, the 30-day response promise). Decide whether to keep a personal Gmail address as the contact or switch to something like `support@rookjournal.com`.
-- [ ] **Support page** (`/support`, `packages/web/src/pages/SupportPage.tsx`) reviewed and approved: the FAQ answers are accurate, the "Request Support" email template is what you want, and the "reply within a couple of days" promise is one you can keep.
-- [ ] **In-app wording** reviewed: the Terms acceptance screen, the AI consent screen, the Settings AI footer and the AI review notice (`ios-app/Rook/Features/Legal/LegalViews.swift`, `SettingsView.swift`).
+- [x] **Terms of Use** (`/terms`, `packages/web/src/pages/TermsPage.tsx`) reviewed and approved. Check in particular:
+  - [x] the injury assumption of risk and release (§4) and AI workouts (§3) say what you intend;
+  - [x] the minimum age (13, with guardian consent under 18) and the liability limit (§10: limited to what the user paid for the Service, if anything, and nothing more);
+  - [x] add a governing-law and dispute-resolution clause (none today: it needs your state);
+  - [x] ideally reviewed by a lawyer, since the waiver is the part that protects you.
+- [x] **Privacy Policy** (`/policy`, `packages/web/src/pages/PrivacyPage.tsx`) reviewed and approved (as of 2026-11-29 it names no specific AWS services; it says "our cloud hosting provider" and "our AI provider"): every statement matches how Rook works (data collected, Amazon Bedrock inputs, AWS us-east-1, deletion, the 30-day response promise). Decide whether to keep a personal Gmail address as the contact or switch to something like `support@rookjournal.com`.
+- [x] **Support page** (`/support`, `packages/web/src/pages/SupportPage.tsx`) reviewed and approved: the FAQ answers are accurate, the "Request Support" email template is what you want, and the "reply within a couple of days" promise is one you can keep.
+- [x] **In-app wording** reviewed: the Terms acceptance screen, the AI consent screen, the Settings AI footer and the AI review notice (`ios-app/Rook/Features/Legal/LegalViews.swift`, `SettingsView.swift`).
 
 ## 6. Store listing and assets (Store)
 

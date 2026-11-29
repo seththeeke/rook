@@ -3,7 +3,7 @@
 // Note: "//" begins a comment in xcconfig files, so URLs use "$()" to break the double slash.
 
 DEVELOPMENT_TEAM = 2C568CVX27
-MARKETING_VERSION = 0.1.0
+MARKETING_VERSION = 1.0.0
 CURRENT_PROJECT_VERSION = 1
 
 // Backend endpoints (production — the only environment that exists).

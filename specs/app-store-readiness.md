@@ -11,7 +11,10 @@ Started 2026-11-28. The gap between today's `ios-app/` and (1) a TestFlight beta
 2. Version 1.0 → **Copyright**, **App Review Information** sign-in (demo account) and contact name/phone.
 3. TestFlight → Test Information → **Beta App Review** contact and sign-in, then paste the Review Notes from [app-store-connect-content.md](app-store-connect-content.md) §5.
 4. Business → **EU trader status**.
-5. **Approve the uploaded screenshots**, then upload a fresh build (`make upload`, which carries the updated privacy manifest) and attach it to version 1.0.
+5. ~~Approve the screenshots, upload a fresh build and attach it~~ **Done 2026-11-29:** the owner approved the screenshots. Build **1.0.0 (202611291310)**, with the updated privacy manifest, is attached to version 1.0 and saved. "Add for Review" is enabled, and the iPad screenshot tab dropped off with the iPhone-only build.
+6. App Information → **App Compliance**: declare Rook is **not a regulated medical device** (new EU/EEA, UK and US banner). The China AIGC and security-assessment banners don't apply, since China mainland is excluded.
+7. Quick checks before submitting: run on an iPad (compatibility mode); deny Motion & Fitness; turn Live Activities off; try an AI build on a weak connection.
+8. Optional: external TestFlight group, which needs Beta App Review. Then **Add for Review**, with **Manually release this version** selected.
 
 Built and deployed: legal pages and in-app Terms acceptance, AI consent, branded auth emails from `no-reply@rookjournal.com`, gym management in Profile, version 1.0.0, owner sign-off, and the full quality pass, including network resilience.
 

@@ -1,6 +1,6 @@
 # Rook
 
-Fitness app for building (manually or with AI), executing, and tracking workouts, with goals and a social feed. Native iOS app (SwiftUI in `ios-app/`) on an AWS serverless backend, plus a static marketing website at `rookjournal.com`. The app was formerly called Repwise: the stack ID `RepwiseStack`, the `repwise-*` DynamoDB tables and the `repwise-user-pool` Cognito pool keep the old name on purpose because they are stateful (renaming replaces them and loses data). Use Rook everywhere else. Product overview: [README.md](README.md). Human setup guide: [DEPLOYMENT.md](DEPLOYMENT.md).
+Fitness app for building (manually or with AI), executing, and tracking workouts, with goals and a social feed. Native iOS app (SwiftUI in `ios-app/`) on an AWS serverless backend, plus a static marketing website at `rookjournal.com`. The app was formerly called Repwise: the stack ID `RepwiseStack`, the `repwise-*` DynamoDB tables and the `repwise-user-pool` Cognito pool keep the old name on purpose because they are stateful (renaming replaces them and loses data). Use Rook everywhere else. Product overview: [README.md](README.md). Repo layout and commands: [DEVELOPMENT.md](DEVELOPMENT.md). Human setup guide: [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Layout (pnpm monorepo, `packages/**`)
 

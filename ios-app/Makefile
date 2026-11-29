@@ -14,7 +14,10 @@ RESULT_BUNDLE := $(BUILD_DIR)/RookTests.xcresult
 XCODE_FLAGS := -skipPackagePluginValidation -skipMacroValidation
 # Release builds: every archive gets a unique, increasing build number (CFBundleVersion for the app and
 # its widget extension). The version (MARKETING_VERSION) lives in Config/Base.xcconfig.
-BUILD_NUMBER ?= $(shell date +%Y%m%d%H%M)
+# Evaluated once (`:=`), so the archive and the messages agree; override with `make upload BUILD_NUMBER=…`.
+ifndef BUILD_NUMBER
+BUILD_NUMBER := $(shell date +%Y%m%d%H%M)
+endif
 ARCHIVE := $(BUILD_DIR)/Rook.xcarchive
 EXPORT_DIR := $(BUILD_DIR)/export
 EXPORT_OPTIONS := Config/ExportOptions.plist

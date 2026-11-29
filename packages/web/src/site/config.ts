@@ -1,6 +1,12 @@
-/** Where every "get early access" call to action sends people (opens their mail app). */
+/** The footer's and FAQ's "email us" link (opens the visitor's mail app). */
 export const CONTACT_EMAIL = 'seththeeke@gmail.com';
-export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Rook early access')}`;
+export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Hello from rookjournal.com')}`;
+
+/**
+ * The App Store listing every download button points to. PLACEHOLDER until the app is live: replace with
+ * the real apps.apple.com URL (tracked in specs/app-store-readiness.md).
+ */
+export const APP_STORE_URL = '#';
 
 /** "Request Support" on /support. */
 export const SUPPORT_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Rook support request')}&body=${encodeURIComponent(

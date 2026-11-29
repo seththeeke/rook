@@ -20,7 +20,7 @@ export function PrivacyPage() {
           <li>We collect what Rook needs to run: your account, your profile and the workouts you log.</li>
           <li>We don't sell your data, show ads, or track you across other apps and websites.</li>
           <li>
-            The AI workout builder sends some of your workout data to our AI provider, Amazon Bedrock, but only after
+            The AI workout builder sends some of your workout data to our AI provider, but only after
             you agree. You can turn it off at any time.
           </li>
           <li>You can delete your account and all of its data from inside the app.</li>
@@ -37,8 +37,8 @@ export function PrivacyPage() {
 
       <DocSection title="Information we collect">
         <p>
-          <strong>Account information.</strong> Your email address, username, display name and password. Sign-in is
-          handled by Amazon Cognito: your password is never stored by us in readable form.
+          <strong>Account information.</strong> Your email address, username, display name and password. Your password
+          is never stored in readable form.
         </p>
         <p>
           <strong>Profile and preferences.</strong> Your weight unit (lbs or kg), the gyms you set up and the equipment
@@ -85,11 +85,10 @@ export function PrivacyPage() {
 
       <DocSection id="ai" title="The AI workout builder">
         <p>
-          Rook can build a workout for you with AI. The AI runs on <strong>Amazon Bedrock</strong>, a service from
-          Amazon Web Services, using Amazon's foundation models. Before you use it for the first time, the app asks
-          for your permission.
+          Rook can build a workout for you with AI. The AI runs on a third-party AI service. Before you use it for
+          the first time, the app asks for your permission.
         </p>
-        <p>When you ask for a workout or ask the AI to replace exercises, our servers send Amazon Bedrock:</p>
+        <p>When you ask for a workout or ask the AI to replace exercises, our servers send our AI provider:</p>
         <ul>
           <li>the request you typed (for example “45 minute push day”),</li>
           <li>the equipment available at the gym you picked,</li>
@@ -97,13 +96,13 @@ export function PrivacyPage() {
           <li>a summary of your recent workouts (exercises, sets, reps and weights), so the plan can vary your training.</li>
         </ul>
         <p>
-          We don't send your email address, name or password. According to AWS, Amazon Bedrock doesn't store your
-          prompts or the responses, and doesn't use them to train its models. Our own record of a generation in
+          We don't send your email address, name or password. Our AI provider doesn't store your requests or the
+          responses, and doesn't use them to train its models. Our own record of a generation in
           progress is deleted automatically within minutes. The request you typed is kept with the workout you save.
         </p>
         <p>
           You can withdraw permission at any time in the app under <strong>Settings → AI Workout Builder</strong>.
-          When it's off, nothing is sent to Amazon Bedrock and the AI builder is unavailable; you can still build
+          When it's off, nothing is sent to our AI provider and the AI builder is unavailable; you can still build
           workouts yourself.
         </p>
       </DocSection>
@@ -112,11 +111,11 @@ export function PrivacyPage() {
         <p>We share information only with the service providers that run Rook for us, under their data protection terms:</p>
         <ul>
           <li>
-            <strong>Amazon Web Services</strong>: hosting, database, sign-in (Amazon Cognito) and account emails, in
-            the United States (us-east-1).
+            <strong>Our cloud hosting provider</strong>: servers, database, sign-in and account emails, in the United
+            States.
           </li>
           <li>
-            <strong>Amazon Bedrock</strong>: AI workout generation, only with your permission (see above).
+            <strong>Our AI provider</strong>: AI workout generation, only with your permission (see above).
           </li>
           <li>
             <strong>Apple</strong>: app distribution through the App Store and TestFlight, and crash reports if you
@@ -168,7 +167,7 @@ export function PrivacyPage() {
 
       <DocSection title="Security">
         <p>
-          Data is encrypted in transit (HTTPS) and stored with Amazon Web Services, which encrypts it at rest. Access
+          Data is encrypted in transit (HTTPS) and encrypted at rest by our cloud hosting provider. Access
           is limited to what's needed to run Rook. No system is perfectly secure, so please use a strong, unique
           password.
         </p>

@@ -11,15 +11,12 @@ function AppCard({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-function Caption({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
+function Caption({ icon, title }: { icon: ReactNode; title: string }) {
   return (
-    <div className="mt-5">
-      <h3 className="flex items-center gap-2 font-display text-xl font-bold">
-        {icon}
-        {title}
-      </h3>
-      <p className="mt-2 leading-relaxed text-rook-muted">{children}</p>
-    </div>
+    <h3 className="mt-5 flex items-center gap-2 font-display text-xl font-bold">
+      {icon}
+      {title}
+    </h3>
   );
 }
 
@@ -37,8 +34,7 @@ export function Analytics() {
             <span className="text-rook-muted">get stronger.</span>
           </SectionTitle>
           <p className="max-w-2xl text-lg leading-relaxed text-rook-muted">
-            Every set you log feeds your progress automatically. See how each lift has moved, what your best is right now,
-            and what changed since last time.
+            Visualize your progressive overload per exercise for every lift.
           </p>
         </Reveal>
 
@@ -48,10 +44,7 @@ export function Analytics() {
               src="/app/card-trend.jpg"
               alt="Barbell Bench Press trend: 200 lbs latest, up 40 lbs (25%), charted over all time, with best, sessions and starting weight"
             />
-            <Caption icon={<LineChart className="h-5 w-5 text-primary-light" />} title="Every lift, charted">
-              Tap any exercise to see its progression over 30 days, 90 days, this year or all time, with your best, your
-              starting point, total sessions and every workout behind them.
-            </Caption>
+            <Caption icon={<LineChart className="h-5 w-5 text-primary-light" />} title="Every lift, charted" />
           </Reveal>
 
           <div className="space-y-12">
@@ -60,19 +53,14 @@ export function Analytics() {
                 src="/app/card-records.jpg"
                 alt="Personal Records for the last 30 days: Leg Press 390 lbs, Deadlift 310 lbs, Back Squat 270 lbs, with sparklines"
               />
-              <Caption icon={<CalendarRange className="h-5 w-5 text-gold" />} title="PRs for any window">
-                Switch Personal Records between the last 30 days, 90 days and all time. Sparklines show the climb.
-              </Caption>
+              <Caption icon={<CalendarRange className="h-5 w-5 text-gold" />} title="PRs for any window" />
             </Reveal>
             <Reveal delayMs={200}>
               <AppCard
                 src="/app/card-recent.jpg"
                 alt="Recent Exercises: Barbell Bench Press 200 lbs, Incline Dumbbell Press 62.5 lbs, Lateral Raise 22.5 lbs, all yesterday"
               />
-              <Caption icon={<TrendingUp className="h-5 w-5 text-mint" />} title="Your latest lifts at a glance">
-                Recent Exercises lists the latest weight for every lift you've trained, when you did it, and how it moved
-                since the session before. Tap one to open its full trend.
-              </Caption>
+              <Caption icon={<TrendingUp className="h-5 w-5 text-mint" />} title="Your latest lifts at a glance" />
             </Reveal>
           </div>
         </div>

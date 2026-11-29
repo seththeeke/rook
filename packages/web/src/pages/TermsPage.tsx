@@ -145,7 +145,7 @@ export function TermsPage() {
           for any indirect, incidental, special, consequential or punitive damages, or for any personal injury,
           illness, death, or loss of data, arising out of or related to the Service or these Terms, even if we were
           told such damages were possible. Our total liability for any claim related to the Service is limited to the
-          greater of the amount you paid us for the Service in the past 12 months or US $50.
+          amount you paid us for the Service, if anything, and nothing more.
         </p>
         <p>
           Some places don't allow certain warranties or liabilities to be excluded or limited, so some of the above

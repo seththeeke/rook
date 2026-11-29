@@ -1,8 +1,6 @@
-import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
-import { Flame, Trophy } from 'lucide-react';
 import { PulseCanvas } from './PulseCanvas';
-import { EarlyAccessButton, ScreenPhone } from '../site/ui';
+import { AppStoreButton, ScreenPhone } from '../site/ui';
 
 const HEADLINE = [['Build', 'it.'], ['Start', 'it.'], ['Log', 'every', 'rep.']];
 const WORD_DELAY_MS = 90;
@@ -37,16 +35,6 @@ function KineticHeadline() {
   );
 }
 
-function Chip({ children, className }: { children: ReactNode; className: string }) {
-  return (
-    <div
-      className={`absolute z-20 hidden items-center gap-2 rounded-2xl border border-white/10 bg-rook-surface/80 px-3.5 py-2.5 text-sm font-semibold shadow-2xl backdrop-blur-md sm:flex ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
 export function Hero() {
   return (
     <section className="relative flex min-h-[100svh] items-center overflow-hidden pt-16">
@@ -55,28 +43,18 @@ export function Hero() {
 
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-4 py-16 sm:px-8 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
-          <p
-            className="mb-6 inline-flex animate-[rk-rise_0.8s_ease-out_both] items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-rook-muted backdrop-blur"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-[rk-ping_1.4s_ease-out_infinite] rounded-full bg-mint" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-mint" />
-            </span>
-            Now in early access for iPhone
-          </p>
           <KineticHeadline />
           <p
             className="mt-8 max-w-xl animate-[rk-rise_0.9s_ease-out_both] text-lg leading-relaxed text-rook-muted sm:text-xl"
             style={{ animationDelay: '900ms' }}
           >
-            Rook builds your workout with AI, runs it from your Lock Screen and Dynamic Island, and keeps score of every
-            streak and PR, so all you have to do is lift.
+            Rook is the simplest way to build and track your daily lifts.
           </p>
           <div
             className="mt-10 flex animate-[rk-rise_0.9s_ease-out_both] flex-wrap items-center gap-x-8 gap-y-5"
             style={{ animationDelay: '1100ms' }}
           >
-            <EarlyAccessButton />
+            <AppStoreButton />
             <a
               href="#how-it-works"
               className="text-base font-medium text-rook-muted underline-offset-8 transition hover:text-white hover:underline"
@@ -96,20 +74,9 @@ export function Hero() {
           <div className="animate-[rk-float_7s_ease-in-out_infinite]">
             <ScreenPhone src="/app/dashboard.jpg" alt="The Rook dashboard: 6-day streak, 20 workouts this month, steps and personal records" eager />
           </div>
-          <Chip className="-left-24 top-28 animate-[rk-float_6s_ease-in-out_infinite]">
-            <Flame className="h-4 w-4 text-heat" /> 6-day streak
-          </Chip>
-          <Chip className="-right-24 bottom-10 animate-[rk-float_8s_ease-in-out_infinite_1s]">
-            <Trophy className="h-4 w-4 text-gold" /> New PR · Deadlift
-          </Chip>
         </motion.div>
       </div>
 
-      <div aria-hidden className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 animate-[rk-float_2.4s_ease-in-out_infinite] md:block">
-        <span className="block h-10 w-6 rounded-full border-2 border-white/20">
-          <span className="mx-auto mt-2 block h-2 w-1 rounded-full bg-white/40" />
-        </span>
-      </div>
     </section>
   );
 }

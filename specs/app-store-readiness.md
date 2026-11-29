@@ -66,9 +66,11 @@ Started 2026-11-28. The gap between today's `ios-app/` and (1) a TestFlight beta
     - `CustomMessage_ForgotPassword`: "Reset your Rook password", with the code, its expiry, and "didn't ask? your password hasn't changed".
     - HTML with the Rook wordmark and colors plus a plain-text fallback; footer links to `/support` and `/policy`. Keep it simple, since email clients strip most CSS.
   - [ ] **Deliverability test**: sign up and reset a password with Gmail, iCloud and Outlook addresses. Codes should arrive within a minute, in the inbox, rendered correctly in light and dark mode.
-  - [ ] Update the support FAQ ("I didn't get my verification code"), which names `no-reply@verificationemail.com`, to the new sender.
+  - [ ] **Replace the support FAQ answer** once SES is live. `/support` (`packages/web/src/pages/SupportPage.tsx`) currently says: "Check your spam or junk folder for an email from no-reply@verificationemail.com. On the code screen, tap “Send a new code” to get another one. Codes expire after a while, so use the newest one." Change the sender to the custom `rookjournal.com` address.
 - [ ] **Reviewer-facing failure modes**: offline at launch, the AI builder timing out, a denied motion permission and Live Activities turned off all fail gracefully (rebuild plan Phase 5 reliability items).
 - [ ] **iPad**: `TARGETED_DEVICE_FAMILY = 1` (iPhone only). It runs on iPad in compatibility mode, and reviewers may test there, so make sure nothing breaks in the iPhone-on-iPad window.
+
+- [ ] **Profile and gym features the privacy policy describes** (TF). The policy's "Profile and preferences" paragraph says Rook stores "your weight unit (lbs or kg), the gyms you set up and the equipment they have, and, if you add them, a bio and profile photo", but the iOS app only partly supports this today. Onboarding creates a single gym named "My Gym" with the equipment picked there, and after that there's no way in the app to rename it, change its equipment, add or delete gyms, or change the default. There's also no way to edit the display name, bio or profile photo: the profile screen is read-only, and the backend already accepts `displayName`, `bio` and `profilePhoto` on `PATCH /users/me` and has full gym CRUD. Either build these (gym management in Settings, profile editing with a photo picker and upload) or trim the policy to what the app collects before launch.
 
 ## 5. Quality gates (TF)
 
@@ -97,10 +99,10 @@ The legal and support pages were drafted by Claude (2026-11-28) and are live, bu
 
 - [ ] **Terms of Use** (`/terms`, `packages/web/src/pages/TermsPage.tsx`) reviewed and approved. Check in particular:
   - [ ] the injury assumption of risk and release (§4) and AI workouts (§3) say what you intend;
-  - [ ] the minimum age (13, with guardian consent under 18) and the US $50 liability cap (§10);
+  - [ ] the minimum age (13, with guardian consent under 18) and the liability limit (§10: limited to what the user paid for the Service, if anything, and nothing more);
   - [ ] add a governing-law and dispute-resolution clause (none today: it needs your state);
   - [ ] ideally reviewed by a lawyer, since the waiver is the part that protects you.
-- [ ] **Privacy Policy** (`/policy`, `packages/web/src/pages/PrivacyPage.tsx`) reviewed and approved: every statement matches how Rook works (data collected, Amazon Bedrock inputs, AWS us-east-1, deletion, the 30-day response promise). Decide whether to keep a personal Gmail address as the contact or switch to something like `support@rookjournal.com`.
+- [ ] **Privacy Policy** (`/policy`, `packages/web/src/pages/PrivacyPage.tsx`) reviewed and approved (as of 2026-11-29 it names no specific AWS services; it says "our cloud hosting provider" and "our AI provider"): every statement matches how Rook works (data collected, Amazon Bedrock inputs, AWS us-east-1, deletion, the 30-day response promise). Decide whether to keep a personal Gmail address as the contact or switch to something like `support@rookjournal.com`.
 - [ ] **Support page** (`/support`, `packages/web/src/pages/SupportPage.tsx`) reviewed and approved: the FAQ answers are accurate, the "Request Support" email template is what you want, and the "reply within a couple of days" promise is one you can keep.
 - [ ] **In-app wording** reviewed: the Terms acceptance screen, the AI consent screen, the Settings AI footer and the AI review notice (`ios-app/Rook/Features/Legal/LegalViews.swift`, `SettingsView.swift`).
 
@@ -113,7 +115,7 @@ The legal and support pages were drafted by Claude (2026-11-28) and are live, bu
 - [ ] **App preview video** (Rec): up to 30 s; the Live Activity and builder are good subjects.
 - [ ] **Copyright** line (for example "2026 <your name or company>").
 - [ ] **Pricing and availability**: free for v1; pick territories (see the DSA item).
-- [ ] Website (`packages/web`): add App Store and TestFlight links once there's a public beta or listing. Today every CTA is a `mailto:`.
+- [ ] **Website App Store link and badge**: every call to action on `rookjournal.com` (header, hero, final section) is now a "Download on the App Store" button pointing at a **placeholder** (`APP_STORE_URL = '#'` in `packages/web/src/site/config.ts`). Once the listing exists, set it to the real `https://apps.apple.com/...` URL, and replace the placeholder button (`AppStoreButton` in `packages/web/src/site/ui.tsx`) with Apple's official "Download on the App Store" badge artwork from Apple's marketing resources, which Apple's guidelines require instead of a look-alike. Until then the buttons go nowhere, so don't deploy the site publicly before launch (or point the link at a TestFlight public link in the meantime).
 
 ## 7. TestFlight rollout
 

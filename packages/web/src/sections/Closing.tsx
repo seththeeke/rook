@@ -1,16 +1,16 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { CONTACT_EMAIL, CONTACT_HREF } from '../site/config';
-import { EarlyAccessButton, Eyebrow, Reveal, SectionTitle } from '../site/ui';
+import { AppStoreButton, Eyebrow, Reveal, SectionTitle } from '../site/ui';
 
 const FAQS = [
   {
     q: 'How do I get Rook?',
-    a: 'Rook is in early access on iPhone. Tap “Get early access”, send us a note, and we’ll get you set up with an invite.',
+    a: 'Download Rook for free from the App Store on your iPhone, create an account, and you’re ready for your first workout.',
   },
   {
     q: 'What do I need?',
-    a: 'An iPhone running iOS 17 or later. Live Activities and the Dynamic Island light up on the iPhones that support them.',
+    a: 'An iPhone running iOS 17 or later.',
   },
   {
     q: 'Do I have to use the AI builder?',
@@ -18,7 +18,7 @@ const FAQS = [
   },
   {
     q: 'Does it work if I close the app mid-workout?',
-    a: 'Yes. Rook saves as you go, and your session keeps running on the Lock Screen and Dynamic Island while your phone is locked.',
+    a: 'Yes. Rook saves as you go, and your session keeps running on the Lock Screen while your phone is locked.',
   },
   {
     q: 'Is there a web version?',
@@ -94,9 +94,9 @@ export function FinalCta() {
               <span className="rk-gradient-text">Start lifting.</span>
             </h2>
             <p className="mx-auto mb-10 max-w-md text-lg text-white/70">
-              Rook is in early access. Reach out and we’ll get you in.
+              Free on iPhone.
             </p>
-            <EarlyAccessButton />
+            <AppStoreButton />
           </div>
         </div>
       </Reveal>
@@ -121,7 +121,6 @@ export function Footer() {
               ['How it works', '/#how-it-works'],
               ['Live Activity', '/#live-activity'],
               ['Analytics', '/#analytics'],
-              ['Widgets', '/#widgets'],
             ].map(([label, href]) => (
               <li key={href}>
                 <a href={href} className="text-rook-muted transition hover:text-white">
@@ -158,7 +157,7 @@ export function Footer() {
       <div className="border-t border-white/[0.06]">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-rook-faint sm:flex-row sm:justify-between sm:px-8">
           <p>© {new Date().getFullYear()} Rook. All rights reserved.</p>
-          <p>iPhone, Dynamic Island and Live Activities are trademarks of Apple Inc.</p>
+          <p>Apple, the Apple logo, iPhone and App Store are trademarks of Apple Inc.</p>
         </div>
       </div>
     </footer>

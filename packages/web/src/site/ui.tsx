@@ -1,6 +1,5 @@
 import { useRef, type ReactNode } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { CONTACT_HREF } from './config';
+import { APP_STORE_URL } from './config';
 import { useInView } from './hooks';
 
 /** Fades, lifts and un-blurs its children the first time they scroll into view. */
@@ -40,14 +39,27 @@ export function SectionTitle({ children, className = '' }: { children: ReactNode
   );
 }
 
-/** The one call to action: an email asking for early access, with a spinning gradient rim. */
-export function EarlyAccessButton({ size = 'lg' }: { size?: 'md' | 'lg' }) {
-  const pad = size === 'lg' ? 'px-7 py-4 text-base' : 'px-5 py-2.5 text-sm';
+/**
+ * The one call to action: download Rook from the App Store. A placeholder in the badge's style; before
+ * launch, swap in Apple's official "Download on the App Store" badge artwork and the real link
+ * (see specs/app-store-readiness.md).
+ */
+export function AppStoreButton({ size = 'lg' }: { size?: 'md' | 'lg' }) {
+  const lg = size === 'lg';
   return (
-    <a href={CONTACT_HREF} className="rk-rim group inline-flex rounded-full font-semibold text-white">
-      <span className={`inline-flex items-center gap-2 rounded-full bg-rook-ink transition group-hover:bg-[#1a1726] ${pad}`}>
-        Get early access
-        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+    <a
+      href={APP_STORE_URL}
+      aria-label="Download Rook on the App Store"
+      className={`inline-flex items-center gap-2.5 rounded-xl border border-white/25 bg-black text-white transition hover:border-white/50 hover:bg-[#111] ${
+        lg ? 'px-5 py-2.5' : 'px-3.5 py-1.5'
+      }`}
+    >
+      <svg aria-hidden viewBox="0 0 384 512" className={lg ? 'h-7 w-7' : 'h-5 w-5'} fill="currentColor">
+        <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
+      </svg>
+      <span className="flex flex-col text-left leading-none">
+        <span className={lg ? 'text-[11px]' : 'text-[9px]'}>Download on the</span>
+        <span className={`font-semibold tracking-tight ${lg ? 'mt-0.5 text-xl' : 'mt-px text-base'}`}>App Store</span>
       </span>
     </a>
   );

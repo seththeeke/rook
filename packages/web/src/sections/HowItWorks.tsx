@@ -18,17 +18,10 @@ type Step = {
 // packages/web/scripts/import-app-screens.py). Tap points come from the capture's taps.json.
 const STEPS: Step[] = [
   {
-    id: 'unlock',
-    label: 'Unlock',
-    title: 'Your week is waiting on your home screen.',
-    body: 'Unlock your phone and Rook’s widget is already there: workouts and sauna sessions this month, today’s steps, and the days you’ve trained this week.',
-    frames: [{ src: '/app/home.jpg', alt: 'iPhone home screen with the Rook widget showing 20 workouts, 4 saunas and 8,432 steps' }],
-  },
-  {
     id: 'open',
     label: 'Open',
     title: 'Tap Rook.',
-    body: 'One tap opens your dashboard: your streak, the last 30 days, personal records and this week, ready before your first warm-up set.',
+    body: 'Your widget keeps your week on the home screen; one tap opens your dashboard: your streak, the last 30 days, personal records and this week, ready before your first warm-up set.',
     frames: [{ src: '/app/home.jpg', alt: 'Tapping the Rook app icon on the home screen', tap: { x: 0.389, y: 0.466 } }],
   },
   {
@@ -63,7 +56,7 @@ const STEPS: Step[] = [
     id: 'lock',
     label: 'Lock',
     title: 'Lock your phone. Your workout keeps going.',
-    body: 'Your timer, current exercise and weight stay on the Lock Screen and in the Dynamic Island. Pause or skip to the next lift without unlocking.',
+    body: 'Your timer, current exercise and weight stay on the Lock Screen. Pause or skip to the next lift without unlocking.',
     frames: [{ src: '/app/lock-screen.jpg', alt: 'iPhone Lock Screen showing the Rook workout Live Activity with pause and next buttons' }],
   },
 ];
@@ -114,7 +107,7 @@ function StepCopy({ step, index }: { step: Step; index: number }) {
   );
 }
 
-/** Desktop: the section pins a phone while scrolling walks through the six steps. */
+/** Desktop: the section pins a phone while scrolling walks through the steps. */
 function PinnedStory() {
   const ref = useRef<HTMLDivElement>(null);
   const progress = useStickyProgress(ref);
@@ -126,7 +119,7 @@ function PinnedStory() {
       <div className="sticky top-0 flex h-screen items-center">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto] items-center gap-16 px-8">
           <div>
-            <ol aria-label="Steps" className="mb-10 grid grid-cols-6 gap-2">
+            <ol aria-label="Steps" className="mb-10 grid grid-cols-5 gap-2">
               {STEPS.map((s, i) => {
                 const fill = Math.min(1, Math.max(0, progress * count - i));
                 return (
@@ -202,9 +195,9 @@ export function HowItWorks() {
         <Reveal>
           <Eyebrow>How it works</Eyebrow>
           <SectionTitle>
-            From unlock to last rep,
+            Get your workout started
             <br />
-            <span className="text-rook-muted">in six taps.</span>
+            <span className="text-rook-muted">in two clicks.</span>
           </SectionTitle>
         </Reveal>
       </div>

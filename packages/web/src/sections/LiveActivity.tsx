@@ -85,43 +85,6 @@ function ActivityCard({ s, interactive }: { s: SessionState; interactive: boolea
   );
 }
 
-/** Dynamic Island: compact pill that expands into the full activity on hover or tap. */
-function Island({ s, expanded, onToggle }: { s: SessionState; expanded: boolean; onToggle?: () => void }) {
-  const ex = WORKOUT[s.index];
-  return (
-    <motion.button
-      type="button"
-      layout
-      onClick={onToggle}
-      aria-label="Dynamic Island preview"
-      aria-expanded={expanded}
-      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-      className="mx-auto block overflow-hidden bg-black text-left text-white shadow-[0_25px_60px_-15px_rgba(124,92,250,0.6)] ring-1 ring-white/10"
-      style={{ borderRadius: expanded ? 36 : 999, width: expanded ? 340 : 230 }}
-    >
-      {expanded ? (
-        <motion.div layout="position" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-5">
-          <div className="mb-3 flex items-center justify-between">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/25">
-              <Dumbbell className="h-4 w-4 text-primary-light" />
-            </span>
-            <span className="font-mono text-3xl font-medium tabular-nums text-primary-light">{formatClock(s.seconds)}</span>
-          </div>
-          <p className="font-semibold">{ex.name}</p>
-          <p className="text-sm text-white/60">
-            {ex.sets} × {ex.reps} · {ex.weight} lbs · Exercise {s.index + 1} of {WORKOUT.length}
-          </p>
-        </motion.div>
-      ) : (
-        <motion.div layout="position" className="flex items-center justify-between px-4 py-2.5">
-          <Dumbbell className="h-4 w-4 text-primary-light" />
-          <span className="font-mono text-sm font-medium tabular-nums text-primary-light">{formatClock(s.seconds)}</span>
-        </motion.div>
-      )}
-    </motion.button>
-  );
-}
-
 /** An iPhone Lock Screen with the workout Live Activity on it. */
 function LockScreen({ s, interactive, cardBottom = 'bottom-24' }: { s: SessionState; interactive: boolean; cardBottom?: string }) {
   return (
@@ -140,38 +103,23 @@ function LockScreen({ s, interactive, cardBottom = 'bottom-24' }: { s: SessionSt
   );
 }
 
-/** A self-running lock screen, used as a step in How it works. */
-export function LockScreenScene({ active }: { active: boolean }) {
-  const s = useDemoSession(active);
-  return <LockScreen s={s} interactive={false} cardBottom="bottom-20" />;
-}
-
 export function LiveActivity() {
   const s = useDemoSession(true);
-  const [expanded, setExpanded] = useState(false);
   return (
     <section id="live-activity" className="relative scroll-mt-16 overflow-hidden py-28">
       <div aria-hidden className="absolute left-1/2 top-1/3 h-[40rem] w-[40rem] -translate-x-1/2 rounded-full bg-primary/15 blur-[140px]" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-4 sm:px-8 lg:grid-cols-2">
         <Reveal>
-          <Eyebrow>Live Activity · Dynamic Island</Eyebrow>
+          <Eyebrow>Live Activity</Eyebrow>
           <SectionTitle className="mb-6">
             Your workout,
             <br />
             <span className="rk-gradient-text">always in view.</span>
           </SectionTitle>
-          <p className="mb-10 max-w-lg text-lg leading-relaxed text-rook-muted">
-            Rook’s session timer rides along on your Lock Screen and in the Dynamic Island. Pause, rest, or jump to the
-            next lift straight from there. Go ahead, try it.
+          <p className="max-w-lg text-lg leading-relaxed text-rook-muted">
+            Lock your phone and workout without needing to constantly go back and forth to check how many reps, weight,
+            etc.
           </p>
-          <div className="rounded-3xl border border-white/[0.07] bg-rook-surface/60 p-8 backdrop-blur">
-            <p className="mb-6 text-center text-xs font-semibold uppercase tracking-[0.25em] text-rook-faint">
-              Tap the island
-            </p>
-            <div onMouseEnter={() => setExpanded(true)} onMouseLeave={() => setExpanded(false)} className="flex min-h-[150px] items-center">
-              <Island s={s} expanded={expanded} onToggle={() => setExpanded((e) => !e)} />
-            </div>
-          </div>
         </Reveal>
         <Reveal delayMs={150}>
           <div className="relative">

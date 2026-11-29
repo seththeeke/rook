@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { EarlyAccessButton } from '../site/ui';
+import { AppStoreButton } from '../site/ui';
 
 const NAV = [
   { label: 'How it works', href: '/#how-it-works' },
@@ -35,7 +35,7 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <EarlyAccessButton size="md" />
+        <AppStoreButton size="md" />
       </div>
     </header>
   );

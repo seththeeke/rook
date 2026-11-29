@@ -41,8 +41,8 @@ export function PrivacyPage() {
           is never stored in readable form.
         </p>
         <p>
-          <strong>Profile and preferences.</strong> Your weight unit (lbs or kg), the gyms you set up and the equipment
-          they have, and, if you add them, a bio and profile photo.
+          <strong>Profile and preferences.</strong> Your weight unit (lbs or kg), and the gyms you set up with the
+          equipment they have.
         </p>
         <p>
           <strong>Workout and fitness data.</strong> The workouts you build and log: exercises, sets, reps, weights,
@@ -127,8 +127,8 @@ export function PrivacyPage() {
           part of a merger or sale of Rook (in which case this policy would continue to apply to your information).
         </p>
         <p>
-          <strong>Public profile.</strong> Your username, display name, profile photo, bio, workout streak and
-          follower counts make up your Rook profile and can be seen by other Rook users. Your workouts, weights and
+          <strong>Public profile.</strong> Your username, display name and workout streak make up your Rook profile
+          and can be seen by other Rook users. Your workouts, weights and
           other fitness data are not part of it.
         </p>
       </DocSection>

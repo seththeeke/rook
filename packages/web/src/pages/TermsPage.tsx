@@ -109,7 +109,7 @@ export function TermsPage() {
           <li>break the law or violate anyone else's rights while using it;</li>
           <li>try to access other people's accounts or data, or our systems, without permission;</li>
           <li>interfere with, overload, scrape, reverse engineer or attack the Service;</li>
-          <li>use a username, photo or bio that is offensive, misleading or infringes someone else's rights.</li>
+          <li>use a username or display name that is offensive, misleading or infringes someone else's rights.</li>
         </ul>
         <p>We may suspend or close accounts that break these Terms.</p>
       </DocSection>

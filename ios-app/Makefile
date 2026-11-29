@@ -12,8 +12,14 @@ RESULT_BUNDLE := $(BUILD_DIR)/RookTests.xcresult
 # and command-line builds need these flags instead. Simulator builds are signed locally (see project.yml)
 # so Keychain entitlements are present; never pass CODE_SIGNING_ALLOWED=NO or sign-in breaks.
 XCODE_FLAGS := -skipPackagePluginValidation -skipMacroValidation
+# Release builds: every archive gets a unique, increasing build number (CFBundleVersion for the app and
+# its widget extension). The version (MARKETING_VERSION) lives in Config/Base.xcconfig.
+BUILD_NUMBER ?= $(shell date +%Y%m%d%H%M)
+ARCHIVE := $(BUILD_DIR)/Rook.xcarchive
+EXPORT_DIR := $(BUILD_DIR)/export
+EXPORT_OPTIONS := Config/ExportOptions.plist
 
-.PHONY: help generate test test-kit test-app uitest build lint clean open
+.PHONY: help generate test test-kit test-app uitest build lint clean open release-check archive export upload
 
 help:
 	@echo "make generate   Generate Rook.xcodeproj from project.yml (XcodeGen)"
@@ -22,6 +28,10 @@ help:
 	@echo "make build      Debug build for the simulator"
 	@echo "make lint       Brand check (no 'repwise' in user-facing code)"
 	@echo "make open       Generate and open in Xcode"
+	@echo "make release-check  Release build for the simulator (compiles Release; no signing)"
+	@echo "make archive    Release archive for the App Store (build number = BUILD_NUMBER, default a timestamp)"
+	@echo "make export     archive + .ipa in $(EXPORT_DIR) (no upload)"
+	@echo "make upload     archive + upload to App Store Connect -> TestFlight (uses Xcode's signed-in account)"
 
 generate:
 	@command -v xcodegen >/dev/null || { echo "Install XcodeGen: brew install xcodegen"; exit 1; }
@@ -59,3 +69,32 @@ open: generate
 
 clean:
 	rm -rf $(BUILD_DIR) $(PROJECT) RookKit/.build
+
+# --- Release ------------------------------------------------------------------------------------
+# Signing is automatic: the first archive creates the team's Apple Distribution certificate if this
+# Mac doesn't have one (Xcode -> Settings -> Accounts must be signed in to the team).
+
+release-check: generate
+	xcodebuild build -project $(PROJECT) -scheme $(SCHEME) -configuration Release \
+		-destination 'generic/platform=iOS Simulator' $(XCODE_FLAGS) -quiet
+
+archive: lint test-kit generate
+	rm -rf $(ARCHIVE)
+	xcodebuild archive -project $(PROJECT) -scheme $(SCHEME) -configuration Release \
+		-destination 'generic/platform=iOS' -archivePath $(ARCHIVE) \
+		CURRENT_PROJECT_VERSION=$(BUILD_NUMBER) -allowProvisioningUpdates $(XCODE_FLAGS) -quiet
+	@echo "Archived $$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleShortVersionString' $(ARCHIVE)/Info.plist) ($(BUILD_NUMBER)) -> $(ARCHIVE)"
+
+export: archive
+	rm -rf $(EXPORT_DIR) && mkdir -p $(EXPORT_DIR)
+	cp $(EXPORT_OPTIONS) $(BUILD_DIR)/ExportOptions-local.plist
+	plutil -replace destination -string export $(BUILD_DIR)/ExportOptions-local.plist
+	xcodebuild -exportArchive -archivePath $(ARCHIVE) -exportPath $(EXPORT_DIR) \
+		-exportOptionsPlist $(BUILD_DIR)/ExportOptions-local.plist -allowProvisioningUpdates
+	@ls -1 $(EXPORT_DIR)/*.ipa
+
+upload: archive
+	rm -rf $(EXPORT_DIR) && mkdir -p $(EXPORT_DIR)
+	xcodebuild -exportArchive -archivePath $(ARCHIVE) -exportPath $(EXPORT_DIR) \
+		-exportOptionsPlist $(EXPORT_OPTIONS) -allowProvisioningUpdates
+	@echo "Uploaded build $(BUILD_NUMBER). It appears in TestFlight (Rook Team) once App Store Connect finishes processing (~10-30 min)."

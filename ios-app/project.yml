@@ -25,7 +25,7 @@ packages:
     path: RookKit
   Amplify:
     url: https://github.com/aws-amplify/amplify-swift
-    exactVersion: 2.61.0  # 2.62+ needs a newer Swift compiler than Xcode 16.3 ships
+    exactVersion: 2.61.0  # Pinned while 1.0 ships. Originally for Xcode 16.3; we now build with Xcode 27, so newer 2.x can be adopted later (re-run make test)
 
 targets:
   Rook:

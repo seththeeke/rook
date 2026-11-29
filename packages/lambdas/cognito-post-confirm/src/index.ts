@@ -10,10 +10,24 @@ import {
   PermissionType,
 } from '@rook/shared';
 
+/** True when every reason the transaction was cancelled is a failed `attribute_not_exists` check. */
+function alreadyCreated(err: unknown): boolean {
+  if (!(err instanceof Error) || err.name !== 'TransactionCanceledException') return false;
+  const reasons = (err as Error & { CancellationReasons?: { Code?: string }[] }).CancellationReasons ?? [];
+  return reasons.length > 0 && reasons.every((r) => r.Code === 'ConditionalCheckFailed' || r.Code === 'None');
+}
+
+/**
+ * Creates the profile and starting metrics when a new account is confirmed.
+ *
+ * Cognito also runs PostConfirmation after a password reset (`PostConfirmation_ConfirmForgotPassword`).
+ * That must be a no-op: throwing here makes Cognito report the reset as failed.
+ */
 export const handler = async (
   event: PostConfirmationTriggerEvent
 ): Promise<PostConfirmationTriggerEvent> => {
-  console.log('[cognito-post-confirm] invoked', { userName: event.userName });
+  console.log('[cognito-post-confirm] invoked', { userName: event.userName, trigger: event.triggerSource });
+  if (event.triggerSource !== 'PostConfirmation_ConfirmSignUp') return event;
   const userId = event.userName;
   const email = event.request.userAttributes['email'] ?? '';
   const rawPreferred = event.request.userAttributes['preferred_username'] as string | undefined;
@@ -76,6 +90,11 @@ export const handler = async (
     );
     console.log('[cognito-post-confirm] profile and global metrics created', { userId, username });
   } catch (err) {
+    if (alreadyCreated(err)) {
+      // A retried or repeated confirmation: the profile already exists, so there's nothing to do.
+      console.log('[cognito-post-confirm] profile already exists', { userId });
+      return event;
+    }
     console.error('[cognito-post-confirm] TransactWrite failed', { error: err, message: err instanceof Error ? err.message : String(err) });
     throw err;
   }

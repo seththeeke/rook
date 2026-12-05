@@ -3,10 +3,10 @@ export const CONTACT_EMAIL = 'seththeeke@gmail.com';
 export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Hello from rookjournal.com')}`;
 
 /**
- * The App Store listing every download button points to. PLACEHOLDER until the app is live: replace with
- * the real apps.apple.com URL (tracked in specs/app-store-readiness.md).
+ * The App Store listing every download button points to. No country segment, so Apple sends each
+ * visitor to their own storefront.
  */
-export const APP_STORE_URL = '#';
+export const APP_STORE_URL = 'https://apps.apple.com/app/rook-fitness-journal/id6840678923';
 
 /** "Request Support" on /support. */
 export const SUPPORT_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Rook support request')}&body=${encodeURIComponent(

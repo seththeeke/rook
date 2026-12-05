@@ -40,9 +40,8 @@ export function SectionTitle({ children, className = '' }: { children: ReactNode
 }
 
 /**
- * The one call to action: download Rook from the App Store. A placeholder in the badge's style; before
- * launch, swap in Apple's official "Download on the App Store" badge artwork and the real link
- * (see specs/app-store-readiness.md).
+ * The one call to action: download Rook from the App Store. Drawn in the badge's style; still to do:
+ * swap in Apple's official "Download on the App Store" badge artwork (see specs/app-store-readiness.md).
  */
 export function AppStoreButton({ size = 'lg' }: { size?: 'md' | 'lg' }) {
   const lg = size === 'lg';

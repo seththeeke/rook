@@ -292,6 +292,7 @@ first paragraph and the notice.
   constants. Implements the **Algorithm** section exactly.
 - `src/catalog.ts`: module-level `exerciseId → muscleTargets` cache (15 min TTL), loaded from the catalog.
 - `src/index.ts`: routes `GET /heatmap/me` and `POST /heatmap/workout`; GSI query for the last 90 days.
+  `POST /heatmap/plan` (workout plans, see [workout-plan.md](workout-plan.md)) shares the same calculation.
 - CDK (`rook-stack.ts`): new `NodejsFunction`, read-only grants on `repwise-workouts` (+ index), two
   `api.addRoute(…, true)` calls.
 

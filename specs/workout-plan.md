@@ -1,6 +1,7 @@
 # Workout Plans: Spec
 
-Status: **ready for development** (not implemented). Design questions resolved 2026-12-12 (P1–P6). Builds on
+Status: **in development**: backend deployed 2026-12-12; iOS UI built behind `FeatureFlags.workoutPlans`
+(`ios-app/Rook/App/FeatureFlags.swift`, currently `true`). Design questions resolved 2026-12-12 (P1–P6). Builds on
 [muscle-heatmap-spec.md](muscle-heatmap-spec.md) (heatmap math, endpoints, iOS components).
 
 ## Goal
@@ -163,6 +164,22 @@ workout.
 count), with an empty state pointing at **+**, and swipe-to-delete (with confirmation). Tapping a plan opens
 **Plan detail**: dates, each workout with its schedule and exercises, and the 30-day heatmap, with **Edit**
 (reopens the plan builder prefilled; Save replaces the plan) and **Delete plan** (confirmation) actions (P5).
+
+### Implementation notes (2026-12-12)
+
+- **Feature flag.** `FeatureFlags.workoutPlans` is a hard-coded `static let`. It gates both entry points (the
+  "Plan a schedule" card and the Profile "Workout Plans" card); with it off, nothing reaches the plan screens,
+  so an app build can ship without plans while the backend endpoints stay deployed.
+- **New Workout entry.** The card's subtitle is "Map out workouts for the weeks ahead". Saving closes the
+  New Workout flow and shows a "Plan saved" toast (rather than opening plan detail): the user is already
+  inside a full-screen cover, and the plan appears at the top of the Profile card.
+- **Profile.** The card shows the three newest plans plus **New Plan** and **See all N plans**; swipe to
+  delete lives on the full list (no confirmation there, since it's an explicit swipe; delete from plan detail
+  asks first). Plan detail's actions are in a "…" menu.
+- **Exercise picker.** The manual builder's catalog list was extracted into `ExercisePickerList` and is shared
+  by the builder and the plan workout editor.
+- **Models.** `PlanBuilderModel`, `PlanWorkoutEditorModel`, `PlanHeatmapModel`, `PlansListModel` and
+  `PlanDetailModel` live in `RookFeatures/WorkoutPlans.swift`; the backend is `packages/lambdas/plans`.
 
 ## Out of scope (v1)
 

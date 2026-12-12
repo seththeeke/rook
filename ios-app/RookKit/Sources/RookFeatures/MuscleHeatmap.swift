@@ -72,7 +72,8 @@ public final class WorkoutHeatmapModel {
 
     /// Recalculates for `exercises` after the debounce. Call from `.task(id:)` so a newer change
     /// cancels the pending one; an unchanged draft (same calculation inputs) sends nothing.
-    public func refresh(for exercises: [WorkoutExercise]) async {
+    /// Pass `debounce: false` for a workout that can't change (e.g. a completed one).
+    public func refresh(for exercises: [WorkoutExercise], debounce: Bool = true) async {
         let request = WorkoutHeatmapRequest(exercises: exercises)
         guard request != lastRequest || errorMessage != nil else { return }
         if exercises.isEmpty {
@@ -81,10 +82,12 @@ public final class WorkoutHeatmapModel {
             errorMessage = nil
             return
         }
-        do {
-            try await sleep(Self.debounce)
-        } catch {
-            return
+        if debounce {
+            do {
+                try await sleep(Self.debounce)
+            } catch {
+                return
+            }
         }
         guard !Task.isCancelled else { return }
         isLoading = true

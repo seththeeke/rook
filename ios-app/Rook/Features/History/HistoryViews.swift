@@ -1,6 +1,7 @@
 import RookFeatures
 import RookFormatting
 import RookModels
+import RookNetworking
 import SwiftUI
 
 /// Paginated list of completed workouts. In picker mode, tapping a row calls `onPick` instead of
@@ -74,6 +75,15 @@ struct WorkoutDetailView: View {
     let workout: WorkoutInstance
     let unit: WeightUnit
     var onRedo: ((WorkoutInstance) -> Void)?
+    /// This workout's muscle heatmap, from the same endpoint as Review Workout.
+    @State private var heatmap: WorkoutHeatmapModel
+
+    init(workout: WorkoutInstance, unit: WeightUnit, api: RookAPI, onRedo: ((WorkoutInstance) -> Void)? = nil) {
+        self.workout = workout
+        self.unit = unit
+        self.onRedo = onRedo
+        _heatmap = State(initialValue: WorkoutHeatmapModel(api: api))
+    }
 
     var body: some View {
         ScrollView {
@@ -106,6 +116,16 @@ struct WorkoutDetailView: View {
                     }
                 }
                 .rookCard()
+                if !Sauna.isSaunaWorkout(workout) {
+                    VStack(alignment: .leading, spacing: Theme.Spacing.s) {
+                        Label("Muscle Focus", systemImage: "figure.strengthtraining.traditional")
+                            .font(.headline)
+                            .labelStyle(TintedIconLabelStyle(tint: HeatmapColor.high.color))
+                        WorkoutHeatmapSection(heatmap: heatmap)
+                    }
+                    .rookCard()
+                    .accessibilityIdentifier("workoutDetail.heatmap")
+                }
                 if let notes = workout.notes, !notes.isEmpty {
                     Text(notes).rookCard()
                 }
@@ -120,6 +140,10 @@ struct WorkoutDetailView: View {
         .background(Theme.background.ignoresSafeArea())
         .navigationTitle(WorkoutPresentation.title(for: workout))
         .navigationBarTitleDisplayMode(.inline)
+        .task {
+            guard !Sauna.isSaunaWorkout(workout) else { return }
+            await heatmap.refresh(for: workout.exercises, debounce: false)
+        }
     }
 
     private func exerciseRow(_ exercise: WorkoutExercise, linked: Bool) -> some View {

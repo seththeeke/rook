@@ -61,6 +61,14 @@ struct WorkoutHeatmapModelTests {
         #expect(model.errorMessage == nil)
     }
 
+    @Test func completedWorkoutSkipsTheDebounce() async {
+        let model = makeModel()
+        await model.refresh(for: [squat, bench], debounce: false)
+        #expect(sleeps.get().isEmpty)
+        #expect(api.count(.workoutHeatmap) == 1)
+        #expect(model.heatmap.muscles.first?.score == 100)
+    }
+
     @Test func unchangedInputsDoNotRefetch() async {
         let model = makeModel()
         await model.refresh(for: [squat])

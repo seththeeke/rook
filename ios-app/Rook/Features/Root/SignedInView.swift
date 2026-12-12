@@ -150,7 +150,7 @@ struct SignedInView: View {
                 unit: profile.preferredUnit
             )
         case .workoutDetail(let workout):
-            WorkoutDetailView(workout: workout, unit: profile.preferredUnit)
+            WorkoutDetailView(workout: workout, unit: profile.preferredUnit, api: dependencies.api)
         case .exerciseTrend(let id, let name):
             ExerciseTrendView(model: ExerciseTrendModel(
                 exerciseId: id, exerciseName: name, api: dependencies.api, unit: profile.preferredUnit,

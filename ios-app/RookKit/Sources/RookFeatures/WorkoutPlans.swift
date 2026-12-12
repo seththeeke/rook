@@ -32,6 +32,59 @@ public enum PlanDates {
     }
 }
 
+extension PlanDates {
+    /// True when the plan's inclusive date range contains `date`'s local day.
+    public static func isActive(start: String, end: String, on date: Date, calendar: Calendar = .current) -> Bool {
+        let today = key(date, calendar: calendar)
+        return start <= today && today <= end
+    }
+
+    /// The plan active on `date`. Plans can't overlap (server rule), so there is at most one.
+    public static func activePlan(in plans: [WorkoutPlanSummary], on date: Date, calendar: Calendar = .current) -> WorkoutPlanSummary? {
+        plans.first { isActive(start: $0.startDate, end: $0.endDate, on: date, calendar: calendar) }
+    }
+
+    /// The weekday of `date` in `calendar`.
+    public static func weekday(of date: Date, calendar: Calendar = .current) -> Weekday? {
+        let n = calendar.component(.weekday, from: date)
+        return Weekday.allCases.first { $0.calendarWeekday == n }
+    }
+}
+
+/// A workout from the active plan, offered in Quick start ("In plan").
+public struct PlanQuickStart: Identifiable, Equatable, Sendable {
+    public var planId: String
+    public var planName: String
+    public var name: String
+    public var schedule: PlanSchedule
+    /// Scheduled for today by weekday ("times per week" workouts never are).
+    public var isScheduledToday: Bool
+    /// The workout to start: a local template (never sent; quick start copies only its exercises).
+    public var workout: WorkoutInstance
+    public var id: String { workout.id }
+
+    /// The plan's workouts, today's scheduled ones first, then in plan order.
+    public static func items(for plan: WorkoutPlan, on date: Date, calendar: Calendar = .current) -> [PlanQuickStart] {
+        let today = PlanDates.weekday(of: date, calendar: calendar)
+        return plan.workouts
+            .filter { !$0.exercises.isEmpty }
+            .sorted { $0.orderIndex < $1.orderIndex }
+            .map { w in
+                var scheduledToday = false
+                if case .days(let days) = w.schedule, let today { scheduledToday = days.contains(today) }
+                let exercises = w.exercises.sorted { $0.orderIndex < $1.orderIndex }.map(\.asWorkoutExercise)
+                return PlanQuickStart(
+                    planId: plan.planId, planName: plan.name, name: w.name, schedule: w.schedule,
+                    isScheduledToday: scheduledToday,
+                    workout: WorkoutInstance(workoutInstanceId: "plan-\(w.planWorkoutId)", status: .completed, startedAt: date, exercises: exercises)
+                )
+            }
+            .enumerated()
+            .sorted { ($0.element.isScheduledToday ? 0 : 1, $0.offset) < ($1.element.isScheduledToday ? 0 : 1, $1.offset) }
+            .map(\.element)
+    }
+}
+
 public enum PlanLimits {
     /// Technical ceiling so each save is one transaction (spec P6); not a product rule.
     public static let maxWorkouts = 45
@@ -358,11 +411,20 @@ public final class PlansListModel {
     public private(set) var deleteError: String?
 
     private let api: RookAPI
+    private let clock: Clock
+    private let calendar: Calendar
     private let onSessionExpired: @MainActor () async -> Void
 
-    public init(api: RookAPI, onSessionExpired: @escaping @MainActor () async -> Void) {
+    public init(api: RookAPI, clock: Clock = .system, calendar: Calendar = .current, onSessionExpired: @escaping @MainActor () async -> Void) {
         self.api = api
+        self.clock = clock
+        self.calendar = calendar
         self.onSessionExpired = onSessionExpired
+    }
+
+    /// The plan active today, if any (only meaningful once `state == .loaded`).
+    public var activePlan: WorkoutPlanSummary? {
+        PlanDates.activePlan(in: plans, on: clock.now(), calendar: calendar)
     }
 
     public func load() async {

@@ -288,7 +288,10 @@ extension DashboardModel {
     }
 
     /// The 10 exercises performed most recently (sauna excluded), newest first.
-    public var recentExercises: [RecentExercise] {
+    public var recentExercises: [RecentExercise] { Array(allExercises.prefix(10)) }
+
+    /// Every exercise ever performed (sauna excluded) with its latest figure, newest first.
+    public var allExercises: [RecentExercise] {
         exerciseMetrics
             .filter { $0.exerciseId != Sauna.exerciseId && $0.exerciseName.caseInsensitiveCompare(Sauna.exerciseName) != .orderedSame }
             .map { summary -> RecentExercise in
@@ -310,8 +313,6 @@ extension DashboardModel {
                 let l = $0.lastPerformed ?? .distantPast, r = $1.lastPerformed ?? .distantPast
                 return l != r ? l > r : $0.exerciseName < $1.exerciseName
             }
-            .prefix(10)
-            .map { $0 }
     }
 
     private func lastPerformed(_ summary: ExerciseMetricsSummary) -> Date? {

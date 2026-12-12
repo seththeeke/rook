@@ -117,6 +117,8 @@ public final class BuilderModel {
     // Quick start (recent workouts on the New Workout screen)
     public private(set) var recentWorkouts: [WorkoutInstance] = []
     public private(set) var hasLoadedRecent = false
+    /// Workouts from the active plan, shown first in Quick start (FeatureFlags.workoutPlans).
+    public private(set) var planQuickStarts: [PlanQuickStart] = []
     /// The recent workout currently being quick-started (drives its row's spinner).
     public private(set) var quickStartingId: String?
 
@@ -205,6 +207,19 @@ public final class BuilderModel {
             if isSessionExpired(error) { await onSessionExpired(); return }
             // Non-blocking: the other ways to build a workout still work, so the list simply stays hidden.
             hasLoadedRecent = true
+        }
+    }
+
+    /// Loads the active plan's workouts for Quick start. Failures leave the section without them.
+    public func loadPlanQuickStarts(now: Date = Date(), calendar: Calendar = .current) async {
+        do {
+            guard let active = PlanDates.activePlan(in: try await api.fetchPlans(), on: now, calendar: calendar) else {
+                planQuickStarts = []
+                return
+            }
+            planQuickStarts = PlanQuickStart.items(for: try await api.fetchPlan(id: active.planId), on: now, calendar: calendar)
+        } catch {
+            if isSessionExpired(error) { await onSessionExpired() }
         }
     }
 

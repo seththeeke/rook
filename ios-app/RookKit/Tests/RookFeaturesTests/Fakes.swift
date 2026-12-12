@@ -52,7 +52,7 @@ final class FakeAuth: AuthService, @unchecked Sendable {
 /// Configurable fake backend. Each operation returns its configured result (or throws `failures[op]`)
 /// and appends its name to `calls`.
 final class FakeAPI: RookAPI, @unchecked Sendable {
-    enum Op: String { case profile, updateProfile, delete, gyms, createGym, updateGym, deleteGym, global, exerciseMetrics, sessions, exercises, workouts, workout, create, update }
+    enum Op: String { case profile, updateProfile, delete, gyms, createGym, updateGym, deleteGym, global, exerciseMetrics, sessions, exercises, workouts, workout, create, update, dashboardHeatmap, workoutHeatmap }
 
     let calls = Locked<[String]>([])
     let failures = Locked<[Op: Error]>([:])
@@ -71,6 +71,12 @@ final class FakeAPI: RookAPI, @unchecked Sendable {
     var exerciseMetrics: [ExerciseMetricsSummary] = []
     var exerciseSessions: [String: [ExerciseSession]] = [:]
     var exercises: [ExerciseCatalogItem] = []
+    var dashboardHeatmap = DashboardHeatmap()
+    /// Computes the workout heatmap response from the request (default: one 50-score muscle per exercise).
+    var workoutHeatmapResult: @Sendable ([WorkoutExercise]) -> WorkoutHeatmap = { exercises in
+        WorkoutHeatmap(muscles: exercises.isEmpty ? [] : [MuscleScore(muscle: .quads, score: min(100, exercises.count * 50), sets: Double(exercises.count * 3))])
+    }
+    let workoutHeatmapRequests = Locked<[[WorkoutExercise]]>([])
     /// Pages returned in order for `fetchWorkouts` (keyed by incoming nextToken; nil = first page).
     var workoutPages: [String?: WorkoutListPage] = [nil: WorkoutListPage(items: [], nextToken: nil)]
     var workoutsById: [String: WorkoutInstance] = [:]
@@ -123,6 +129,12 @@ final class FakeAPI: RookAPI, @unchecked Sendable {
     func fetchExerciseSessions(exerciseId: String) async throws -> [ExerciseSession] {
         try record(.sessions, exerciseId)
         return exerciseSessions[exerciseId] ?? []
+    }
+    func fetchDashboardHeatmap() async throws -> DashboardHeatmap { try record(.dashboardHeatmap); return dashboardHeatmap }
+    func fetchWorkoutHeatmap(_ exercises: [WorkoutExercise]) async throws -> WorkoutHeatmap {
+        try record(.workoutHeatmap)
+        workoutHeatmapRequests.mutate { $0.append(exercises) }
+        return workoutHeatmapResult(exercises)
     }
     func fetchExercises(muscleGroup: String?, search: String?) async throws -> [ExerciseCatalogItem] {
         try record(.exercises)

@@ -126,6 +126,8 @@ public final class BuilderModel {
 
     public let unit: WeightUnit
     public let search: ExerciseSearchModel
+    /// The Review Workout muscle heatmap, recalculated as the draft changes.
+    public let heatmap: WorkoutHeatmapModel
     /// Whether the user allows AI data sharing. Generation and AI replacement refuse to run without it.
     public var aiAllowed: Bool
 
@@ -152,6 +154,7 @@ public final class BuilderModel {
         self.unit = unit
         self.aiAllowed = aiAllowed
         self.search = search ?? ExerciseSearchModel(api: api)
+        self.heatmap = WorkoutHeatmapModel(api: api)
         self.makeSessionId = makeSessionId
         self.builderSessionId = makeSessionId()
         self.onSessionExpired = onSessionExpired

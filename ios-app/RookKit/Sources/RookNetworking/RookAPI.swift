@@ -19,6 +19,11 @@ public protocol RookAPI: Sendable {
     /// Every completed session of one exercise, oldest first.
     func fetchExerciseSessions(exerciseId: String) async throws -> [ExerciseSession]
 
+    /// 30/60/90-day muscle heatmaps for the dashboard.
+    func fetchDashboardHeatmap() async throws -> DashboardHeatmap
+    /// Muscle heatmap of a draft workout's exercises.
+    func fetchWorkoutHeatmap(_ exercises: [WorkoutExercise]) async throws -> WorkoutHeatmap
+
     func fetchExercises(muscleGroup: String?, search: String?) async throws -> [ExerciseCatalogItem]
 
     func fetchWorkouts(limit: Int, nextToken: String?) async throws -> WorkoutListPage
@@ -61,6 +66,13 @@ public final class LiveRookAPI: RookAPI {
     }
     public func fetchExerciseSessions(exerciseId: String) async throws -> [ExerciseSession] {
         try await client.send(Endpoints.exerciseSessions(exerciseId: exerciseId)).sessions
+    }
+
+    public func fetchDashboardHeatmap() async throws -> DashboardHeatmap {
+        try await client.send(Endpoints.dashboardHeatmap)
+    }
+    public func fetchWorkoutHeatmap(_ exercises: [WorkoutExercise]) async throws -> WorkoutHeatmap {
+        try await client.send(Endpoints.workoutHeatmap(WorkoutHeatmapRequest(exercises: exercises)))
     }
 
     public func fetchExercises(muscleGroup: String?, search: String?) async throws -> [ExerciseCatalogItem] {

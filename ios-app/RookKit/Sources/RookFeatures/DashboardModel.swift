@@ -62,6 +62,10 @@ public final class DashboardModel {
     public private(set) var global: GlobalMetrics = .empty
     public private(set) var exerciseMetrics: [ExerciseMetricsSummary] = []
     public private(set) var completedWorkouts: [WorkoutInstance] = []
+    /// The Muscle Focus card's data; nil until the first successful load.
+    public private(set) var heatmap: DashboardHeatmap?
+    /// Set when the heatmap failed to load. The card shows it (with retry) without failing the dashboard.
+    public private(set) var heatmapError: String?
 
     public var unit: WeightUnit
     /// The Personal Records card's filter. Defaults to the past 30 days.
@@ -117,6 +121,8 @@ public final class DashboardModel {
         if state != .loaded { state = .loading } else { isRefreshing = true }
         refreshError = nil
         defer { isRefreshing = false }
+        // The heatmap loads alongside but never fails the dashboard; it reports its own error.
+        let heatmapLoad = Task { await self.loadHeatmap() }
         do {
             // 90 days back covers both the 30-day stats and the 90-day Personal Records filter.
             let cutoff = clock.now().addingTimeInterval(-90 * 86_400)
@@ -129,6 +135,7 @@ public final class DashboardModel {
             sessionCache.removeAll()
             completedWorkouts = h
             state = .loaded
+            await heatmapLoad.value
         } catch is CancellationError {
             // Not a failure: keep whatever is shown, without an error message.
             if state != .loaded { state = .failed(userMessage(for: APIError.network(.cancelled))) }
@@ -139,6 +146,20 @@ public final class DashboardModel {
             } else {
                 state = .failed(userMessage(for: error))
             }
+        }
+    }
+
+    /// Loads (or retries) the Muscle Focus heatmap on its own; earlier data stays shown on failure.
+    public func loadHeatmap() async {
+        do {
+            heatmap = try await api.fetchDashboardHeatmap()
+            heatmapError = nil
+        } catch is CancellationError {
+            return
+        } catch {
+            // An expired session is handled by the dashboard load itself.
+            if isSessionExpired(error) { return }
+            heatmapError = userMessage(for: error)
         }
     }
 

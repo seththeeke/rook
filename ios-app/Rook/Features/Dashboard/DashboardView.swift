@@ -121,6 +121,7 @@ struct DashboardView: View {
                 }
                 WeekStrip(days: model.currentWeek)
                     .accessibilityIdentifier("dashboard.week")
+                MuscleFocusCard(model: model)
                 if !model.recentExercises.isEmpty {
                     RecentExercisesCard(exercises: model.recentExercises)
                 }

@@ -205,6 +205,70 @@ struct DemoData: Sendable {
     }
 }
 
+// MARK: - Muscle heatmap
+
+/// Local copy of the server's heatmap math (specs/muscle-heatmap-spec.md, Algorithm) over the demo lifts,
+/// so the dashboard and Review Workout heatmaps look real without a network.
+extension DemoData {
+    static let muscleTargets: [String: [(HeatmapMuscle, Double)]] = [
+        "bench-press": [(.middleChest, 1), (.frontDeltoids, 0.33), (.triceps, 0.33)],
+        "overhead-press": [(.frontDeltoids, 1), (.sideDeltoids, 0.33), (.triceps, 0.33), (.upperChest, 0.33), (.traps, 0.33)],
+        "incline-db-press": [(.upperChest, 1), (.frontDeltoids, 0.33), (.triceps, 0.33)],
+        "lateral-raise": [(.sideDeltoids, 1), (.traps, 0.33)],
+        "tricep-pushdown": [(.triceps, 1)],
+        "deadlift": [(.lowerBack, 1), (.glutes, 1), (.hamstrings, 1), (.quads, 0.33), (.traps, 0.33), (.upperBack, 0.33), (.lats, 0.33), (.forearms, 0.33)],
+        "barbell-row": [(.upperBack, 1), (.lats, 1), (.rearDeltoids, 0.33), (.biceps, 0.33), (.lowerBack, 0.33), (.forearms, 0.33)],
+        "lat-pulldown": [(.lats, 1), (.biceps, 0.33), (.upperBack, 0.33), (.rearDeltoids, 0.33)],
+        "db-curl": [(.biceps, 1), (.forearms, 0.33)],
+        "back-squat": [(.quads, 1), (.glutes, 1), (.adductors, 0.33), (.lowerBack, 0.33)],
+        "romanian-deadlift": [(.hamstrings, 1), (.glutes, 1), (.lowerBack, 0.33), (.forearms, 0.33)],
+        "leg-press": [(.quads, 1), (.glutes, 0.33), (.adductors, 0.33)],
+        "pull-up": [(.lats, 1), (.biceps, 0.33), (.upperBack, 0.33), (.forearms, 0.33)],
+        "plank": [(.abs, 1), (.obliques, 0.33), (.frontDeltoids, 0.33)],
+    ]
+
+    static func load(_ exercises: [WorkoutExercise]) -> [HeatmapMuscle: Double] {
+        var load: [HeatmapMuscle: Double] = [:]
+        for exercise in exercises where !exercise.skipped {
+            guard let targets = muscleTargets[exercise.exerciseId] else { continue }
+            let sets: Double
+            if exercise.modality == .duration {
+                sets = Double(exercise.sets ?? 1)
+            } else {
+                let reps = exercise.reps ?? 8
+                sets = Double(exercise.sets ?? 0) * ((reps < 6 || reps > 30) ? 0.75 : 1)
+            }
+            for (muscle, weight) in targets { load[muscle, default: 0] += sets * weight }
+        }
+        return load
+    }
+
+    static func scores(_ load: [HeatmapMuscle: Double], target: Double) -> [MuscleScore] {
+        load.filter { $0.value > 0 }
+            .map { MuscleScore(muscle: $0.key, score: min(100, max(1, Int((100 * $0.value / target).rounded()))), sets: ($0.value * 100).rounded() / 100) }
+            .sorted { $0.score > $1.score }
+    }
+
+    static func workoutHeatmap(_ exercises: [WorkoutExercise]) -> WorkoutHeatmap {
+        WorkoutHeatmap(sessionTarget: 6, muscles: scores(load(exercises), target: 6))
+    }
+
+    var dashboardHeatmap: DashboardHeatmap {
+        var ranges: [String: HeatmapRange] = [:]
+        for days in [30, 60, 90] {
+            let start = now.addingTimeInterval(-Double(days) * 86_400)
+            let inRange = workouts.filter { ($0.completedAt ?? .distantPast) >= start }
+            var total: [HeatmapMuscle: Double] = [:]
+            for workout in inRange {
+                for (muscle, sets) in Self.load(workout.exercises) { total[muscle, default: 0] += sets }
+            }
+            let weekly = total.mapValues { $0 / (Double(days) / 7) }
+            ranges[String(days)] = HeatmapRange(days: days, workoutCount: inRange.count, muscles: Self.scores(weekly, target: 10))
+        }
+        return DashboardHeatmap(generatedAt: now, weeklyTarget: 10, ranges: ranges)
+    }
+}
+
 // MARK: - Fakes
 
 actor DemoAPI: RookAPI {
@@ -256,6 +320,10 @@ actor DemoAPI: RookAPI {
             (muscleGroup == nil || item.muscleGroup == muscleGroup)
                 && (search.map { item.name.localizedCaseInsensitiveContains($0) } ?? true)
         }
+    }
+    func fetchDashboardHeatmap() async throws -> DashboardHeatmap { data.dashboardHeatmap }
+    func fetchWorkoutHeatmap(_ exercises: [WorkoutExercise]) async throws -> WorkoutHeatmap {
+        DemoData.workoutHeatmap(exercises)
     }
     func fetchWorkouts(limit: Int, nextToken: String?) async throws -> WorkoutListPage {
         WorkoutListPage(items: nextToken == nil ? data.workouts : [], nextToken: nil)

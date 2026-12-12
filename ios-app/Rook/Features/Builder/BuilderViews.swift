@@ -516,6 +516,17 @@ private struct ReviewWorkoutView: View {
                 Text("Hold and drag to reorder. Swipe left to remove, right to swap.")
             }
 
+            if !model.exercises.isEmpty {
+                Section {
+                    WorkoutHeatmapSection(heatmap: model.heatmap)
+                } header: {
+                    Text("Muscle Focus")
+                } footer: {
+                    Text("Red = \(model.heatmap.heatmap.sessionTarget.formatted(.number.precision(.fractionLength(0...1)))) weighted sets in this workout.")
+                }
+                .rookRow()
+            }
+
             if model.source == .aiGenerated {
                 Section {
                     Button {
@@ -548,6 +559,10 @@ private struct ReviewWorkoutView: View {
         }
         .listStyle(.insetGrouped)
         .rookListStyle()
+        // Recalculate whenever the calculation inputs change; a newer change cancels the pending request.
+        .task(id: WorkoutHeatmapRequest(exercises: model.exercises)) {
+            await model.heatmap.refresh(for: model.exercises)
+        }
         .navigationTitle("Review Workout")
         .navigationBarTitleDisplayMode(.inline)
         .safeAreaInset(edge: .bottom) {
@@ -639,5 +654,30 @@ private struct SwapExerciseSheet: View {
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
             .task { await search.loadIfNeeded() }
         }
+    }
+}
+
+/// The Review Workout heatmap body: keeps the last result on screen while a newer one loads.
+private struct WorkoutHeatmapSection: View {
+    let heatmap: WorkoutHeatmapModel
+
+    var body: some View {
+        VStack(spacing: Theme.Spacing.s) {
+            MuscleHeatmapView(
+                scores: heatmap.heatmap.scoresByMuscle,
+                context: .workout(sessionTarget: heatmap.heatmap.sessionTarget),
+                figureHeight: 210
+            )
+            .opacity(heatmap.isLoading ? 0.7 : 1)
+            .animation(.easeInOut(duration: 0.2), value: heatmap.isLoading)
+            if let error = heatmap.errorMessage {
+                Label(error, systemImage: "exclamationmark.triangle.fill")
+                    .font(.footnote)
+                    .foregroundStyle(Theme.warning)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+        .padding(.vertical, Theme.Spacing.xs)
+        .accessibilityIdentifier("review.heatmap")
     }
 }

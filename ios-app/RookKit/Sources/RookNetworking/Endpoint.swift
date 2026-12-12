@@ -65,6 +65,14 @@ public enum Endpoints {
         .init(method: .get, path: "/metrics/me/exercises/\(pathEscaped(exerciseId))/sessions")
     }
 
+    // MARK: Muscle heatmap
+    /// 30/60/90-day heatmaps of completed workouts, computed on the server per request.
+    public static let dashboardHeatmap = Endpoint<DashboardHeatmap>(method: .get, path: "/heatmap/me")
+    /// Heatmap of a draft workout (not saved yet). Stateless on the server.
+    public static func workoutHeatmap(_ request: WorkoutHeatmapRequest) -> Endpoint<WorkoutHeatmap> {
+        .init(method: .post, path: "/heatmap/workout", json: request)
+    }
+
     // MARK: Exercises
     public static func listExercises(muscleGroup: String? = nil, search: String? = nil) -> Endpoint<[ExerciseCatalogItem]> {
         var query: [URLQueryItem] = []

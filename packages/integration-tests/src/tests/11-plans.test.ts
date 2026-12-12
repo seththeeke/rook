@@ -48,6 +48,12 @@ describe.skipIf(!process.env.API_BASE_URL)('Workout plans', () => {
     expect(res.status).toBe(400);
   });
 
+  it('POST /plans rejects a plan overlapping an existing one (409)', async () => {
+    const res = await client.post('/plans', { ...plan, startDate: '2027-01-11', endDate: '2027-02-01' });
+    expect(res.status).toBe(409);
+    expect(res.data.error).toMatch(/overlap/);
+  });
+
   it('GET /plans lists summaries without workouts', async () => {
     const res = await client.get('/plans');
     expect(res.status).toBe(200);

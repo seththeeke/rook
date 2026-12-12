@@ -17,6 +17,7 @@ import {
 import * as res from '@rook/shared';
 import { PLAN_SK_PREFIX, isHeaderSk, isPlanId, planSk, planWorkoutSk, userPk } from './keys';
 import { parsePlanInput, type PlanInput } from './validation';
+import { findOverlap, overlapMessage } from './overlap';
 
 /** Workout plans (specs/workout-plan.md): create, list, get, replace, delete. */
 export const handler = async (
@@ -34,6 +35,8 @@ export const handler = async (
       if (method === 'POST') {
         const input = parsePlanInput(event.body, event.isBase64Encoded);
         if (typeof input === 'string') return res.badRequest(input);
+        const clash = await overlapping(userId, input);
+        if (clash) return conflict(overlapMessage(clash));
         return res.created(await savePlan(userId, randomUUID(), input));
       }
     }
@@ -47,6 +50,8 @@ export const handler = async (
       if (method === 'PUT') {
         const input = parsePlanInput(event.body, event.isBase64Encoded);
         if (typeof input === 'string') return res.badRequest(input);
+        const clash = await overlapping(userId, input, planId);
+        if (clash) return conflict(overlapMessage(clash));
         return res.ok(await savePlan(userId, planId, input, existing));
       }
       if (method === 'DELETE') {
@@ -62,6 +67,17 @@ export const handler = async (
     return res.serverError(err);
   }
 };
+
+/**
+ * Only one plan may be active on any day (no overlapping date ranges). Checked against the caller's other
+ * plans before writing; two simultaneous saves from the same account could both pass, which is acceptable
+ * for a single user's own data.
+ */
+async function overlapping(userId: string, input: PlanInput, exceptPlanId?: string) {
+  return findOverlap(await listPlans(userId), input.startDate, input.endDate, exceptPlanId);
+}
+
+const conflict = (message: string) => ({ statusCode: 409, body: JSON.stringify({ error: message }) });
 
 /** The caller's plans (headers only), newest start date first. */
 async function listPlans(userId: string): Promise<WorkoutPlanSummary[]> {

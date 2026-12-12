@@ -71,3 +71,29 @@ describe('parsePlanInput', () => {
     expect(one({ ...valid.workouts[0], exercises: [{ ...exercise, exerciseName: '' }] })).toMatch(/exerciseName/);
   });
 });
+
+import { findOverlap, overlapMessage } from '../src/overlap';
+
+describe('findOverlap', () => {
+  const plans = [
+    { planId: 'a', name: 'Winter', startDate: '2026-12-14', endDate: '2027-01-10' },
+    { planId: 'b', name: 'Spring', startDate: '2027-03-01', endDate: '2027-03-31' },
+  ];
+
+  it('flags any shared day, including touching endpoints', () => {
+    expect(findOverlap(plans, '2027-01-10', '2027-02-01')?.planId).toBe('a');
+    expect(findOverlap(plans, '2026-12-01', '2026-12-14')?.planId).toBe('a');
+    expect(findOverlap(plans, '2026-12-20', '2026-12-21')?.planId).toBe('a');
+    expect(findOverlap(plans, '2026-01-01', '2027-12-31')?.planId).toBe('a');
+    expect(findOverlap(plans, '2027-03-15', '2027-03-15')?.planId).toBe('b');
+  });
+
+  it('allows adjacent plans and ignores the plan being edited', () => {
+    expect(findOverlap(plans, '2027-01-11', '2027-02-28')).toBeUndefined();
+    expect(findOverlap(plans, '2026-12-14', '2027-01-20', 'a')).toBeUndefined();
+  });
+
+  it('names the other plan and its dates', () => {
+    expect(overlapMessage(plans[0])).toContain('"Winter" (Dec 14, 2026 – Jan 10, 2027)');
+  });
+});

@@ -42,7 +42,7 @@ struct AllExercisesView: View {
                 Section {
                     ForEach(rows) { exercise in
                         NavigationLink(value: AppRoute.exerciseTrend(id: exercise.id, name: exercise.exerciseName)) {
-                            RecentExerciseRow(exercise: exercise)
+                            RecentExerciseRow(exercise: exercise, showsChevron: false)
                         }
                         .rookRow()
                     }

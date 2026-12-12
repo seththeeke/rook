@@ -92,6 +92,8 @@ struct PlansCard: View {
 
 struct PlanSummaryRow: View {
     let plan: WorkoutPlanSummary
+    /// Off inside a List, whose NavigationLink already draws a disclosure chevron.
+    var showsChevron = true
 
     var body: some View {
         HStack(spacing: Theme.Spacing.s) {
@@ -102,7 +104,9 @@ struct PlanSummaryRow: View {
                     .foregroundStyle(.secondary)
             }
             Spacer()
-            Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.textTertiary)
+            if showsChevron {
+                Image(systemName: "chevron.right").font(.caption).foregroundStyle(Theme.textTertiary)
+            }
         }
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
@@ -139,7 +143,7 @@ struct PlansListView: View {
                     .listRowBackground(Color.clear)
                 }
                 ForEach(model.plans) { plan in
-                    NavigationLink(value: AppRoute.planDetail(plan.planId)) { PlanSummaryRow(plan: plan) }
+                    NavigationLink(value: AppRoute.planDetail(plan.planId)) { PlanSummaryRow(plan: plan, showsChevron: false) }
                         .swipeActions {
                             Button("Delete", role: .destructive) { Task { await model.delete(plan.planId) } }
                         }

@@ -303,15 +303,16 @@ private struct RecentExercisesCard: View {
                 Label("Recent Exercises", systemImage: "chart.line.uptrend.xyaxis")
                     .font(.headline)
                     .labelStyle(TintedIconLabelStyle(tint: Theme.primaryLight))
-                    .layoutPriority(1)
-                Spacer(minLength: Theme.Spacing.s)
+                Spacer()
                 NavigationLink(value: AppRoute.allExercises) {
-                    Text("View All Exercises")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.primaryLight)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+                    HStack(spacing: 2) {
+                        Text("See All")
+                        Image(systemName: "chevron.right")
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.primaryLight)
                 }
+                .accessibilityLabel("See all exercises")
                 .accessibilityIdentifier("dashboard.recentExercises.all")
             }
             ForEach(exercises) { exercise in
@@ -330,6 +331,8 @@ private struct RecentExercisesCard: View {
 /// An exercise with its latest figure and change (Recent Exercises, All Exercises).
 struct RecentExerciseRow: View {
     let exercise: DashboardModel.RecentExercise
+    /// Off inside a List, whose NavigationLink already draws a disclosure chevron.
+    var showsChevron = true
 
     var body: some View {
         HStack(spacing: Theme.Spacing.s) {
@@ -356,10 +359,12 @@ struct RecentExerciseRow: View {
                         .foregroundStyle(delta > 0 ? Theme.accentGreen : Theme.danger)
                 }
             }
-            Image(systemName: "chevron.right")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(Theme.textTertiary)
-                .accessibilityHidden(true)
+            if showsChevron {
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Theme.textTertiary)
+                    .accessibilityHidden(true)
+            }
         }
         .padding(.vertical, 6)
         .contentShape(Rectangle())

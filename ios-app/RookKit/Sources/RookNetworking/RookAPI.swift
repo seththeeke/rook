@@ -24,6 +24,15 @@ public protocol RookAPI: Sendable {
     /// Muscle heatmap of a draft workout's exercises.
     func fetchWorkoutHeatmap(_ exercises: [WorkoutExercise]) async throws -> WorkoutHeatmap
 
+    /// 30-day coverage heatmap of a plan.
+    func fetchPlanHeatmap(_ request: PlanHeatmapRequest) async throws -> PlanHeatmap
+
+    func fetchPlans() async throws -> [WorkoutPlanSummary]
+    func fetchPlan(id: String) async throws -> WorkoutPlan
+    func createPlan(_ request: PlanRequest) async throws -> WorkoutPlan
+    func updatePlan(id: String, _ request: PlanRequest) async throws -> WorkoutPlan
+    func deletePlan(id: String) async throws
+
     func fetchExercises(muscleGroup: String?, search: String?) async throws -> [ExerciseCatalogItem]
 
     func fetchWorkouts(limit: Int, nextToken: String?) async throws -> WorkoutListPage
@@ -74,6 +83,20 @@ public final class LiveRookAPI: RookAPI {
     public func fetchWorkoutHeatmap(_ exercises: [WorkoutExercise]) async throws -> WorkoutHeatmap {
         try await client.send(Endpoints.workoutHeatmap(WorkoutHeatmapRequest(exercises: exercises)))
     }
+
+    public func fetchPlanHeatmap(_ request: PlanHeatmapRequest) async throws -> PlanHeatmap {
+        try await client.send(Endpoints.planHeatmap(request))
+    }
+
+    public func fetchPlans() async throws -> [WorkoutPlanSummary] { try await client.send(Endpoints.listPlans) }
+    public func fetchPlan(id: String) async throws -> WorkoutPlan { try await client.send(Endpoints.getPlan(id: id)) }
+    public func createPlan(_ request: PlanRequest) async throws -> WorkoutPlan {
+        try await client.send(Endpoints.createPlan(request))
+    }
+    public func updatePlan(id: String, _ request: PlanRequest) async throws -> WorkoutPlan {
+        try await client.send(Endpoints.updatePlan(id: id, request))
+    }
+    public func deletePlan(id: String) async throws { _ = try await client.send(Endpoints.deletePlan(id: id)) }
 
     public func fetchExercises(muscleGroup: String?, search: String?) async throws -> [ExerciseCatalogItem] {
         try await client.send(Endpoints.listExercises(muscleGroup: muscleGroup, search: search))

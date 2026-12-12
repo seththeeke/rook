@@ -73,6 +73,26 @@ public enum Endpoints {
         .init(method: .post, path: "/heatmap/workout", json: request)
     }
 
+    /// 30-day coverage heatmap of a plan (draft or saved). Stateless on the server.
+    public static func planHeatmap(_ request: PlanHeatmapRequest) -> Endpoint<PlanHeatmap> {
+        .init(method: .post, path: "/heatmap/plan", json: request)
+    }
+
+    // MARK: Workout plans
+    public static let listPlans = Endpoint<[WorkoutPlanSummary]>(method: .get, path: "/plans")
+    public static func getPlan(id: String) -> Endpoint<WorkoutPlan> {
+        .init(method: .get, path: "/plans/\(pathEscaped(id))")
+    }
+    public static func createPlan(_ request: PlanRequest) -> Endpoint<WorkoutPlan> {
+        .init(method: .post, path: "/plans", json: request)
+    }
+    public static func updatePlan(id: String, _ request: PlanRequest) -> Endpoint<WorkoutPlan> {
+        .init(method: .put, path: "/plans/\(pathEscaped(id))", json: request)
+    }
+    public static func deletePlan(id: String) -> Endpoint<EmptyResponse> {
+        .init(method: .delete, path: "/plans/\(pathEscaped(id))")
+    }
+
     // MARK: Exercises
     public static func listExercises(muscleGroup: String? = nil, search: String? = nil) -> Endpoint<[ExerciseCatalogItem]> {
         var query: [URLQueryItem] = []

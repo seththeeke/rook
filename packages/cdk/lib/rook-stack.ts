@@ -207,6 +207,18 @@ export class RookStack extends cdk.Stack {
     });
     tables.metricsTable.grantReadData(metricsLambda);
 
+    // Muscle heatmap: computed on demand from completed workouts + catalog muscle weights (read-only).
+    // Its own function so AWS/Lambda Duration isolates this feature's latency.
+    const heatmapLambda = new NodejsFunction(this, 'HeatmapLambda', {
+      entry: path.join(__dirname, '../../lambdas/heatmap/src/index.ts'),
+      handler: 'handler',
+      runtime: lambda.Runtime.NODEJS_20_X,
+      memorySize: 512,
+      timeout: cdk.Duration.seconds(10),
+      environment: { WORKOUTS_TABLE: tables.workoutsTable.tableName },
+    });
+    tables.workoutsTable.grantReadData(heatmapLambda);
+
     const goalsLambda = new NodejsFunction(this, 'GoalsLambda', {
       entry: path.join(__dirname, '../../lambdas/goals/src/index.ts'),
       handler: 'handler',
@@ -320,6 +332,8 @@ export class RookStack extends cdk.Stack {
     api.addRoute(apigwv2.HttpMethod.GET, '/metrics/me/exercises', metricsLambda, true);
     api.addRoute(apigwv2.HttpMethod.GET, '/metrics/me/exercises/{exerciseId}', metricsLambda, true);
     api.addRoute(apigwv2.HttpMethod.GET, '/metrics/me/exercises/{exerciseId}/sessions', metricsLambda, true);
+    api.addRoute(apigwv2.HttpMethod.GET, '/heatmap/me', heatmapLambda, true);
+    api.addRoute(apigwv2.HttpMethod.POST, '/heatmap/workout', heatmapLambda, true);
     api.addRoute(apigwv2.HttpMethod.GET, '/goals/me', goalsLambda, true);
     api.addRoute(apigwv2.HttpMethod.POST, '/goals/me', goalsLambda, true);
     api.addRoute(apigwv2.HttpMethod.POST, '/goals/me/suggest', goalsAiLambda, true);

@@ -9,6 +9,7 @@ import {
   GoalType,
   GoalTimeframe,
   GoalStatus,
+  HeatmapMuscle,
 } from './enums';
 import type { RecentSession } from './exerciseSessions';
 
@@ -87,6 +88,11 @@ export interface ExerciseCatalogItem {
   name: string;
   muscleGroups: string[];
   muscleGroup: string;
+  /**
+   * Weighted heatmap targets (primary = 1, secondary = 0.33). Absent = not mapped yet;
+   * `[]` = intentionally targets nothing (e.g. sauna). Independent of `muscleGroup(s)`.
+   */
+  muscleTargets?: MuscleTarget[];
   equipment: string[];
   equipmentPrimary: string;
   modality: ExerciseModality;
@@ -209,4 +215,36 @@ export interface Goal {
   endDate?: string;
   completedAt?: string;
   createdAt: string;
+}
+
+/** How much one catalog exercise works one heatmap muscle; weight in (0, 1]. */
+export interface MuscleTarget {
+  muscle: HeatmapMuscle;
+  weight: number;
+}
+
+export interface HeatmapMuscleScore {
+  muscle: HeatmapMuscle;
+  /** 1–100; muscles with zero load are omitted. */
+  score: number;
+}
+
+/** POST /heatmap/workout response. */
+export interface WorkoutHeatmapResponse {
+  sessionTarget: number;
+  muscles: (HeatmapMuscleScore & { weightedSets: number })[];
+  unmappedExerciseIds: string[];
+}
+
+export interface HeatmapRange {
+  days: number;
+  workoutCount: number;
+  muscles: (HeatmapMuscleScore & { weeklySets: number })[];
+}
+
+/** GET /heatmap/me response. */
+export interface DashboardHeatmapResponse {
+  generatedAt: string;
+  weeklyTarget: number;
+  ranges: Record<string, HeatmapRange>;
 }

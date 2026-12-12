@@ -58,3 +58,31 @@ export enum GoalStatus {
   COMPLETED = 'completed',
   FAILED = 'failed',
 }
+
+/** The 24 body segments shown on the muscle heatmap (see specs/muscle-heatmap-spec.md). */
+export enum HeatmapMuscle {
+  UPPER_CHEST = 'upper_chest',
+  MIDDLE_CHEST = 'middle_chest',
+  LOWER_CHEST = 'lower_chest',
+  FRONT_DELTOIDS = 'front_deltoids',
+  SIDE_DELTOIDS = 'side_deltoids',
+  REAR_DELTOIDS = 'rear_deltoids',
+  TRAPS = 'traps',
+  LATS = 'lats',
+  UPPER_BACK = 'upper_back',
+  LOWER_BACK = 'lower_back',
+  BICEPS = 'biceps',
+  TRICEPS = 'triceps',
+  FOREARMS = 'forearms',
+  ABS = 'abs',
+  OBLIQUES = 'obliques',
+  SERRATUS_ANTERIOR = 'serratus_anterior',
+  GLUTES = 'glutes',
+  HIP_ABDUCTORS = 'hip_abductors',
+  HIP_FLEXORS = 'hip_flexors',
+  ADDUCTORS = 'adductors',
+  QUADS = 'quads',
+  HAMSTRINGS = 'hamstrings',
+  CALVES = 'calves',
+  TIBIALIS_ANTERIOR = 'tibialis_anterior',
+}

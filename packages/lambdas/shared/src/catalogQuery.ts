@@ -60,6 +60,64 @@ function filterByEquipment(
   });
 }
 
+const isCatalogItem = (i: Record<string, unknown>) =>
+  i.SK === METADATA_SK && String(i.PK).startsWith(EXERCISE_PK_PREFIX);
+
+/**
+ * Catalog rows from a catalog GSI (`muscleGroup-index` or `equipment-index`), following every page.
+ */
+export async function queryCatalogIndex(
+  indexName: 'muscleGroup-index' | 'equipment-index',
+  value: string
+): Promise<ExerciseCatalogItem[]> {
+  const keyName = indexName === 'muscleGroup-index' ? 'muscleGroup' : 'equipmentPrimary';
+  const items: ExerciseCatalogItem[] = [];
+  let lastKey: Record<string, unknown> | undefined;
+  do {
+    const out = await ddb.send(
+      new QueryCommand({
+        TableName: WORKOUTS_TABLE,
+        IndexName: indexName,
+        KeyConditionExpression: '#k = :v',
+        ExpressionAttributeNames: { '#k': keyName },
+        ExpressionAttributeValues: { ':v': value },
+        ExclusiveStartKey: lastKey,
+      })
+    );
+    items.push(...((out.Items ?? []).filter(isCatalogItem) as ExerciseCatalogItem[]));
+    lastKey = out.LastEvaluatedKey;
+  } while (lastKey);
+  return items;
+}
+
+/** The full catalog is cached per warm Lambda: the scan reads the whole workouts table (catalog + workouts). */
+const FULL_CATALOG_TTL_MS = 5 * 60 * 1000;
+let fullCatalogCache: { items: ExerciseCatalogItem[]; expiresAt: number } | undefined;
+
+/**
+ * Every catalog row. The catalog shares `repwise-workouts` with workout instances (and plans), so the Scan
+ * must follow `LastEvaluatedKey`: a single page (1 MB) would silently drop exercises once the table grows.
+ */
+export async function scanFullCatalog(now = Date.now()): Promise<ExerciseCatalogItem[]> {
+  if (fullCatalogCache && fullCatalogCache.expiresAt > now) return fullCatalogCache.items;
+  const items: ExerciseCatalogItem[] = [];
+  let lastKey: Record<string, unknown> | undefined;
+  do {
+    const out = await ddb.send(
+      new ScanCommand({
+        TableName: WORKOUTS_TABLE,
+        FilterExpression: 'begins_with(PK, :prefix) AND SK = :sk',
+        ExpressionAttributeValues: { ':prefix': EXERCISE_PK_PREFIX, ':sk': METADATA_SK },
+        ExclusiveStartKey: lastKey,
+      })
+    );
+    items.push(...((out.Items ?? []) as ExerciseCatalogItem[]));
+    lastKey = out.LastEvaluatedKey;
+  } while (lastKey);
+  fullCatalogCache = { items, expiresAt: now + FULL_CATALOG_TTL_MS };
+  return items;
+}
+
 /**
  * Query exercise catalog by muscle group(s) or full scan with optional filters.
  * Used by AI Lambda for candidate set; mirrors exercise Lambda query logic.
@@ -68,35 +126,14 @@ export async function queryCatalog(
   params: QueryCatalogParams
 ): Promise<ExerciseCatalogItem[]> {
   if (params.muscleGroup) {
-    const out = await ddb.send(
-      new QueryCommand({
-        TableName: WORKOUTS_TABLE,
-        IndexName: 'muscleGroup-index',
-        KeyConditionExpression: 'muscleGroup = :mg',
-        ExpressionAttributeValues: { ':mg': params.muscleGroup },
-      })
-    );
-    let items = (out.Items ?? []).filter(
-      (i) => i.SK === METADATA_SK && String(i.PK).startsWith(EXERCISE_PK_PREFIX)
-    ) as ExerciseCatalogItem[];
+    let items = await queryCatalogIndex('muscleGroup-index', params.muscleGroup);
     items = filterByEquipment(items, params.equipmentTypes);
     return items.slice(0, params.limit ?? 100);
   }
   if (params.muscleGroups?.length) {
     const all: ExerciseCatalogItem[] = [];
     for (const mg of params.muscleGroups) {
-      const out = await ddb.send(
-        new QueryCommand({
-          TableName: WORKOUTS_TABLE,
-          IndexName: 'muscleGroup-index',
-          KeyConditionExpression: 'muscleGroup = :mg',
-          ExpressionAttributeValues: { ':mg': mg },
-        })
-      );
-      const items = (out.Items ?? []).filter(
-        (i) =>
-          i.SK === METADATA_SK && String(i.PK).startsWith(EXERCISE_PK_PREFIX)
-      ) as ExerciseCatalogItem[];
+      const items = await queryCatalogIndex('muscleGroup-index', mg);
       for (const item of items) {
         if (!all.some((e) => e.exerciseId === item.exerciseId)) all.push(item);
       }
@@ -104,17 +141,7 @@ export async function queryCatalog(
     let filtered = filterByEquipment(all, params.equipmentTypes);
     return filtered.slice(0, params.limit ?? 100);
   }
-  const scanOut = await ddb.send(
-    new ScanCommand({
-      TableName: WORKOUTS_TABLE,
-      FilterExpression: 'begins_with(PK, :prefix) AND SK = :sk',
-      ExpressionAttributeValues: {
-        ':prefix': EXERCISE_PK_PREFIX,
-        ':sk': METADATA_SK,
-      },
-    })
-  );
-  let items = (scanOut.Items ?? []) as ExerciseCatalogItem[];
+  let items = [...(await scanFullCatalog())];
   if (params.search?.trim()) {
     const q = params.search.trim().toLowerCase();
     items = items.filter((i) => i.name?.toLowerCase().includes(q));

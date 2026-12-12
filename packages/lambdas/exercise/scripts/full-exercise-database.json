@@ -10,6 +10,7 @@
       "shoulders"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "middle_chest", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}],
     "equipment": [
       "barbell",
       "bench"
@@ -33,6 +34,7 @@
       "shoulders"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "upper_chest", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}],
     "equipment": [
       "barbell",
       "incline bench"
@@ -55,6 +57,7 @@
       "triceps"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "lower_chest", "weight": 1}, {"muscle": "triceps", "weight": 0.33}],
     "equipment": [
       "barbell",
       "decline bench"
@@ -78,6 +81,7 @@
       "shoulders"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "middle_chest", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}],
     "equipment": [
       "dumbbells",
       "bench"
@@ -101,6 +105,7 @@
       "shoulders"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "upper_chest", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}],
     "equipment": [
       "dumbbells",
       "incline bench"
@@ -123,6 +128,7 @@
       "triceps"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "lower_chest", "weight": 1}, {"muscle": "triceps", "weight": 0.33}],
     "equipment": [
       "dumbbells",
       "decline bench"
@@ -145,6 +151,7 @@
       "shoulders"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "middle_chest", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}],
     "equipment": [
       "dumbbells",
       "bench"
@@ -167,6 +174,7 @@
       "shoulders"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "upper_chest", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}],
     "equipment": [
       "dumbbells",
       "incline bench"
@@ -189,6 +197,7 @@
       "shoulders"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "middle_chest", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -210,6 +219,7 @@
       "shoulders"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "upper_chest", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -231,6 +241,7 @@
       "shoulders"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "lower_chest", "weight": 1}, {"muscle": "middle_chest", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -253,6 +264,7 @@
       "shoulders"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "middle_chest", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}],
     "equipment": [
       "chest press machine"
     ],
@@ -273,6 +285,7 @@
       "chest"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "middle_chest", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}],
     "equipment": [
       "pec deck machine"
     ],
@@ -295,6 +308,7 @@
       "shoulders"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "middle_chest", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}, {"muscle": "serratus_anterior", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -314,6 +328,7 @@
       "shoulders"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "middle_chest", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -333,6 +348,7 @@
       "triceps"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "middle_chest", "weight": 1}, {"muscle": "triceps", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -353,6 +369,7 @@
       "shoulders"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "upper_chest", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}, {"muscle": "serratus_anterior", "weight": 0.33}],
     "equipment": [
       "bench"
     ],
@@ -374,6 +391,7 @@
       "triceps"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "lower_chest", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}],
     "equipment": [
       "bench"
     ],
@@ -396,6 +414,7 @@
       "shoulders"
     ],
     "muscleGroup": "chest",
+    "muscleTargets": [{"muscle": "lower_chest", "weight": 1}, {"muscle": "triceps", "weight": 0.33}, {"muscle": "front_deltoids", "weight": 0.33}],
     "equipment": [
       "dip bars"
     ],
@@ -419,6 +438,7 @@
       "core"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "lower_back", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "hamstrings", "weight": 1}, {"muscle": "quads", "weight": 0.33}, {"muscle": "traps", "weight": 0.33}, {"muscle": "upper_back", "weight": 0.33}, {"muscle": "lats", "weight": 0.33}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "barbell"
     ],
@@ -441,6 +461,7 @@
       "back"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "hamstrings", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "lower_back", "weight": 0.33}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "barbell"
     ],
@@ -463,6 +484,7 @@
       "back"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "hamstrings", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "lower_back", "weight": 0.33}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "dumbbells"
     ],
@@ -485,6 +507,7 @@
       "rear delts"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "upper_back", "weight": 1}, {"muscle": "lats", "weight": 1}, {"muscle": "rear_deltoids", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}, {"muscle": "lower_back", "weight": 0.33}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "barbell"
     ],
@@ -507,6 +530,7 @@
       "rear delts"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "upper_back", "weight": 1}, {"muscle": "lats", "weight": 1}, {"muscle": "rear_deltoids", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}],
     "equipment": [
       "dumbbells"
     ],
@@ -528,6 +552,7 @@
       "biceps"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "lats", "weight": 1}, {"muscle": "upper_back", "weight": 1}, {"muscle": "rear_deltoids", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}],
     "equipment": [
       "dumbbell",
       "bench"
@@ -550,6 +575,7 @@
       "biceps"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "upper_back", "weight": 1}, {"muscle": "lats", "weight": 1}, {"muscle": "rear_deltoids", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -571,6 +597,7 @@
       "biceps"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "lats", "weight": 1}, {"muscle": "upper_back", "weight": 1}, {"muscle": "rear_deltoids", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -592,6 +619,7 @@
       "lats"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "lats", "weight": 1}, {"muscle": "triceps", "weight": 0.33}, {"muscle": "serratus_anterior", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -614,6 +642,7 @@
       "rear delts"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "lats", "weight": 1}, {"muscle": "biceps", "weight": 0.33}, {"muscle": "upper_back", "weight": 0.33}, {"muscle": "rear_deltoids", "weight": 0.33}],
     "equipment": [
       "cable machine",
       "lat pulldown bar"
@@ -636,6 +665,7 @@
       "biceps"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "lats", "weight": 1}, {"muscle": "biceps", "weight": 0.33}, {"muscle": "upper_back", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -657,6 +687,7 @@
       "biceps"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "upper_back", "weight": 1}, {"muscle": "lats", "weight": 1}, {"muscle": "rear_deltoids", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}],
     "equipment": [
       "row machine"
     ],
@@ -679,6 +710,7 @@
       "back"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "lats", "weight": 1}, {"muscle": "biceps", "weight": 0.33}, {"muscle": "upper_back", "weight": 0.33}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "pull-up bar"
     ],
@@ -701,6 +733,7 @@
       "back"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "lats", "weight": 1}, {"muscle": "biceps", "weight": 1}, {"muscle": "upper_back", "weight": 0.33}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "pull-up bar"
     ],
@@ -723,6 +756,7 @@
       "back"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "lats", "weight": 1}, {"muscle": "biceps", "weight": 0.33}, {"muscle": "upper_back", "weight": 0.33}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "parallel pull-up bar"
     ],
@@ -745,6 +779,7 @@
       "rear delts"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "upper_back", "weight": 1}, {"muscle": "lats", "weight": 0.33}, {"muscle": "rear_deltoids", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}],
     "equipment": [
       "barbell",
       "squat rack"
@@ -769,6 +804,7 @@
       "quads"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "glutes", "weight": 1}, {"muscle": "quads", "weight": 1}, {"muscle": "adductors", "weight": 1}, {"muscle": "hamstrings", "weight": 0.33}, {"muscle": "lower_back", "weight": 0.33}, {"muscle": "traps", "weight": 0.33}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "barbell"
     ],
@@ -791,6 +827,7 @@
       "upper chest"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "front_deltoids", "weight": 1}, {"muscle": "side_deltoids", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}, {"muscle": "upper_chest", "weight": 0.33}, {"muscle": "traps", "weight": 0.33}],
     "equipment": [
       "barbell"
     ],
@@ -812,6 +849,7 @@
       "triceps"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "front_deltoids", "weight": 1}, {"muscle": "side_deltoids", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}],
     "equipment": [
       "dumbbells"
     ],
@@ -833,6 +871,7 @@
       "triceps"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "front_deltoids", "weight": 1}, {"muscle": "side_deltoids", "weight": 1}, {"muscle": "triceps", "weight": 0.33}],
     "equipment": [
       "dumbbells"
     ],
@@ -854,6 +893,7 @@
       "triceps"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "front_deltoids", "weight": 1}, {"muscle": "side_deltoids", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}],
     "equipment": [
       "shoulder press machine"
     ],
@@ -874,6 +914,7 @@
       "shoulders"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "side_deltoids", "weight": 1}, {"muscle": "traps", "weight": 0.33}],
     "equipment": [
       "dumbbells"
     ],
@@ -894,6 +935,7 @@
       "shoulders"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "side_deltoids", "weight": 1}, {"muscle": "traps", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -914,6 +956,7 @@
       "shoulders"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "front_deltoids", "weight": 1}, {"muscle": "upper_chest", "weight": 0.33}],
     "equipment": [
       "dumbbells"
     ],
@@ -934,6 +977,7 @@
       "shoulders"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "front_deltoids", "weight": 1}, {"muscle": "upper_chest", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -955,6 +999,7 @@
       "upper back"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "rear_deltoids", "weight": 1}, {"muscle": "upper_back", "weight": 0.33}],
     "equipment": [
       "dumbbells"
     ],
@@ -976,6 +1021,7 @@
       "upper back"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "rear_deltoids", "weight": 1}, {"muscle": "upper_back", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -997,6 +1043,7 @@
       "traps"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "side_deltoids", "weight": 1}, {"muscle": "traps", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}],
     "equipment": [
       "barbell"
     ],
@@ -1018,6 +1065,7 @@
       "traps"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "side_deltoids", "weight": 1}, {"muscle": "traps", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}],
     "equipment": [
       "dumbbells"
     ],
@@ -1038,6 +1086,7 @@
       "traps"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "traps", "weight": 1}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "barbell"
     ],
@@ -1058,6 +1107,7 @@
       "traps"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "traps", "weight": 1}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "dumbbells"
     ],
@@ -1078,6 +1128,7 @@
       "biceps"
     ],
     "muscleGroup": "biceps",
+    "muscleTargets": [{"muscle": "biceps", "weight": 1}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "barbell"
     ],
@@ -1099,6 +1150,7 @@
       "forearms"
     ],
     "muscleGroup": "biceps",
+    "muscleTargets": [{"muscle": "biceps", "weight": 1}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "EZ bar"
     ],
@@ -1119,6 +1171,7 @@
       "biceps"
     ],
     "muscleGroup": "biceps",
+    "muscleTargets": [{"muscle": "biceps", "weight": 1}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "dumbbells"
     ],
@@ -1140,6 +1193,7 @@
       "forearms"
     ],
     "muscleGroup": "biceps",
+    "muscleTargets": [{"muscle": "biceps", "weight": 1}, {"muscle": "forearms", "weight": 1}],
     "equipment": [
       "dumbbells"
     ],
@@ -1160,6 +1214,7 @@
       "biceps"
     ],
     "muscleGroup": "biceps",
+    "muscleTargets": [{"muscle": "biceps", "weight": 1}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "dumbbells",
       "incline bench"
@@ -1181,6 +1236,7 @@
       "biceps"
     ],
     "muscleGroup": "biceps",
+    "muscleTargets": [{"muscle": "biceps", "weight": 1}],
     "equipment": [
       "dumbbell"
     ],
@@ -1201,6 +1257,7 @@
       "biceps"
     ],
     "muscleGroup": "biceps",
+    "muscleTargets": [{"muscle": "biceps", "weight": 1}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -1222,6 +1279,7 @@
       "forearms"
     ],
     "muscleGroup": "biceps",
+    "muscleTargets": [{"muscle": "biceps", "weight": 1}, {"muscle": "forearms", "weight": 1}],
     "equipment": [
       "cable machine"
     ],
@@ -1242,6 +1300,7 @@
       "biceps"
     ],
     "muscleGroup": "biceps",
+    "muscleTargets": [{"muscle": "biceps", "weight": 1}],
     "equipment": [
       "preacher bench",
       "barbell"
@@ -1263,6 +1322,7 @@
       "biceps"
     ],
     "muscleGroup": "biceps",
+    "muscleTargets": [{"muscle": "biceps", "weight": 1}],
     "equipment": [
       "bicep curl machine"
     ],
@@ -1283,6 +1343,7 @@
       "triceps"
     ],
     "muscleGroup": "triceps",
+    "muscleTargets": [{"muscle": "triceps", "weight": 1}],
     "equipment": [
       "barbell",
       "bench"
@@ -1304,6 +1365,7 @@
       "triceps"
     ],
     "muscleGroup": "triceps",
+    "muscleTargets": [{"muscle": "triceps", "weight": 1}],
     "equipment": [
       "EZ bar",
       "bench"
@@ -1325,6 +1387,7 @@
       "triceps"
     ],
     "muscleGroup": "triceps",
+    "muscleTargets": [{"muscle": "triceps", "weight": 1}],
     "equipment": [
       "dumbbells",
       "bench"
@@ -1346,6 +1409,7 @@
       "triceps"
     ],
     "muscleGroup": "triceps",
+    "muscleTargets": [{"muscle": "triceps", "weight": 1}],
     "equipment": [
       "dumbbell"
     ],
@@ -1366,6 +1430,7 @@
       "triceps"
     ],
     "muscleGroup": "triceps",
+    "muscleTargets": [{"muscle": "triceps", "weight": 1}],
     "equipment": [
       "cable machine"
     ],
@@ -1386,6 +1451,7 @@
       "triceps"
     ],
     "muscleGroup": "triceps",
+    "muscleTargets": [{"muscle": "triceps", "weight": 1}],
     "equipment": [
       "cable machine",
       "rope attachment"
@@ -1407,6 +1473,7 @@
       "triceps"
     ],
     "muscleGroup": "triceps",
+    "muscleTargets": [{"muscle": "triceps", "weight": 1}],
     "equipment": [
       "cable machine"
     ],
@@ -1427,6 +1494,7 @@
       "triceps"
     ],
     "muscleGroup": "triceps",
+    "muscleTargets": [{"muscle": "triceps", "weight": 1}],
     "equipment": [
       "tricep machine"
     ],
@@ -1449,6 +1517,7 @@
       "shoulders"
     ],
     "muscleGroup": "triceps",
+    "muscleTargets": [{"muscle": "triceps", "weight": 1}, {"muscle": "lower_chest", "weight": 0.33}, {"muscle": "front_deltoids", "weight": 0.33}],
     "equipment": [
       "dip bars"
     ],
@@ -1470,6 +1539,7 @@
       "shoulders"
     ],
     "muscleGroup": "triceps",
+    "muscleTargets": [{"muscle": "triceps", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}],
     "equipment": [
       "bench"
     ],
@@ -1493,6 +1563,7 @@
       "core"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "adductors", "weight": 0.33}, {"muscle": "lower_back", "weight": 0.33}],
     "equipment": [
       "barbell",
       "squat rack"
@@ -1516,6 +1587,7 @@
       "core"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 0.33}, {"muscle": "adductors", "weight": 0.33}, {"muscle": "abs", "weight": 0.33}],
     "equipment": [
       "barbell",
       "squat rack"
@@ -1539,6 +1611,7 @@
       "core"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 0.33}, {"muscle": "adductors", "weight": 0.33}, {"muscle": "abs", "weight": 0.33}],
     "equipment": [
       "kettlebell"
     ],
@@ -1561,6 +1634,7 @@
       "core"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 0.33}, {"muscle": "adductors", "weight": 0.33}, {"muscle": "abs", "weight": 0.33}],
     "equipment": [
       "dumbbell"
     ],
@@ -1582,6 +1656,7 @@
       "glutes"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -1602,6 +1677,7 @@
       "hamstrings"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 0.33}, {"muscle": "adductors", "weight": 0.33}],
     "equipment": [
       "leg press machine"
     ],
@@ -1622,6 +1698,7 @@
       "quads"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}],
     "equipment": [
       "leg extension machine"
     ],
@@ -1644,6 +1721,7 @@
       "hamstrings"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "adductors", "weight": 0.33}, {"muscle": "hamstrings", "weight": 0.33}],
     "equipment": [
       "barbell"
     ],
@@ -1666,6 +1744,7 @@
       "hamstrings"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "adductors", "weight": 0.33}, {"muscle": "hamstrings", "weight": 0.33}],
     "equipment": [
       "dumbbells"
     ],
@@ -1688,6 +1767,7 @@
       "hamstrings"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "adductors", "weight": 0.33}, {"muscle": "hamstrings", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -1707,6 +1787,7 @@
       "glutes"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "adductors", "weight": 0.33}, {"muscle": "hip_abductors", "weight": 0.33}],
     "equipment": [
       "dumbbells",
       "bench"
@@ -1729,6 +1810,7 @@
       "glutes"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "hip_abductors", "weight": 0.33}],
     "equipment": [
       "bench",
       "dumbbells"
@@ -1750,6 +1832,7 @@
       "hamstrings"
     ],
     "muscleGroup": "hamstrings",
+    "muscleTargets": [{"muscle": "hamstrings", "weight": 1}, {"muscle": "calves", "weight": 0.33}],
     "equipment": [
       "leg curl machine"
     ],
@@ -1770,6 +1853,7 @@
       "hamstrings"
     ],
     "muscleGroup": "hamstrings",
+    "muscleTargets": [{"muscle": "hamstrings", "weight": 1}],
     "equipment": [
       "seated leg curl machine"
     ],
@@ -1790,6 +1874,7 @@
       "hamstrings"
     ],
     "muscleGroup": "hamstrings",
+    "muscleTargets": [{"muscle": "hamstrings", "weight": 1}, {"muscle": "calves", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -1810,6 +1895,7 @@
       "back"
     ],
     "muscleGroup": "hamstrings",
+    "muscleTargets": [{"muscle": "hamstrings", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "lower_back", "weight": 0.33}, {"muscle": "hip_abductors", "weight": 0.33}],
     "equipment": [
       "dumbbell"
     ],
@@ -1831,6 +1917,7 @@
       "hamstrings"
     ],
     "muscleGroup": "glutes",
+    "muscleTargets": [{"muscle": "glutes", "weight": 1}, {"muscle": "hamstrings", "weight": 0.33}, {"muscle": "quads", "weight": 0.33}],
     "equipment": [
       "barbell",
       "bench"
@@ -1853,6 +1940,7 @@
       "hamstrings"
     ],
     "muscleGroup": "glutes",
+    "muscleTargets": [{"muscle": "glutes", "weight": 1}, {"muscle": "hamstrings", "weight": 0.33}, {"muscle": "quads", "weight": 0.33}],
     "equipment": [
       "dumbbell",
       "bench"
@@ -1875,6 +1963,7 @@
       "hamstrings"
     ],
     "muscleGroup": "glutes",
+    "muscleTargets": [{"muscle": "glutes", "weight": 1}, {"muscle": "hamstrings", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -1893,6 +1982,7 @@
       "glutes"
     ],
     "muscleGroup": "glutes",
+    "muscleTargets": [{"muscle": "glutes", "weight": 1}, {"muscle": "hamstrings", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -1915,6 +2005,7 @@
       "inner thighs"
     ],
     "muscleGroup": "glutes",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "adductors", "weight": 1}],
     "equipment": [
       "dumbbell"
     ],
@@ -1935,6 +2026,7 @@
       "glutes"
     ],
     "muscleGroup": "glutes",
+    "muscleTargets": [{"muscle": "glutes", "weight": 1}, {"muscle": "hamstrings", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -1953,6 +2045,7 @@
       "calves"
     ],
     "muscleGroup": "calves",
+    "muscleTargets": [{"muscle": "calves", "weight": 1}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -1971,6 +2064,7 @@
       "calves"
     ],
     "muscleGroup": "calves",
+    "muscleTargets": [{"muscle": "calves", "weight": 1}],
     "equipment": [
       "seated calf raise machine"
     ],
@@ -1991,6 +2085,7 @@
       "calves"
     ],
     "muscleGroup": "calves",
+    "muscleTargets": [{"muscle": "calves", "weight": 1}],
     "equipment": [
       "standing calf raise machine"
     ],
@@ -2011,6 +2106,7 @@
       "calves"
     ],
     "muscleGroup": "calves",
+    "muscleTargets": [{"muscle": "calves", "weight": 1}],
     "equipment": [
       "dumbbell"
     ],
@@ -2032,6 +2128,7 @@
       "shoulders"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "abs", "weight": 1}, {"muscle": "obliques", "weight": 0.33}, {"muscle": "front_deltoids", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "duration",
@@ -2051,6 +2148,7 @@
       "obliques"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "obliques", "weight": 1}, {"muscle": "abs", "weight": 0.33}, {"muscle": "hip_abductors", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "duration",
@@ -2069,6 +2167,7 @@
       "core"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "abs", "weight": 1}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -2087,6 +2186,7 @@
       "core"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "abs", "weight": 1}],
     "equipment": [
       "cable machine"
     ],
@@ -2108,6 +2208,7 @@
       "obliques"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "abs", "weight": 1}, {"muscle": "obliques", "weight": 1}, {"muscle": "hip_flexors", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -2127,6 +2228,7 @@
       "hip flexors"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "abs", "weight": 1}, {"muscle": "hip_flexors", "weight": 1}, {"muscle": "obliques", "weight": 0.33}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "pull-up bar"
     ],
@@ -2148,6 +2250,7 @@
       "hip flexors"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "abs", "weight": 1}, {"muscle": "hip_flexors", "weight": 1}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -2167,6 +2270,7 @@
       "obliques"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "obliques", "weight": 1}, {"muscle": "abs", "weight": 0.33}, {"muscle": "hip_flexors", "weight": 0.33}],
     "equipment": [
       "weight plate"
     ],
@@ -2189,6 +2293,7 @@
       "shoulders"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "abs", "weight": 1}, {"muscle": "lats", "weight": 0.33}, {"muscle": "serratus_anterior", "weight": 0.33}, {"muscle": "hip_flexors", "weight": 0.33}],
     "equipment": [
       "ab wheel"
     ],
@@ -2209,6 +2314,7 @@
       "core"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "abs", "weight": 1}, {"muscle": "hip_flexors", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -2228,6 +2334,7 @@
       "obliques"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "obliques", "weight": 1}, {"muscle": "abs", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -2250,6 +2357,7 @@
       "shoulders"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "obliques", "weight": 1}, {"muscle": "abs", "weight": 0.33}, {"muscle": "front_deltoids", "weight": 0.33}],
     "equipment": [
       "barbell",
       "landmine attachment"
@@ -2273,6 +2381,7 @@
       "hip flexors"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "abs", "weight": 1}, {"muscle": "hip_flexors", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "quads", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "duration",
@@ -2294,6 +2403,7 @@
       "core"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "glutes", "weight": 1}, {"muscle": "hamstrings", "weight": 1}, {"muscle": "lower_back", "weight": 0.33}, {"muscle": "abs", "weight": 0.33}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "kettlebell"
     ],
@@ -2316,6 +2426,7 @@
       "core"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 0.33}, {"muscle": "adductors", "weight": 0.33}, {"muscle": "abs", "weight": 0.33}],
     "equipment": [
       "kettlebell"
     ],
@@ -2339,6 +2450,7 @@
       "core"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "front_deltoids", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "side_deltoids", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}, {"muscle": "traps", "weight": 0.33}, {"muscle": "hamstrings", "weight": 0.33}, {"muscle": "lower_back", "weight": 0.33}],
     "equipment": [
       "kettlebell"
     ],
@@ -2362,6 +2474,7 @@
       "core"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 0.33}, {"muscle": "middle_chest", "weight": 0.33}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}, {"muscle": "abs", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "duration",
@@ -2383,6 +2496,7 @@
       "core"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "front_deltoids", "weight": 1}, {"muscle": "glutes", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}, {"muscle": "side_deltoids", "weight": 0.33}, {"muscle": "abs", "weight": 0.33}],
     "equipment": [
       "barbell"
     ],
@@ -2406,6 +2520,7 @@
       "core"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "front_deltoids", "weight": 1}, {"muscle": "glutes", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}, {"muscle": "side_deltoids", "weight": 0.33}, {"muscle": "abs", "weight": 0.33}],
     "equipment": [
       "dumbbells"
     ],
@@ -2430,6 +2545,7 @@
       "core"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "front_deltoids", "weight": 1}, {"muscle": "hamstrings", "weight": 0.33}, {"muscle": "traps", "weight": 0.33}, {"muscle": "lower_back", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}, {"muscle": "upper_back", "weight": 0.33}, {"muscle": "calves", "weight": 0.33}],
     "equipment": [
       "barbell"
     ],
@@ -2454,6 +2570,7 @@
       "core"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "traps", "weight": 1}, {"muscle": "hamstrings", "weight": 0.33}, {"muscle": "lower_back", "weight": 0.33}, {"muscle": "upper_back", "weight": 0.33}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "side_deltoids", "weight": 0.33}],
     "equipment": [
       "barbell"
     ],
@@ -2476,6 +2593,7 @@
       "calves"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "calves", "weight": 0.33}, {"muscle": "hamstrings", "weight": 0.33}],
     "equipment": [
       "plyometric box"
     ],
@@ -2498,6 +2616,7 @@
       "calves"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "calves", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -2518,6 +2637,7 @@
       "arms"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "front_deltoids", "weight": 1}, {"muscle": "side_deltoids", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}, {"muscle": "forearms", "weight": 0.33}, {"muscle": "abs", "weight": 0.33}],
     "equipment": [
       "battle ropes"
     ],
@@ -2541,6 +2661,7 @@
       "cardio"
     ],
     "muscleGroup": "cardio",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "hamstrings", "weight": 1}, {"muscle": "calves", "weight": 1}, {"muscle": "glutes", "weight": 0.33}, {"muscle": "hip_flexors", "weight": 0.33}, {"muscle": "tibialis_anterior", "weight": 0.33}],
     "equipment": [
       "treadmill"
     ],
@@ -2564,6 +2685,7 @@
       "cardio"
     ],
     "muscleGroup": "cardio",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "hamstrings", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "calves", "weight": 1}, {"muscle": "hip_flexors", "weight": 0.33}],
     "equipment": [
       "treadmill"
     ],
@@ -2587,6 +2709,7 @@
       "cardio"
     ],
     "muscleGroup": "cardio",
+    "muscleTargets": [{"muscle": "upper_back", "weight": 1}, {"muscle": "lats", "weight": 1}, {"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 0.33}, {"muscle": "hamstrings", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}, {"muscle": "lower_back", "weight": 0.33}],
     "equipment": [
       "rowing machine"
     ],
@@ -2610,6 +2733,7 @@
       "cardio"
     ],
     "muscleGroup": "cardio",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 0.33}, {"muscle": "hamstrings", "weight": 0.33}, {"muscle": "calves", "weight": 0.33}],
     "equipment": [
       "stationary bike"
     ],
@@ -2632,6 +2756,7 @@
       "cardio"
     ],
     "muscleGroup": "cardio",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "hamstrings", "weight": 0.33}, {"muscle": "calves", "weight": 0.33}],
     "equipment": [
       "elliptical machine"
     ],
@@ -2655,6 +2780,7 @@
       "cardio"
     ],
     "muscleGroup": "cardio",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "calves", "weight": 0.33}, {"muscle": "hamstrings", "weight": 0.33}],
     "equipment": [
       "stair climber"
     ],
@@ -2677,6 +2803,7 @@
       "shoulders"
     ],
     "muscleGroup": "cardio",
+    "muscleTargets": [{"muscle": "calves", "weight": 1}, {"muscle": "quads", "weight": 0.33}, {"muscle": "side_deltoids", "weight": 0.33}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "jump rope"
     ],
@@ -2699,6 +2826,7 @@
       "shoulders"
     ],
     "muscleGroup": "cardio",
+    "muscleTargets": [{"muscle": "calves", "weight": 1}, {"muscle": "quads", "weight": 0.33}, {"muscle": "side_deltoids", "weight": 0.33}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "jump rope"
     ],
@@ -2721,6 +2849,7 @@
       "glutes"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "hamstrings", "weight": 1}, {"muscle": "lower_back", "weight": 1}, {"muscle": "glutes", "weight": 0.33}],
     "equipment": [
       "barbell"
     ],
@@ -2742,6 +2871,7 @@
       "biceps"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "upper_back", "weight": 1}, {"muscle": "lats", "weight": 1}, {"muscle": "rear_deltoids", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}, {"muscle": "lower_back", "weight": 0.33}],
     "equipment": [
       "barbell"
     ],
@@ -2764,6 +2894,7 @@
       "rotator cuff"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "rear_deltoids", "weight": 1}, {"muscle": "upper_back", "weight": 0.33}, {"muscle": "traps", "weight": 0.33}],
     "equipment": [
       "cable machine",
       "rope attachment"
@@ -2787,6 +2918,7 @@
       "triceps"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "lats", "weight": 1}, {"muscle": "middle_chest", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}, {"muscle": "serratus_anterior", "weight": 0.33}],
     "equipment": [
       "dumbbell",
       "bench"
@@ -2810,6 +2942,7 @@
       "triceps"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "lats", "weight": 1}, {"muscle": "triceps", "weight": 0.33}, {"muscle": "serratus_anterior", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -2831,6 +2964,7 @@
       "glutes"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 0.33}, {"muscle": "adductors", "weight": 0.33}],
     "equipment": [
       "hack squat machine"
     ],
@@ -2851,6 +2985,7 @@
       "quads"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -2873,6 +3008,7 @@
       "glutes"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "forearms", "weight": 1}, {"muscle": "traps", "weight": 1}, {"muscle": "abs", "weight": 0.33}, {"muscle": "obliques", "weight": 0.33}, {"muscle": "quads", "weight": 0.33}, {"muscle": "glutes", "weight": 0.33}],
     "equipment": [
       "dumbbells"
     ],
@@ -2896,6 +3032,7 @@
       "forearms"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "obliques", "weight": 1}, {"muscle": "forearms", "weight": 1}, {"muscle": "traps", "weight": 0.33}, {"muscle": "abs", "weight": 0.33}, {"muscle": "hip_abductors", "weight": 0.33}],
     "equipment": [
       "dumbbell"
     ],
@@ -2917,6 +3054,7 @@
       "upper back"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "rear_deltoids", "weight": 1}, {"muscle": "upper_back", "weight": 0.33}, {"muscle": "traps", "weight": 0.33}],
     "equipment": [
       "resistance band"
     ],
@@ -2939,6 +3077,7 @@
       "lower traps"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "traps", "weight": 1}, {"muscle": "rear_deltoids", "weight": 1}, {"muscle": "side_deltoids", "weight": 0.33}, {"muscle": "upper_back", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -2960,6 +3099,7 @@
       "hip flexors"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "abs", "weight": 1}, {"muscle": "hip_flexors", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -2978,6 +3118,7 @@
       "core"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "abs", "weight": 1}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -2998,6 +3139,7 @@
       "shoulders"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "obliques", "weight": 1}, {"muscle": "abs", "weight": 0.33}, {"muscle": "front_deltoids", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -3020,6 +3162,7 @@
       "back"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "abs", "weight": 1}, {"muscle": "lats", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}, {"muscle": "glutes", "weight": 0.33}],
     "equipment": [
       "medicine ball"
     ],
@@ -3042,6 +3185,7 @@
       "shoulders"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "obliques", "weight": 1}, {"muscle": "abs", "weight": 0.33}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "glutes", "weight": 0.33}],
     "equipment": [
       "medicine ball"
     ],
@@ -3065,6 +3209,7 @@
       "back"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "adductors", "weight": 0.33}, {"muscle": "abs", "weight": 0.33}, {"muscle": "upper_back", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}],
     "equipment": [
       "barbell"
     ],
@@ -3087,6 +3232,7 @@
       "quads"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "front_deltoids", "weight": 1}, {"muscle": "abs", "weight": 1}, {"muscle": "quads", "weight": 0.33}, {"muscle": "serratus_anterior", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "duration",
@@ -3107,6 +3253,7 @@
       "hamstrings"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "lower_back", "weight": 1}, {"muscle": "glutes", "weight": 0.33}, {"muscle": "hamstrings", "weight": 0.33}],
     "equipment": [
       "hyperextension bench"
     ],
@@ -3129,6 +3276,7 @@
       "back"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "glutes", "weight": 1}, {"muscle": "hamstrings", "weight": 1}, {"muscle": "lower_back", "weight": 0.33}],
     "equipment": [
       "reverse hyper machine"
     ],
@@ -3149,6 +3297,7 @@
       "core"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "abs", "weight": 1}, {"muscle": "hip_flexors", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "duration",
@@ -3168,6 +3317,7 @@
       "glutes"
     ],
     "muscleGroup": "core",
+    "muscleTargets": [{"muscle": "lower_back", "weight": 1}, {"muscle": "glutes", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -3188,6 +3338,7 @@
       "hamstrings"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "adductors", "weight": 0.33}, {"muscle": "hamstrings", "weight": 0.33}],
     "equipment": [
       "dumbbells"
     ],
@@ -3210,6 +3361,7 @@
       "inner thighs"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "adductors", "weight": 1}, {"muscle": "hip_abductors", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -3231,6 +3383,7 @@
       "core"
     ],
     "muscleGroup": "cardio",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "calves", "weight": 0.33}, {"muscle": "hamstrings", "weight": 0.33}, {"muscle": "abs", "weight": 0.33}],
     "equipment": [
       "sled"
     ],
@@ -3254,6 +3407,7 @@
       "back"
     ],
     "muscleGroup": "cardio",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "hamstrings", "weight": 1}, {"muscle": "upper_back", "weight": 0.33}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "sled"
     ],
@@ -3274,6 +3428,7 @@
       "forearms"
     ],
     "muscleGroup": "forearms",
+    "muscleTargets": [{"muscle": "forearms", "weight": 1}],
     "equipment": [
       "barbell"
     ],
@@ -3294,6 +3449,7 @@
       "forearms"
     ],
     "muscleGroup": "forearms",
+    "muscleTargets": [{"muscle": "forearms", "weight": 1}],
     "equipment": [
       "barbell"
     ],
@@ -3317,6 +3473,7 @@
       "shoulders"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "glutes", "weight": 1}, {"muscle": "quads", "weight": 1}, {"muscle": "lower_back", "weight": 1}, {"muscle": "hamstrings", "weight": 0.33}, {"muscle": "traps", "weight": 0.33}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}],
     "equipment": [
       "tire"
     ],
@@ -3338,6 +3495,7 @@
       "traps"
     ],
     "muscleGroup": "shoulders",
+    "muscleTargets": [{"muscle": "side_deltoids", "weight": 1}, {"muscle": "traps", "weight": 1}, {"muscle": "front_deltoids", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}],
     "equipment": [
       "cable machine"
     ],
@@ -3360,6 +3518,7 @@
       "core"
     ],
     "muscleGroup": "quads",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 1}, {"muscle": "hip_abductors", "weight": 0.33}, {"muscle": "adductors", "weight": 0.33}, {"muscle": "abs", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "sets_reps",
@@ -3379,6 +3538,7 @@
       "glutes"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "quads", "weight": 1}, {"muscle": "glutes", "weight": 0.33}],
     "equipment": [],
     "equipmentPrimary": "bodyweight",
     "modality": "duration",
@@ -3398,6 +3558,7 @@
       "biceps"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "upper_back", "weight": 1}, {"muscle": "lats", "weight": 1}, {"muscle": "rear_deltoids", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}, {"muscle": "lower_back", "weight": 0.33}],
     "equipment": [
       "t-bar row machine"
     ],
@@ -3420,6 +3581,7 @@
       "rear delts"
     ],
     "muscleGroup": "back",
+    "muscleTargets": [{"muscle": "lats", "weight": 1}, {"muscle": "upper_back", "weight": 1}, {"muscle": "rear_deltoids", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}, {"muscle": "forearms", "weight": 0.33}],
     "equipment": [
       "barbell",
       "landmine attachment"
@@ -3444,6 +3606,7 @@
       "quads"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "front_deltoids", "weight": 1}, {"muscle": "obliques", "weight": 1}, {"muscle": "abs", "weight": 0.33}, {"muscle": "glutes", "weight": 0.33}, {"muscle": "quads", "weight": 0.33}, {"muscle": "triceps", "weight": 0.33}, {"muscle": "side_deltoids", "weight": 0.33}],
     "equipment": [
       "kettlebell"
     ],
@@ -3467,6 +3630,7 @@
       "quads"
     ],
     "muscleGroup": "full body",
+    "muscleTargets": [{"muscle": "abs", "weight": 1}, {"muscle": "upper_back", "weight": 1}, {"muscle": "forearms", "weight": 0.33}, {"muscle": "biceps", "weight": 0.33}, {"muscle": "lower_back", "weight": 0.33}, {"muscle": "quads", "weight": 0.33}, {"muscle": "glutes", "weight": 0.33}],
     "equipment": [
       "sandbag"
     ],
@@ -3487,6 +3651,7 @@
       "recovery"
     ],
     "muscleGroup": "recovery",
+    "muscleTargets": [],
     "equipment": [
       "sauna"
     ],

@@ -1,6 +1,6 @@
 # Muscle Heatmap — Spec
 
-Status: **ready for review**. All design questions resolved (D1–D12); awaiting final sign-off before development.
+Status: **in development**. Backend deployed and catalog backfilled 2026-12-12; iOS in progress.
 
 ## Goal
 
@@ -141,15 +141,18 @@ repFactor(reps) = reps < 6 ? 0.75 : reps <= 30 ? 1.0 : 0.75
 
 - Validation: `exercises` is an array of 0–50 items; `exerciseId` string required; numeric fields
   non-negative. Empty list → `muscles: []`. 400 on malformed input.
-- Unknown exercise IDs or exercises with no `muscleTargets` contribute nothing and are listed in
-  `unmappedExerciseIds` (so gaps in the backfill are visible).
+- Unknown exercise IDs and catalog exercises **without** a `muscleTargets` attribute contribute nothing and are
+  listed in `unmappedExerciseIds` (so gaps in the backfill are visible). An explicit `muscleTargets: []`
+  (e.g. sauna) is intentional and is not reported as unmapped.
 - `muscles` lists only muscles with load > 0, sorted by score descending; `weeklySets` / `weightedSets` are
   rounded to 2 decimals.
 - Client calls this on every change to the exercise list or sets/reps/duration, debounced ~400 ms; it keeps
   showing the previous heatmap while a request is in flight.
 
-**Catalog caching**: the Lambda loads the catalog's `exerciseId → muscleTargets` map with a module-level
-cache (TTL 15 min) so catalog weight updates are picked up without a redeploy.
+**Catalog loading**: the Lambda BatchGets only the exercise IDs it needs (`EXERCISE#<id>`/`METADATA`,
+projecting `exerciseId, modality, muscleTargets`) and caches each one in module memory for 15 minutes, so catalog
+weight updates are picked up without a redeploy. (It deliberately avoids scanning the workouts table, which also
+holds every workout instance.)
 
 ### D10. Backfill from a hand-authored, reviewed mapping file
 
@@ -314,6 +317,8 @@ first paragraph and the notice.
   only with permission): POST with known catalog exercises returns expected muscles/scores; validation 400s;
   GET returns three ranges whose `workoutCount` is non-decreasing 30 ≤ 60 ≤ 90.
 - **Latency**: watch `AWS/Lambda Duration` (p50/p95) for the heatmap function after release (D2).
+  Baseline at first deploy (2026-12-12, 512 MB, most active account with 18 workouts in 90 days):
+  cold start ≈ 610 ms (344 ms init), warm `GET /heatmap/me` ≈ 165 ms, warm `POST /heatmap/workout` ≈ 86 ms.
 
 ## Rollout
 

@@ -1,0 +1,2515 @@
+{
+  "chest-barbell-bench-press": [
+    {
+      "muscle": "middle_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    }
+  ],
+  "chest-barbell-incline-bench-press": [
+    {
+      "muscle": "upper_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    }
+  ],
+  "chest-barbell-decline-bench-press": [
+    {
+      "muscle": "lower_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    }
+  ],
+  "chest-dumbbell-bench-press": [
+    {
+      "muscle": "middle_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    }
+  ],
+  "chest-dumbbell-incline-bench-press": [
+    {
+      "muscle": "upper_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    }
+  ],
+  "chest-dumbbell-decline-bench-press": [
+    {
+      "muscle": "lower_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    }
+  ],
+  "chest-dumbbell-fly": [
+    {
+      "muscle": "middle_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    }
+  ],
+  "chest-dumbbell-incline-fly": [
+    {
+      "muscle": "upper_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    }
+  ],
+  "chest-cable-fly": [
+    {
+      "muscle": "middle_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    }
+  ],
+  "chest-cable-low-to-high-fly": [
+    {
+      "muscle": "upper_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    }
+  ],
+  "chest-cable-high-to-low-fly": [
+    {
+      "muscle": "lower_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "middle_chest",
+      "weight": 0.33
+    }
+  ],
+  "chest-machine-chest-press": [
+    {
+      "muscle": "middle_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    }
+  ],
+  "chest-machine-pec-deck": [
+    {
+      "muscle": "middle_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    }
+  ],
+  "chest-pushup": [
+    {
+      "muscle": "middle_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "serratus_anterior",
+      "weight": 0.33
+    }
+  ],
+  "chest-wide-pushup": [
+    {
+      "muscle": "middle_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    }
+  ],
+  "chest-diamond-pushup": [
+    {
+      "muscle": "middle_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "triceps",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    }
+  ],
+  "chest-decline-pushup": [
+    {
+      "muscle": "upper_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "serratus_anterior",
+      "weight": 0.33
+    }
+  ],
+  "chest-incline-pushup": [
+    {
+      "muscle": "lower_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    }
+  ],
+  "chest-dips": [
+    {
+      "muscle": "lower_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    }
+  ],
+  "back-barbell-deadlift": [
+    {
+      "muscle": "lower_back",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 1
+    },
+    {
+      "muscle": "quads",
+      "weight": 0.33
+    },
+    {
+      "muscle": "traps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "lats",
+      "weight": 0.33
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "back-barbell-romanian-deadlift": [
+    {
+      "muscle": "hamstrings",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "back-dumbbell-romanian-deadlift": [
+    {
+      "muscle": "hamstrings",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "back-barbell-bent-over-row": [
+    {
+      "muscle": "upper_back",
+      "weight": 1
+    },
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "rear_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "back-dumbbell-bent-over-row": [
+    {
+      "muscle": "upper_back",
+      "weight": 1
+    },
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "rear_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    }
+  ],
+  "back-dumbbell-single-arm-row": [
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 1
+    },
+    {
+      "muscle": "rear_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    }
+  ],
+  "back-cable-seated-row": [
+    {
+      "muscle": "upper_back",
+      "weight": 1
+    },
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "rear_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    }
+  ],
+  "back-cable-single-arm-row": [
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 1
+    },
+    {
+      "muscle": "rear_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    }
+  ],
+  "back-cable-straight-arm-pulldown": [
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "serratus_anterior",
+      "weight": 0.33
+    }
+  ],
+  "back-lat-pulldown": [
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "rear_deltoids",
+      "weight": 0.33
+    }
+  ],
+  "back-close-grip-lat-pulldown": [
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 0.33
+    }
+  ],
+  "back-machine-row": [
+    {
+      "muscle": "upper_back",
+      "weight": 1
+    },
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "rear_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    }
+  ],
+  "back-pullup": [
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "back-chinup": [
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "biceps",
+      "weight": 1
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "back-neutral-grip-pullup": [
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "back-inverted-row": [
+    {
+      "muscle": "upper_back",
+      "weight": 1
+    },
+    {
+      "muscle": "lats",
+      "weight": 0.33
+    },
+    {
+      "muscle": "rear_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    }
+  ],
+  "back-barbell-sumo-deadlift": [
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "adductors",
+      "weight": 1
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "traps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "back-good-morning": [
+    {
+      "muscle": "hamstrings",
+      "weight": 1
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    }
+  ],
+  "back-barbell-pendlay-row": [
+    {
+      "muscle": "upper_back",
+      "weight": 1
+    },
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "rear_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 0.33
+    }
+  ],
+  "back-face-pull": [
+    {
+      "muscle": "rear_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "traps",
+      "weight": 0.33
+    }
+  ],
+  "back-dumbbell-pullover": [
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "middle_chest",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "serratus_anterior",
+      "weight": 0.33
+    }
+  ],
+  "back-cable-pullover": [
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "serratus_anterior",
+      "weight": 0.33
+    }
+  ],
+  "back-hyperextension": [
+    {
+      "muscle": "lower_back",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    }
+  ],
+  "back-reverse-hyperextension": [
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 1
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 0.33
+    }
+  ],
+  "back-t-bar-row": [
+    {
+      "muscle": "upper_back",
+      "weight": 1
+    },
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "rear_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 0.33
+    }
+  ],
+  "back-meadows-row": [
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 1
+    },
+    {
+      "muscle": "rear_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-barbell-overhead-press": [
+    {
+      "muscle": "front_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "side_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "upper_chest",
+      "weight": 0.33
+    },
+    {
+      "muscle": "traps",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-dumbbell-overhead-press": [
+    {
+      "muscle": "front_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "side_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-dumbbell-arnold-press": [
+    {
+      "muscle": "front_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "side_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-machine-shoulder-press": [
+    {
+      "muscle": "front_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "side_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-dumbbell-lateral-raise": [
+    {
+      "muscle": "side_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "traps",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-cable-lateral-raise": [
+    {
+      "muscle": "side_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "traps",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-dumbbell-front-raise": [
+    {
+      "muscle": "front_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "upper_chest",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-cable-front-raise": [
+    {
+      "muscle": "front_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "upper_chest",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-dumbbell-rear-delt-fly": [
+    {
+      "muscle": "rear_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-cable-rear-delt-fly": [
+    {
+      "muscle": "rear_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-barbell-upright-row": [
+    {
+      "muscle": "side_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "traps",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-dumbbell-upright-row": [
+    {
+      "muscle": "side_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "traps",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-cable-upright-row": [
+    {
+      "muscle": "side_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "traps",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-barbell-shrug": [
+    {
+      "muscle": "traps",
+      "weight": 1
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-dumbbell-shrug": [
+    {
+      "muscle": "traps",
+      "weight": 1
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-band-pull-apart": [
+    {
+      "muscle": "rear_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "traps",
+      "weight": 0.33
+    }
+  ],
+  "shoulders-cable-y-raise": [
+    {
+      "muscle": "traps",
+      "weight": 1
+    },
+    {
+      "muscle": "rear_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "side_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 0.33
+    }
+  ],
+  "biceps-barbell-curl": [
+    {
+      "muscle": "biceps",
+      "weight": 1
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "biceps-ez-bar-curl": [
+    {
+      "muscle": "biceps",
+      "weight": 1
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "biceps-dumbbell-curl": [
+    {
+      "muscle": "biceps",
+      "weight": 1
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "biceps-dumbbell-hammer-curl": [
+    {
+      "muscle": "biceps",
+      "weight": 1
+    },
+    {
+      "muscle": "forearms",
+      "weight": 1
+    }
+  ],
+  "biceps-dumbbell-incline-curl": [
+    {
+      "muscle": "biceps",
+      "weight": 1
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "biceps-dumbbell-concentration-curl": [
+    {
+      "muscle": "biceps",
+      "weight": 1
+    }
+  ],
+  "biceps-cable-curl": [
+    {
+      "muscle": "biceps",
+      "weight": 1
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "biceps-cable-hammer-curl": [
+    {
+      "muscle": "biceps",
+      "weight": 1
+    },
+    {
+      "muscle": "forearms",
+      "weight": 1
+    }
+  ],
+  "biceps-preacher-curl": [
+    {
+      "muscle": "biceps",
+      "weight": 1
+    }
+  ],
+  "biceps-machine-curl": [
+    {
+      "muscle": "biceps",
+      "weight": 1
+    }
+  ],
+  "triceps-barbell-skullcrusher": [
+    {
+      "muscle": "triceps",
+      "weight": 1
+    }
+  ],
+  "triceps-ez-bar-skullcrusher": [
+    {
+      "muscle": "triceps",
+      "weight": 1
+    }
+  ],
+  "triceps-dumbbell-skullcrusher": [
+    {
+      "muscle": "triceps",
+      "weight": 1
+    }
+  ],
+  "triceps-dumbbell-overhead-extension": [
+    {
+      "muscle": "triceps",
+      "weight": 1
+    }
+  ],
+  "triceps-cable-pushdown": [
+    {
+      "muscle": "triceps",
+      "weight": 1
+    }
+  ],
+  "triceps-cable-rope-pushdown": [
+    {
+      "muscle": "triceps",
+      "weight": 1
+    }
+  ],
+  "triceps-cable-overhead-extension": [
+    {
+      "muscle": "triceps",
+      "weight": 1
+    }
+  ],
+  "triceps-machine-pushdown": [
+    {
+      "muscle": "triceps",
+      "weight": 1
+    }
+  ],
+  "triceps-tricep-dip": [
+    {
+      "muscle": "triceps",
+      "weight": 1
+    },
+    {
+      "muscle": "lower_chest",
+      "weight": 0.33
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    }
+  ],
+  "triceps-bench-dip": [
+    {
+      "muscle": "triceps",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    }
+  ],
+  "quads-barbell-back-squat": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "adductors",
+      "weight": 0.33
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 0.33
+    }
+  ],
+  "quads-barbell-front-squat": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    },
+    {
+      "muscle": "adductors",
+      "weight": 0.33
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    }
+  ],
+  "quads-goblet-squat": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    },
+    {
+      "muscle": "adductors",
+      "weight": 0.33
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    }
+  ],
+  "quads-dumbbell-goblet-squat": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    },
+    {
+      "muscle": "adductors",
+      "weight": 0.33
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    }
+  ],
+  "quads-bodyweight-squat": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    }
+  ],
+  "quads-leg-press": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    },
+    {
+      "muscle": "adductors",
+      "weight": 0.33
+    }
+  ],
+  "quads-leg-extension": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    }
+  ],
+  "quads-barbell-lunge": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "adductors",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    }
+  ],
+  "quads-dumbbell-lunge": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "adductors",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    }
+  ],
+  "quads-walking-lunge": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "adductors",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    }
+  ],
+  "quads-reverse-lunge": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "adductors",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    }
+  ],
+  "quads-lateral-lunge": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "adductors",
+      "weight": 1
+    },
+    {
+      "muscle": "hip_abductors",
+      "weight": 0.33
+    }
+  ],
+  "quads-bulgarian-split-squat": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "adductors",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hip_abductors",
+      "weight": 0.33
+    }
+  ],
+  "quads-step-up": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "hip_abductors",
+      "weight": 0.33
+    }
+  ],
+  "quads-hack-squat": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    },
+    {
+      "muscle": "adductors",
+      "weight": 0.33
+    }
+  ],
+  "quads-sissy-squat": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    }
+  ],
+  "quads-barbell-zercher-squat": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "adductors",
+      "weight": 0.33
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    }
+  ],
+  "quads-pistol-squat": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "hip_abductors",
+      "weight": 0.33
+    },
+    {
+      "muscle": "adductors",
+      "weight": 0.33
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    }
+  ],
+  "hamstrings-leg-curl-machine": [
+    {
+      "muscle": "hamstrings",
+      "weight": 1
+    },
+    {
+      "muscle": "calves",
+      "weight": 0.33
+    }
+  ],
+  "hamstrings-seated-leg-curl": [
+    {
+      "muscle": "hamstrings",
+      "weight": 1
+    }
+  ],
+  "hamstrings-nordic-curl": [
+    {
+      "muscle": "hamstrings",
+      "weight": 1
+    },
+    {
+      "muscle": "calves",
+      "weight": 0.33
+    }
+  ],
+  "hamstrings-dumbbell-single-leg-rdl": [
+    {
+      "muscle": "hamstrings",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hip_abductors",
+      "weight": 0.33
+    }
+  ],
+  "glutes-barbell-hip-thrust": [
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    },
+    {
+      "muscle": "quads",
+      "weight": 0.33
+    }
+  ],
+  "glutes-dumbbell-hip-thrust": [
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    },
+    {
+      "muscle": "quads",
+      "weight": 0.33
+    }
+  ],
+  "glutes-bodyweight-glute-bridge": [
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    }
+  ],
+  "glutes-cable-kickback": [
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    }
+  ],
+  "glutes-sumo-squat": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "adductors",
+      "weight": 1
+    }
+  ],
+  "glutes-donkey-kick": [
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    }
+  ],
+  "calves-standing-calf-raise": [
+    {
+      "muscle": "calves",
+      "weight": 1
+    }
+  ],
+  "calves-seated-calf-raise": [
+    {
+      "muscle": "calves",
+      "weight": 1
+    }
+  ],
+  "calves-machine-standing-calf-raise": [
+    {
+      "muscle": "calves",
+      "weight": 1
+    }
+  ],
+  "calves-dumbbell-single-leg-calf-raise": [
+    {
+      "muscle": "calves",
+      "weight": 1
+    }
+  ],
+  "core-plank": [
+    {
+      "muscle": "abs",
+      "weight": 1
+    },
+    {
+      "muscle": "obliques",
+      "weight": 0.33
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    }
+  ],
+  "core-side-plank": [
+    {
+      "muscle": "obliques",
+      "weight": 1
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hip_abductors",
+      "weight": 0.33
+    }
+  ],
+  "core-crunch": [
+    {
+      "muscle": "abs",
+      "weight": 1
+    }
+  ],
+  "core-cable-crunch": [
+    {
+      "muscle": "abs",
+      "weight": 1
+    }
+  ],
+  "core-bicycle-crunch": [
+    {
+      "muscle": "abs",
+      "weight": 1
+    },
+    {
+      "muscle": "obliques",
+      "weight": 1
+    },
+    {
+      "muscle": "hip_flexors",
+      "weight": 0.33
+    }
+  ],
+  "core-leg-raise": [
+    {
+      "muscle": "abs",
+      "weight": 1
+    },
+    {
+      "muscle": "hip_flexors",
+      "weight": 1
+    },
+    {
+      "muscle": "obliques",
+      "weight": 0.33
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "core-lying-leg-raise": [
+    {
+      "muscle": "abs",
+      "weight": 1
+    },
+    {
+      "muscle": "hip_flexors",
+      "weight": 1
+    }
+  ],
+  "core-russian-twist": [
+    {
+      "muscle": "obliques",
+      "weight": 1
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hip_flexors",
+      "weight": 0.33
+    }
+  ],
+  "core-ab-wheel-rollout": [
+    {
+      "muscle": "abs",
+      "weight": 1
+    },
+    {
+      "muscle": "lats",
+      "weight": 0.33
+    },
+    {
+      "muscle": "serratus_anterior",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hip_flexors",
+      "weight": 0.33
+    }
+  ],
+  "core-dead-bug": [
+    {
+      "muscle": "abs",
+      "weight": 1
+    },
+    {
+      "muscle": "hip_flexors",
+      "weight": 0.33
+    }
+  ],
+  "core-pallof-press": [
+    {
+      "muscle": "obliques",
+      "weight": 1
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    }
+  ],
+  "core-landmine-rotation": [
+    {
+      "muscle": "obliques",
+      "weight": 1
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    }
+  ],
+  "core-mountain-climber": [
+    {
+      "muscle": "abs",
+      "weight": 1
+    },
+    {
+      "muscle": "hip_flexors",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "quads",
+      "weight": 0.33
+    }
+  ],
+  "core-v-up": [
+    {
+      "muscle": "abs",
+      "weight": 1
+    },
+    {
+      "muscle": "hip_flexors",
+      "weight": 0.33
+    }
+  ],
+  "core-toe-touch": [
+    {
+      "muscle": "abs",
+      "weight": 1
+    }
+  ],
+  "core-woodchop": [
+    {
+      "muscle": "obliques",
+      "weight": 1
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    }
+  ],
+  "core-hollow-body-hold": [
+    {
+      "muscle": "abs",
+      "weight": 1
+    },
+    {
+      "muscle": "hip_flexors",
+      "weight": 0.33
+    }
+  ],
+  "core-superman": [
+    {
+      "muscle": "lower_back",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-kettlebell-swing": [
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 1
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-kettlebell-goblet-squat": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    },
+    {
+      "muscle": "adductors",
+      "weight": 0.33
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-kettlebell-clean-and-press": [
+    {
+      "muscle": "front_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "side_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "traps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-burpee": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    },
+    {
+      "muscle": "middle_chest",
+      "weight": 0.33
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-barbell-thruster": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "side_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-dumbbell-thruster": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "side_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-clean-and-jerk": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    },
+    {
+      "muscle": "traps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "calves",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-snatch": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "traps",
+      "weight": 1
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "side_deltoids",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-box-jump": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "calves",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-jump-squat": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "calves",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-battle-ropes": [
+    {
+      "muscle": "front_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "side_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-farmers-carry": [
+    {
+      "muscle": "forearms",
+      "weight": 1
+    },
+    {
+      "muscle": "traps",
+      "weight": 1
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    },
+    {
+      "muscle": "obliques",
+      "weight": 0.33
+    },
+    {
+      "muscle": "quads",
+      "weight": 0.33
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-suitcase-carry": [
+    {
+      "muscle": "obliques",
+      "weight": 1
+    },
+    {
+      "muscle": "forearms",
+      "weight": 1
+    },
+    {
+      "muscle": "traps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hip_abductors",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-medicine-ball-slam": [
+    {
+      "muscle": "abs",
+      "weight": 1
+    },
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-medicine-ball-rotational-throw": [
+    {
+      "muscle": "obliques",
+      "weight": 1
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-bear-crawl": [
+    {
+      "muscle": "front_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "abs",
+      "weight": 1
+    },
+    {
+      "muscle": "quads",
+      "weight": 0.33
+    },
+    {
+      "muscle": "serratus_anterior",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-tire-flip": [
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 1
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    },
+    {
+      "muscle": "traps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-wall-sit": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-turkish-getup": [
+    {
+      "muscle": "front_deltoids",
+      "weight": 1
+    },
+    {
+      "muscle": "obliques",
+      "weight": 1
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    },
+    {
+      "muscle": "quads",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "side_deltoids",
+      "weight": 0.33
+    }
+  ],
+  "fullbody-sandbag-carry": [
+    {
+      "muscle": "abs",
+      "weight": 1
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 1
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "quads",
+      "weight": 0.33
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    }
+  ],
+  "cardio-treadmill-run": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 1
+    },
+    {
+      "muscle": "calves",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hip_flexors",
+      "weight": 0.33
+    },
+    {
+      "muscle": "tibialis_anterior",
+      "weight": 0.33
+    }
+  ],
+  "cardio-treadmill-sprint": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "calves",
+      "weight": 1
+    },
+    {
+      "muscle": "hip_flexors",
+      "weight": 0.33
+    }
+  ],
+  "cardio-rowing-machine": [
+    {
+      "muscle": "upper_back",
+      "weight": 1
+    },
+    {
+      "muscle": "lats",
+      "weight": 1
+    },
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    },
+    {
+      "muscle": "biceps",
+      "weight": 0.33
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 0.33
+    }
+  ],
+  "cardio-stationary-bike": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    },
+    {
+      "muscle": "calves",
+      "weight": 0.33
+    }
+  ],
+  "cardio-elliptical": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    },
+    {
+      "muscle": "calves",
+      "weight": 0.33
+    }
+  ],
+  "cardio-stair-climber": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "calves",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    }
+  ],
+  "cardio-jump-rope": [
+    {
+      "muscle": "calves",
+      "weight": 1
+    },
+    {
+      "muscle": "quads",
+      "weight": 0.33
+    },
+    {
+      "muscle": "side_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "cardio-double-under": [
+    {
+      "muscle": "calves",
+      "weight": 1
+    },
+    {
+      "muscle": "quads",
+      "weight": 0.33
+    },
+    {
+      "muscle": "side_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "cardio-sled-push": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "calves",
+      "weight": 0.33
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 0.33
+    },
+    {
+      "muscle": "abs",
+      "weight": 0.33
+    }
+  ],
+  "cardio-sled-pull": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "hamstrings",
+      "weight": 1
+    },
+    {
+      "muscle": "upper_back",
+      "weight": 0.33
+    },
+    {
+      "muscle": "forearms",
+      "weight": 0.33
+    }
+  ],
+  "forearms-barbell-wrist-curl": [
+    {
+      "muscle": "forearms",
+      "weight": 1
+    }
+  ],
+  "forearms-barbell-reverse-wrist-curl": [
+    {
+      "muscle": "forearms",
+      "weight": 1
+    }
+  ],
+  "recovery-sauna": [],
+  "bench-press": [
+    {
+      "muscle": "middle_chest",
+      "weight": 1
+    },
+    {
+      "muscle": "front_deltoids",
+      "weight": 0.33
+    },
+    {
+      "muscle": "triceps",
+      "weight": 0.33
+    }
+  ],
+  "squat": [
+    {
+      "muscle": "quads",
+      "weight": 1
+    },
+    {
+      "muscle": "glutes",
+      "weight": 1
+    },
+    {
+      "muscle": "adductors",
+      "weight": 0.33
+    },
+    {
+      "muscle": "lower_back",
+      "weight": 0.33
+    }
+  ]
+}

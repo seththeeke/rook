@@ -249,6 +249,35 @@ extension DemoData {
             .sorted { $0.score > $1.score }
     }
 
+    /// Approximates the server: each workout's load × its sessions per week, against 10 sets/week.
+    static func planHeatmap(_ request: PlanHeatmapRequest) -> PlanHeatmap {
+        var weekly: [HeatmapMuscle: Double] = [:]
+        var perWeekTotal = 0.0
+        for workout in request.workouts {
+            let perWeek: Double
+            switch workout.schedule {
+            case .days(let days): perWeek = Double(days.count)
+            case .frequency(let n): perWeek = Double(n)
+            }
+            perWeekTotal += perWeek
+            let exercises = workout.exercises.enumerated().map { i, e in
+                WorkoutExercise(exerciseId: e.exerciseId, exerciseName: e.exerciseId, modality: e.modality, sets: e.sets, reps: e.reps, durationSeconds: e.durationSeconds, orderIndex: i)
+            }
+            for (muscle, value) in load(exercises) { weekly[muscle, default: 0] += value * perWeek }
+        }
+        return PlanHeatmap(sessionCount: (perWeekTotal * 30 / 7 * 10).rounded() / 10, muscles: scores(weekly, target: 10))
+    }
+
+    static func plan(id: String, _ request: PlanRequest) -> WorkoutPlan {
+        WorkoutPlan(
+            planId: id, name: request.name, startDate: request.startDate, endDate: request.endDate,
+            workouts: request.workouts.enumerated().map { i, w in
+                PlanWorkout(planWorkoutId: UUID().uuidString.lowercased(), orderIndex: i, name: w.name, schedule: w.schedule, exercises: w.exercises)
+            },
+            createdAt: Date(), updatedAt: Date()
+        )
+    }
+
     static func workoutHeatmap(_ exercises: [WorkoutExercise]) -> WorkoutHeatmap {
         WorkoutHeatmap(sessionTarget: 6, muscles: scores(load(exercises), target: 6))
     }
@@ -276,6 +305,7 @@ actor DemoAPI: RookAPI {
     private var profile: UserProfile
     private var active: [String: WorkoutInstance] = [:]
     private var gyms: [Gym] = [DemoData.gym]
+    private var plans: [String: WorkoutPlan] = [:]
 
     init(data: DemoData) {
         self.data = data
@@ -325,6 +355,29 @@ actor DemoAPI: RookAPI {
     func fetchWorkoutHeatmap(_ exercises: [WorkoutExercise]) async throws -> WorkoutHeatmap {
         DemoData.workoutHeatmap(exercises)
     }
+    func fetchPlanHeatmap(_ request: PlanHeatmapRequest) async throws -> PlanHeatmap {
+        DemoData.planHeatmap(request)
+    }
+    func fetchPlans() async throws -> [WorkoutPlanSummary] {
+        plans.values.map(\.summary).sorted { $0.startDate > $1.startDate }
+    }
+    func fetchPlan(id: String) async throws -> WorkoutPlan {
+        guard let plan = plans[id] else { throw APIError.notFound("Plan") }
+        return plan
+    }
+    func createPlan(_ request: PlanRequest) async throws -> WorkoutPlan {
+        let plan = DemoData.plan(id: UUID().uuidString.lowercased(), request)
+        plans[plan.planId] = plan
+        return plan
+    }
+    func updatePlan(id: String, _ request: PlanRequest) async throws -> WorkoutPlan {
+        guard let existing = plans[id] else { throw APIError.notFound("Plan") }
+        var plan = DemoData.plan(id: id, request)
+        plan.createdAt = existing.createdAt
+        plans[id] = plan
+        return plan
+    }
+    func deletePlan(id: String) async throws { plans[id] = nil }
     func fetchWorkouts(limit: Int, nextToken: String?) async throws -> WorkoutListPage {
         WorkoutListPage(items: nextToken == nil ? data.workouts : [], nextToken: nil)
     }

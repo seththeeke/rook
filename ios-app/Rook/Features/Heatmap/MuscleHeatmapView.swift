@@ -8,12 +8,14 @@ enum HeatmapContext: Equatable {
     case workout(sessionTarget: Double)
     /// The dashboard's window: red at `weeklyTarget` weighted sets per week on average.
     case period(days: Int, weeklyTarget: Double)
+    /// A workout plan's first `days` days, simulated from its schedule (specs/workout-plan.md).
+    case plan(days: Int, weeklyTarget: Double)
 
     func setsPhrase(_ sets: Double) -> String {
         let value = sets.formatted(.number.precision(.fractionLength(0...1)))
         switch self {
         case .workout: return sets == 1 ? "1 set" : "\(value) sets"
-        case .period: return "\(value) sets/week"
+        case .period, .plan: return "\(value) sets/week"
         }
     }
 }
@@ -196,8 +198,13 @@ struct HeatmapInfoSheet: View {
                             "Last 30 / 60 / 90 days",
                             "We add up the counted sets for each muscle, divide by the number of weeks, and a muscle turns fully red at \(number(target)) counted sets per week on average. Weeks off lower the average."
                         )
+                    case .plan(let days, let target):
+                        section(
+                            "This plan",
+                            "We play out the plan's first \(days) days: each workout counts on its scheduled days (or spread evenly for \"times per week\"). Then we average the counted sets per week, and a muscle turns fully red at \(number(target)) counted sets per week."
+                        )
                     }
-                    Text("Gray means the muscle wasn't trained.")
+                    Text(isPlan ? "Gray means the plan doesn't train the muscle." : "Gray means the muscle wasn't trained.")
                         .foregroundStyle(Theme.textSecondary)
                     Label {
                         Text("This heatmap is not a recommendation. It only shows your training volume over time compared with a fixed amount. Do what feels comfortable and right for your body.")
@@ -227,6 +234,11 @@ struct HeatmapInfoSheet: View {
             Text(title).font(.headline)
             Text(body)
         }
+    }
+
+    private var isPlan: Bool {
+        if case .plan = context { return true }
+        return false
     }
 
     private func number(_ value: Double) -> String { value.formatted(.number.precision(.fractionLength(0...1))) }

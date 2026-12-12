@@ -10,6 +10,8 @@ enum AppRoute: Hashable {
     case history
     case workoutDetail(WorkoutInstance)
     case exerciseTrend(id: String, name: String)
+    case plans
+    case planDetail(String)
 }
 
 /// The signed-in app shell: dashboard at the root of a navigation stack, the builder and the
@@ -22,6 +24,7 @@ struct SignedInView: View {
     @State private var path: [AppRoute] = []
     @State private var dashboard: DashboardModel
     @State private var steps: StepsModel
+    @State private var plans: PlansListModel
     @State private var showingBuilder = false
     @State private var showingExecution = false
     @Environment(ToastCenter.self) private var toasts
@@ -35,6 +38,7 @@ struct SignedInView: View {
             await appModel.sessionExpired()
         })
         _steps = State(initialValue: StepsModel(counter: dependencies.stepCounter))
+        _plans = State(initialValue: PlansListModel(api: dependencies.api) { await appModel.sessionExpired() })
     }
 
     var body: some View {
@@ -84,6 +88,12 @@ struct SignedInView: View {
                     showingBuilder = false
                     toasts.show("Sauna session logged", kind: .success)
                     Task { await dashboard.load() }
+                },
+                makePlanBuilder: { planFactory.builder() },
+                onPlanSaved: { plan in
+                    plans.didSave(plan)
+                    showingBuilder = false
+                    toasts.show("Plan saved", kind: .success)
                 }
             )
         }
@@ -108,6 +118,10 @@ struct SignedInView: View {
         return AnyView(ActiveWorkoutBanner(session: session, now: controller.now) { showingExecution = true })
     }
 
+    private var planFactory: PlanFactory {
+        PlanFactory(api: dependencies.api, unit: profile.preferredUnit) { await appModel.sessionExpired() }
+    }
+
     private func newWorkout() {
         if controller.isActive {
             showingExecution = true
@@ -124,7 +138,7 @@ struct SignedInView: View {
                 api: dependencies.api,
                 onProfileChanged: { appModel.profileDidChange($0) },
                 onSessionExpired: { await appModel.sessionExpired() }
-            ))
+            ), plans: plans, planFactory: planFactory)
         case .settings:
             SettingsView(
                 model: SettingsModel(
@@ -156,6 +170,10 @@ struct SignedInView: View {
                 exerciseId: id, exerciseName: name, api: dependencies.api, unit: profile.preferredUnit,
                 cache: dashboard.sessionCache
             ) { await appModel.sessionExpired() })
+        case .plans:
+            PlansListView(model: plans, factory: planFactory)
+        case .planDetail(let planId):
+            PlanDetailView(model: planFactory.detail(planId), list: plans, factory: planFactory)
         }
     }
 }

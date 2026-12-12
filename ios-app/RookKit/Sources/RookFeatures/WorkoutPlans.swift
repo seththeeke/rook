@@ -394,6 +394,9 @@ public final class PlansListModel {
         }
     }
 
+    /// Reflects a delete made elsewhere (the detail screen).
+    public func didDelete(_ planId: String) { plans.removeAll { $0.planId == planId } }
+
     /// Reflects a create/edit without refetching.
     public func didSave(_ plan: WorkoutPlan) {
         plans.removeAll { $0.planId == plan.planId }

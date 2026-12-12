@@ -4,7 +4,7 @@ import RookModels
 import SwiftUI
 
 enum BuilderStep: Hashable {
-    case ai, manual, pastWorkout, sauna, review
+    case ai, manual, pastWorkout, sauna, review, plan
 }
 
 /// Full-screen flow: New workout → AI / Manual / Past workout → Review → Start.
@@ -16,6 +16,9 @@ struct BuilderFlowView: View {
     let onStarted: (WorkoutInstance) async -> Void
     /// A sauna session was logged (already completed; no workout screen).
     let onSaunaLogged: (WorkoutInstance) -> Void
+    /// A new plan for "Plan a schedule" (FeatureFlags.workoutPlans).
+    let makePlanBuilder: () -> PlanBuilderModel
+    let onPlanSaved: (WorkoutPlan) -> Void
     @Environment(\.dismiss) private var dismiss
 
     init(
@@ -23,13 +26,17 @@ struct BuilderFlowView: View {
         aiConsent: AIConsentModel,
         makeHistory: @escaping () -> HistoryModel,
         onStarted: @escaping (WorkoutInstance) async -> Void,
-        onSaunaLogged: @escaping (WorkoutInstance) -> Void
+        onSaunaLogged: @escaping (WorkoutInstance) -> Void,
+        makePlanBuilder: @escaping () -> PlanBuilderModel,
+        onPlanSaved: @escaping (WorkoutPlan) -> Void
     ) {
         _model = State(initialValue: model)
         _aiConsent = State(initialValue: aiConsent)
         self.makeHistory = makeHistory
         self.onStarted = onStarted
         self.onSaunaLogged = onSaunaLogged
+        self.makePlanBuilder = makePlanBuilder
+        self.onPlanSaved = onPlanSaved
     }
 
     var body: some View {
@@ -66,6 +73,8 @@ struct BuilderFlowView: View {
                         }
                     case .sauna:
                         SaunaLogView(model: model.makeSaunaLog(), onLogged: onSaunaLogged)
+                    case .plan:
+                        PlanBuilderView(model: makePlanBuilder(), makeHistory: makeHistory, unit: model.unit, onSaved: onPlanSaved)
                     case .review:
                         ReviewWorkoutView(model: model, onEditManually: {
                             model.convertToManual()
@@ -132,6 +141,12 @@ private struct NewWorkoutView: View {
                     go(.sauna)
                 }
                 .accessibilityIdentifier("builder.sauna")
+                if FeatureFlags.workoutPlans {
+                    OptionCard(icon: "calendar.badge.plus", title: "Plan a schedule", subtitle: "Map out workouts for the weeks ahead", tint: Theme.accentGreen) {
+                        go(.plan)
+                    }
+                    .accessibilityIdentifier("builder.plan")
+                }
 
                 QuickStartSection(model: model, quickStart: quickStart)
             }
@@ -400,7 +415,27 @@ private struct SelectExercisesView: View {
     let onReview: () -> Void
 
     var body: some View {
-        @Bindable var search = model.search
+        ExercisePickerList(search: model.search, contains: model.contains, toggle: model.toggle)
+            .navigationTitle("Choose Exercises")
+            .navigationBarTitleDisplayMode(.inline)
+            .safeAreaInset(edge: .bottom) {
+                Button("Review \(model.exercises.count) exercise\(model.exercises.count == 1 ? "" : "s")", action: onReview)
+                    .buttonStyle(.rookPrimary)
+                    .disabled(model.exercises.isEmpty)
+                    .padding(Theme.Spacing.m)
+                    .background(Theme.background.overlay(alignment: .top) { Rectangle().fill(Theme.border).frame(height: 1) })
+                    .accessibilityIdentifier("manual.review")
+            }
+    }
+}
+
+/// Searchable catalog with muscle-group chips; tapping a row adds or removes it (builder and plans).
+struct ExercisePickerList: View {
+    @Bindable var search: ExerciseSearchModel
+    let contains: (String) -> Bool
+    let toggle: (ExerciseCatalogItem) -> Void
+
+    var body: some View {
         List {
             Section {
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -425,8 +460,8 @@ private struct SelectExercisesView: View {
                     .listRowBackground(Color.clear)
             } else {
                 ForEach(search.results) { item in
-                    let added = model.contains(item.exerciseId)
-                    Button { model.toggle(item) } label: {
+                    let added = contains(item.exerciseId)
+                    Button { toggle(item) } label: {
                         HStack {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(item.name).font(.subheadline.weight(.semibold))
@@ -450,16 +485,6 @@ private struct SelectExercisesView: View {
         .rookListStyle()
         .overlay { if search.isLoading && search.results.isEmpty { ProgressView() } }
         .searchable(text: $search.query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search exercises")
-        .navigationTitle("Choose Exercises")
-        .navigationBarTitleDisplayMode(.inline)
-        .safeAreaInset(edge: .bottom) {
-            Button("Review \(model.exercises.count) exercise\(model.exercises.count == 1 ? "" : "s")", action: onReview)
-                .buttonStyle(.rookPrimary)
-                .disabled(model.exercises.isEmpty)
-                .padding(Theme.Spacing.m)
-                .background(Theme.background.overlay(alignment: .top) { Rectangle().fill(Theme.border).frame(height: 1) })
-                .accessibilityIdentifier("manual.review")
-        }
         .task { await search.loadIfNeeded() }
     }
 

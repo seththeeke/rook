@@ -7,6 +7,8 @@ import SwiftUI
 struct ProfileView: View {
     let profile: UserProfile
     @State var gyms: GymsModel
+    let plans: PlansListModel
+    let planFactory: PlanFactory
 
     var body: some View {
         let summary = ProfileSummary(profile: profile)
@@ -48,6 +50,10 @@ struct ProfileView: View {
                 }
 
                 GymsCard(model: gyms)
+
+                if FeatureFlags.workoutPlans {
+                    PlansCard(model: plans, factory: planFactory)
+                }
             }
             .padding(Theme.Spacing.m)
         }

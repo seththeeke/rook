@@ -86,9 +86,14 @@ struct BuilderFlowView: View {
         .task {
             async let gyms: Void = model.loadGyms()
             async let recent: Void = model.loadRecentWorkouts()
-            _ = await (gyms, recent)
+            async let plan: Void = loadPlanQuickStarts()
+            _ = await (gyms, recent, plan)
         }
         .interactiveDismissDisabled(model.isStarting || model.isGenerating)
+    }
+
+    private func loadPlanQuickStarts() async {
+        if FeatureFlags.workoutPlans { await model.loadPlanQuickStarts() }
     }
 
     private func quickStart(_ workout: WorkoutInstance) {
@@ -169,7 +174,7 @@ private struct QuickStartSection: View {
                 .tint(Theme.primaryLight)
                 .frame(maxWidth: .infinity)
                 .padding(.top, Theme.Spacing.l)
-        } else if !model.recentWorkouts.isEmpty {
+        } else if !model.recentWorkouts.isEmpty || !model.planQuickStarts.isEmpty {
             VStack(alignment: .leading, spacing: Theme.Spacing.s) {
                 HStack(alignment: .firstTextBaseline) {
                     Text("Quick start").font(.title3.bold())
@@ -185,6 +190,14 @@ private struct QuickStartSection: View {
                 }
 
                 VStack(spacing: Theme.Spacing.s) {
+                    ForEach(model.planQuickStarts) { item in
+                        QuickStartRow(
+                            plan: item,
+                            isStarting: model.quickStartingId == item.id,
+                            isDisabled: model.quickStartingId != nil || model.isStarting
+                        ) { quickStart(item.workout) }
+                        .accessibilityIdentifier("builder.quickStart.plan.\(item.id)")
+                    }
                     ForEach(model.recentWorkouts) { workout in
                         QuickStartRow(
                             workout: workout,
@@ -201,7 +214,10 @@ private struct QuickStartSection: View {
 }
 
 private struct QuickStartRow: View {
-    let workout: WorkoutInstance
+    let title: String
+    let subtitle: String
+    /// Small tag after the title (e.g. "In plan").
+    var tag: String?
     let isStarting: Bool
     let isDisabled: Bool
     let action: () -> Void
@@ -210,10 +226,21 @@ private struct QuickStartRow: View {
         Button(action: action) {
             HStack(spacing: Theme.Spacing.m) {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(WorkoutPresentation.title(for: workout))
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(1)
+                    HStack(spacing: 6) {
+                        Text(title)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Theme.textPrimary)
+                            .lineLimit(1)
+                        if let tag {
+                            Text(tag)
+                                .font(.caption2.weight(.semibold))
+                                .padding(.horizontal, 6)
+                                .padding(.vertical, 2)
+                                .foregroundStyle(Theme.accentGreen)
+                                .background(Theme.accentGreen.opacity(0.16), in: Capsule())
+                                .fixedSize()
+                        }
+                    }
                     Text(subtitle)
                         .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
@@ -240,16 +267,31 @@ private struct QuickStartRow: View {
         .buttonStyle(.plain)
         .disabled(isDisabled)
         .opacity(isDisabled && !isStarting ? 0.5 : 1)
-        .accessibilityLabel("Start \(WorkoutPresentation.title(for: workout)), \(subtitle)")
+        .accessibilityLabel("Start \(title)\(tag.map { ", \($0)" } ?? ""), \(subtitle)")
         .accessibilityHint("Starts this workout right away")
     }
+}
 
-    private var subtitle: String {
+extension QuickStartRow {
+    /// A recent workout: "4 exercises · Yesterday · Gym".
+    init(workout: WorkoutInstance, isStarting: Bool, isDisabled: Bool, action: @escaping () -> Void) {
         let count = workout.exercises.count
-        let exercises = count == 1 ? "1 exercise" : "\(count) exercises"
-        var parts = [exercises, RookFormat.relativeDay(workout.completedAt ?? workout.startedAt)]
+        var parts = [count == 1 ? "1 exercise" : "\(count) exercises", RookFormat.relativeDay(workout.completedAt ?? workout.startedAt)]
         if let gym = workout.gymName { parts.append(gym) }
-        return parts.joined(separator: " · ")
+        self.init(
+            title: WorkoutPresentation.title(for: workout), subtitle: parts.joined(separator: " · "),
+            isStarting: isStarting, isDisabled: isDisabled, action: action
+        )
+    }
+
+    /// A workout from the active plan: "Today · 5 exercises" or "Mon · Thu · 5 exercises".
+    init(plan item: PlanQuickStart, isStarting: Bool, isDisabled: Bool, action: @escaping () -> Void) {
+        let count = item.workout.exercises.count
+        let when = item.isScheduledToday ? "Today" : item.schedule.summary
+        self.init(
+            title: item.name, subtitle: "\(when) · \(count == 1 ? "1 exercise" : "\(count) exercises")", tag: "In plan",
+            isStarting: isStarting, isDisabled: isDisabled, action: action
+        )
     }
 }
 

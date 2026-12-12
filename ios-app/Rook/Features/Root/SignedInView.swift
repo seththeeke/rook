@@ -12,6 +12,7 @@ enum AppRoute: Hashable {
     case exerciseTrend(id: String, name: String)
     case plans
     case planDetail(String)
+    case allExercises
 }
 
 /// The signed-in app shell: dashboard at the root of a navigation stack, the builder and the
@@ -25,6 +26,7 @@ struct SignedInView: View {
     @State private var dashboard: DashboardModel
     @State private var steps: StepsModel
     @State private var plans: PlansListModel
+    @State private var creatingPlan: PlanEditorTarget?
     @State private var showingBuilder = false
     @State private var showingExecution = false
     @Environment(ToastCenter.self) private var toasts
@@ -48,9 +50,12 @@ struct SignedInView: View {
                 steps: steps,
                 profile: profile,
                 activeWorkoutBanner: banner,
-                onNewWorkout: newWorkout
+                onNewWorkout: newWorkout,
+                planShortcut: planShortcut,
+                onPlanShortcut: openPlanShortcut
             )
             .navigationDestination(for: AppRoute.self, destination: destination)
+            .task { if FeatureFlags.workoutPlans { await plans.load() } }
         }
         .onAppear {
             controller.unit = profile.preferredUnit
@@ -97,6 +102,12 @@ struct SignedInView: View {
                 }
             )
         }
+        .sheet(item: $creatingPlan) { target in
+            PlanBuilderSheet(factory: planFactory, plan: target.plan) { plan in
+                plans.didSave(plan)
+                toasts.show("Plan saved", kind: .success)
+            }
+        }
         .fullScreenCover(isPresented: $showingExecution) {
             ExecutionView(controller: controller) { completed in
                 showingExecution = false
@@ -120,6 +131,20 @@ struct SignedInView: View {
 
     private var planFactory: PlanFactory {
         PlanFactory(api: dependencies.api, unit: profile.preferredUnit) { await appModel.sessionExpired() }
+    }
+
+    /// "View Plan" when a plan is active today, else "Create Plan"; hidden until plans load or when the
+    /// feature is off.
+    private var planShortcut: PlanShortcut? {
+        guard FeatureFlags.workoutPlans, plans.state == .loaded else { return nil }
+        return plans.activePlan.map { .view(planId: $0.planId) } ?? .create
+    }
+
+    private func openPlanShortcut(_ shortcut: PlanShortcut) {
+        switch shortcut {
+        case .view(let planId): path.append(.planDetail(planId))
+        case .create: creatingPlan = PlanEditorTarget(plan: nil)
+        }
     }
 
     private func newWorkout() {
@@ -170,6 +195,8 @@ struct SignedInView: View {
                 exerciseId: id, exerciseName: name, api: dependencies.api, unit: profile.preferredUnit,
                 cache: dashboard.sessionCache
             ) { await appModel.sessionExpired() })
+        case .allExercises:
+            AllExercisesView(model: AllExercisesModel(exercises: dashboard.allExercises, api: dependencies.api))
         case .plans:
             PlansListView(model: plans, factory: planFactory)
         case .planDetail(let planId):

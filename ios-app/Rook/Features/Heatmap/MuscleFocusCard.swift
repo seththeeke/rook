@@ -2,9 +2,25 @@ import RookFeatures
 import RookModels
 import SwiftUI
 
+/// The Muscle Focus card's plan button: open the active plan, or create one (FeatureFlags.workoutPlans).
+enum PlanShortcut: Equatable {
+    case view(planId: String)
+    case create
+
+    var title: String {
+        switch self {
+        case .view: "View Plan"
+        case .create: "Create Plan"
+        }
+    }
+}
+
 /// Dashboard "Muscle Focus" card: the 30/60/90-day muscle heatmap (specs/muscle-heatmap-spec.md, D12).
 struct MuscleFocusCard: View {
     let model: DashboardModel
+    /// nil hides the plan button.
+    var planShortcut: PlanShortcut?
+    var onPlanShortcut: (PlanShortcut) -> Void = { _ in }
     @AppStorage("dashboard.heatmapPeriod") private var periodDays = HeatmapPeriod.days30.rawValue
     @State private var isRetrying = false
 
@@ -12,9 +28,18 @@ struct MuscleFocusCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-            Label("Muscle Focus", systemImage: "figure.strengthtraining.traditional")
-                .font(.headline)
-                .labelStyle(TintedIconLabelStyle(tint: HeatmapColor.high.color))
+            HStack {
+                Label("Muscle Focus", systemImage: "figure.strengthtraining.traditional")
+                    .font(.headline)
+                    .labelStyle(TintedIconLabelStyle(tint: HeatmapColor.high.color))
+                Spacer()
+                if let planShortcut {
+                    Button(planShortcut.title) { onPlanShortcut(planShortcut) }
+                        .font(.subheadline.weight(.semibold))
+                        .tint(Theme.primaryLight)
+                        .accessibilityIdentifier("dashboard.heatmap.plan")
+                }
+            }
             Picker("Range", selection: $periodDays.animation(.smooth(duration: 0.3))) {
                 ForEach(HeatmapPeriod.allCases) { Text($0.title).tag($0.rawValue) }
             }

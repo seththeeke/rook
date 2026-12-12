@@ -12,6 +12,9 @@ struct DashboardView: View {
     var activeWorkoutBanner: AnyView?
     /// nil hides the "New workout" button and empty-state action.
     var onNewWorkout: (() -> Void)?
+    /// Muscle Focus's plan button (nil hides it).
+    var planShortcut: PlanShortcut?
+    var onPlanShortcut: (PlanShortcut) -> Void = { _ in }
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -121,7 +124,7 @@ struct DashboardView: View {
                 }
                 WeekStrip(days: model.currentWeek)
                     .accessibilityIdentifier("dashboard.week")
-                MuscleFocusCard(model: model)
+                MuscleFocusCard(model: model, planShortcut: planShortcut, onPlanShortcut: onPlanShortcut)
                 if !model.recentExercises.isEmpty {
                     RecentExercisesCard(exercises: model.recentExercises)
                 }
@@ -296,12 +299,24 @@ private struct RecentExercisesCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Theme.Spacing.s) {
-            Label("Recent Exercises", systemImage: "chart.line.uptrend.xyaxis")
-                .font(.headline)
-                .labelStyle(TintedIconLabelStyle(tint: Theme.primaryLight))
+            HStack {
+                Label("Recent Exercises", systemImage: "chart.line.uptrend.xyaxis")
+                    .font(.headline)
+                    .labelStyle(TintedIconLabelStyle(tint: Theme.primaryLight))
+                    .layoutPriority(1)
+                Spacer(minLength: Theme.Spacing.s)
+                NavigationLink(value: AppRoute.allExercises) {
+                    Text("View All Exercises")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Theme.primaryLight)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+                .accessibilityIdentifier("dashboard.recentExercises.all")
+            }
             ForEach(exercises) { exercise in
                 NavigationLink(value: AppRoute.exerciseTrend(id: exercise.id, name: exercise.exerciseName)) {
-                    row(exercise)
+                    RecentExerciseRow(exercise: exercise)
                 }
                 .buttonStyle(.plain)
                 if exercise.id != exercises.last?.id { Divider() }
@@ -310,8 +325,13 @@ private struct RecentExercisesCard: View {
         .rookCard()
         .accessibilityIdentifier("dashboard.recentExercises")
     }
+}
 
-    private func row(_ exercise: DashboardModel.RecentExercise) -> some View {
+/// An exercise with its latest figure and change (Recent Exercises, All Exercises).
+struct RecentExerciseRow: View {
+    let exercise: DashboardModel.RecentExercise
+
+    var body: some View {
         HStack(spacing: Theme.Spacing.s) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(exercise.exerciseName)

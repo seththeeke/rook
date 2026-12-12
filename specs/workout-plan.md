@@ -181,6 +181,19 @@ count), with an empty state pointing at **+**, and swipe-to-delete (with confirm
 - **Models.** `PlanBuilderModel`, `PlanWorkoutEditorModel`, `PlanHeatmapModel`, `PlansListModel` and
   `PlanDetailModel` live in `RookFeatures/WorkoutPlans.swift`; the backend is `packages/lambdas/plans`.
 
+### Follow-ups (2026-12-12)
+
+- **One active plan at a time.** Plans may not overlap: create and edit return **409** with a message naming
+  the conflicting plan and its dates when any day of `[startDate, endDate]` (inclusive) is shared with another
+  of the user's plans. Adjacent plans (one ends the day before the next starts) are fine. The check reads the
+  user's plan headers before the write; two simultaneous saves from one account could both pass, which is
+  acceptable for a user's own data.
+- **Quick start "In plan".** New Workout's Quick start lists the active plan's workouts first (today's
+  scheduled ones first, then plan order), with the same row style plus an "In plan" tag and a subtitle of
+  "Today" or the schedule. Starting one copies its exercises and targets, like repeating a past workout.
+- **Dashboard.** Muscle Focus shows **View Plan** (opens the active plan's detail) when a plan covers today,
+  otherwise **Create Plan** (opens the plan builder). Both are behind `FeatureFlags.workoutPlans`.
+
 ## Out of scope (v1)
 
 - Following a plan: starting today's planned workout, reminders, calendar placement, adherence tracking.

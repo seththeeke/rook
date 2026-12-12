@@ -1,6 +1,6 @@
-# Workout Plans: Spec (DRAFT)
+# Workout Plans: Spec
 
-Status: **draft, not implemented.** Open questions are listed at the end. Builds on
+Status: **ready for development** (not implemented). Design questions resolved 2026-12-12 (P1–P6). Builds on
 [muscle-heatmap-spec.md](muscle-heatmap-spec.md) (heatmap math, endpoints, iOS components).
 
 ## Goal
@@ -13,7 +13,8 @@ live to show the coverage that schedule would produce.
 v1 scope:
 
 - Create a plan from the existing **+** (New Workout) screen.
-- View saved plans from the **Profile** screen (a list, then a read-only plan detail with its heatmap).
+- View saved plans from the **Profile** screen (a list, then a plan detail with its heatmap).
+- Edit a plan (from its detail screen) and delete a plan (swipe in the list, or from the detail screen) (P5).
 - Plans are not executed, tracked, or scheduled into the calendar. They don't create workout instances, affect
   metrics, goals, streaks, or the feed.
 
@@ -21,9 +22,9 @@ v1 scope:
 
 | Term | Meaning |
 |------|---------|
-| **Plan** | `name`, `startDate`, `endDate`, and 1–7 plan workouts. |
+| **Plan** | `name`, `startDate`, `endDate`, and one or more plan workouts (P6). |
 | **Plan workout** | A named workout (e.g. "Push") made of exercises (same shape as `WorkoutExercise`: exerciseId, modality, sets, reps, durationSeconds), plus a **schedule**. |
-| **Schedule** | Either **assigned days**: a set of weekdays (Mon–Sun), or **frequency**: N times per week (1–7) without fixed days. See open question Q2. |
+| **Schedule** | Either **assigned days**: a set of weekdays (Mon–Sun), or **frequency**: N times per week (1–7) without fixed days (P2). |
 | **Occurrence** | One simulated session of a plan workout on a specific date within the plan. |
 
 Dates are calendar day keys (`YYYY-MM-DD`) in the user's local calendar, like other day fields in the app, so a
@@ -74,9 +75,9 @@ interface PlanWorkout {            // child row, one per plan workout
 - It mirrors workout instances (`USER#<userId>` / `WORKOUT#…`), and the `PLAN#` prefix never collides with the
   `WORKOUT#` prefix the workout list queries use.
 
-Writes use `TransactWriteItems` (header + ≤ 7 children, well under the 100-item limit), so a plan is never
-half-saved. Replacing a plan's workouts (if editing is added) deletes and rewrites the children in the same
-transaction.
+Writes use `TransactWriteItems` (header + ≤ 45 children; see P6 for the ceiling), so a plan is never
+half-saved. Editing (P5) puts the header and every workout row and deletes rows for removed workouts, all in one
+transaction (≤ 1 + 45 + 45 items).
 
 ### Table safety (shared table)
 
@@ -108,8 +109,8 @@ weekly(m)   = T(m) / (30 / 7)
 score(m)    = min(100, round(100 × weekly(m) / WEEKLY_TARGET))
 ```
 
-- The window is always 30 days (the spec's fixed preview length), even for a shorter plan, so a 2-week plan
-  shows as lower coverage. This is deliberate: it matches the dashboard's 30-day reading (see Q4).
+- The window is always 30 days, even for a shorter plan, so a 2-week plan shows as lower coverage. This is
+  deliberate: it matches the dashboard's 30-day reading (P4).
 - New pure function `calculatePlanHeatmap(planWorkouts, catalog, startDate, endDate)` in the service, unit
   tested with worked examples (Push M/W/F + Pull T/Th over 30 days).
 
@@ -124,11 +125,12 @@ Mon/Wed/Fri dates, so `T(Middle Chest) = 39`, `weekly = 39 / 4.29 = 9.1` → sco
 | `POST /plans` | `plans` (new) | Create a plan (header + workouts) in one transaction. Returns the plan. |
 | `GET /plans` | `plans` | The user's plans (headers only, newest `startDate` first). |
 | `GET /plans/{planId}` | `plans` | One plan with its workouts. 404 if not the caller's. |
-| `DELETE /plans/{planId}` | `plans` | Delete a plan and its workouts (see Q5). |
+| `PUT /plans/{planId}` | `plans` | Replace a plan (header + all workouts) in one transaction; deletes removed workout rows (P5). |
+| `DELETE /plans/{planId}` | `plans` | Delete a plan and its workouts (P5). 404 if not the caller's. |
 
 - `POST /heatmap/plan` request: `{ startDate, endDate, workouts: [{ schedule, exercises: [...] }] }`; response
   `{ weeklyTarget, days: 30, sessionCount, muscles: [{ muscle, score, weeklySets }], unmappedExerciseIds }`.
-  Validation: 1–7 workouts, 1–50 exercises each, dates valid. Same debounce pattern as Review Workout.
+  Validation: 1–45 workouts (P6), 1–50 exercises each, dates valid. Same debounce pattern as Review Workout.
 - The saved plan detail screen also calls `POST /heatmap/plan` with the plan's content, so there is one
   calculation path and nothing about the heatmap is stored (D1 of the heatmap spec: weight/formula changes apply
   immediately).
@@ -145,9 +147,10 @@ weeks of training". It opens a plan builder flow:
 1. **Plan details**: name, start date (default today), end date (default start + 4 weeks).
 2. **Workouts**: a list of plan workouts with "Add workout". Each workout row shows its name, schedule chips
    (M T W T F S S) and exercise count. Adding or editing a workout:
-   - Name field; schedule picker (weekday toggles, or a frequency stepper; see Q2).
+   - Name field; schedule picker: a segmented "Days / Times per week" control, then weekday toggles or a 1–7 stepper (P2).
    - Exercises: reuse the manual builder's catalog search (`SelectExercisesView`) and the Review Workout row
-     editors (sets/reps/duration). Options to seed from a past workout or AI are open (Q3).
+     editors (sets/reps/duration), or "Start from a past workout" (reuses the past-workout picker) to prefill
+     them (P3). No AI in v1.
 3. **Coverage**: the 30-day `MuscleHeatmapView` under the workouts list, updated live (debounced) as workouts,
    schedules or exercises change, with the "i" sheet explaining the plan calculation and the same
    "not a recommendation" notice. A one-line summary: "13 sessions in the first 30 days".
@@ -157,8 +160,9 @@ The plan builder uses its own `PlanBuilderModel` (RookFeatures); it does not tou
 workout.
 
 **View (from Profile).** A "Workout Plans" card on the Profile screen lists plans (name, date range, workout
-count), with an empty state pointing at **+**. Tapping a plan opens a read-only **Plan detail**: dates, each
-workout with its schedule and exercises, and the 30-day heatmap.
+count), with an empty state pointing at **+**, and swipe-to-delete (with confirmation). Tapping a plan opens
+**Plan detail**: dates, each workout with its schedule and exercises, and the 30-day heatmap, with **Edit**
+(reopens the plan builder prefilled; Save replaces the plan) and **Delete plan** (confirmation) actions (P5).
 
 ## Out of scope (v1)
 
@@ -171,23 +175,30 @@ workout with its schedule and exercises, and the 30-day heatmap.
 
 - Calculation service: plan expansion (weekday counting across the window, frequency schedules, plans shorter
   than 30 days, end date cut-off), worked example above.
-- `plans` Lambda: validation, ownership (another user's planId → 404), transactional create, delete removes
-  children. Integration test file `11-plans.test.ts` (run with permission, against deployed API).
+- `plans` Lambda: validation, ownership (another user's planId → 404), transactional create, edit replaces
+  and removes dropped workouts, delete removes children. Integration test file `11-plans.test.ts` (run with permission, against deployed API).
 - iOS: `PlanBuilderModel` validation, debounce, save; decoding fixtures; Profile list empty/loaded/error states.
+
+## Decisions
+
+- **P1. Keys**: plans live under the user's partition: `PK USER#<userId>`, `SK PLAN#<planId>` (header) and
+  `PLAN#<planId>#WORKOUT#<nn>#<planWorkoutId>` (children). Confirmed 2026-12-12.
+- **P2. Schedules**: both types in v1: assigned weekdays (`{ type: 'days', days }`) and frequency
+  (`{ type: 'frequency', timesPerWeek }`). Frequency workouts count fractional sessions in the heatmap
+  (`timesPerWeek × window days / 7`) and show as "3× per week" (no day chips) in the UI.
+- **P3. Composing workouts**: manual catalog picker, plus "Start from a past workout" to prefill a plan workout's
+  exercises (and name, from the workout title). No AI in v1.
+- **P4. Heatmap window**: always the first 30 days from the start date, clipped to the end date, scored as mean
+  weekly weighted sets over 30/7 weeks against 10 sets/week (so plans shorter than 30 days show lower coverage).
+- **P5. Lifecycle**: create, view, **edit and delete** in v1. Edit reopens the plan builder prefilled; saving
+  replaces the header and all workout rows in one transaction. Delete removes the header and children.
+- **P6. Limits**: **no product limit on workouts per plan**: multiple workouts on the same day (two-a-days,
+  a separate cardio session alongside a lift) are allowed and simply add together in the heatmap. A
+  **technical ceiling of 45 workouts** keeps every save one atomic transaction (edit worst case
+  1 header + 45 puts + 45 deletes ≤ 100 items); it is a safeguard, not surfaced as a product rule.
+  1–50 exercises per workout; plan length ≤ 1 year (end ≤ start + 365 days); start dates in the past are allowed;
+  plan name 1–60 chars, workout name 1–40 chars; unlimited plans per user (listed newest start date first).
 
 ## Open questions
 
-1. **Key design**: OK with `PK USER#<userId>` / `SK PLAN#<planId>[#WORKOUT#…]` instead of `PK PLAN#<planId>`
-   (reasons above)?
-2. **Schedule types**: support both assigned weekdays and "N times per week", or only assigned weekdays in v1?
-   (Frequency is fractional in the heatmap and has no dates to show.)
-3. **Composing plan workouts**: manual catalog picker only, or also "copy from a past workout" and AI
-   generation in v1?
-4. **Heatmap window**: always the first 30 days from the start date (recommended), or the plan's full length
-   normalized per week, or a 30/60/90 picker like the dashboard?
-5. **Lifecycle**: v1 is create + view. Should plans also be **editable** and **deletable** in v1? (Delete is
-   cheap to add; editing reuses the builder.)
-6. **Limits**: max 7 workouts per plan, 50 exercises per workout, plan length ≤ 1 year, number of plans per
-   user unlimited?
-7. **Overlapping workouts**: allow two plan workouts on the same weekday (e.g. a cardio finisher alongside
-   Legs)? Recommended: yes, they simply add together.
+None. All resolved (see Decisions).

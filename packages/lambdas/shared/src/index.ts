@@ -9,3 +9,4 @@ export * from './feedFanout';
 export * from './catalogQuery';
 export * from './accountDeletion';
 export * from './exerciseSessions';
+export * from './plans';

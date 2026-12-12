@@ -248,3 +248,88 @@ export interface DashboardHeatmapResponse {
   weeklyTarget: number;
   ranges: Record<string, HeatmapRange>;
 }
+
+// ---------- Workout plans (specs/workout-plan.md) ----------
+
+export type Weekday = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
+export const WEEKDAYS: readonly Weekday[] = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
+
+/** Assigned weekdays, or N times per week with no fixed days (P2). */
+export type PlanSchedule =
+  | { type: 'days'; days: Weekday[] }
+  | { type: 'frequency'; timesPerWeek: number };
+
+export interface PlanExercise {
+  exerciseId: string;
+  exerciseName: string;
+  modality: string;
+  sets?: number;
+  reps?: number;
+  durationSeconds?: number;
+  orderIndex: number;
+}
+
+/**
+ * Plan header row: PK `USER#<userId>`, SK `PLAN#<planId>`. Deliberately has no `userId`, `status`,
+ * `completedAt`, `muscleGroup` or `equipmentPrimary` so the workouts table's stream processor and GSIs
+ * never see it (spec, "Table safety").
+ */
+export interface WorkoutPlanItem {
+  PK: string;
+  SK: string;
+  planId: string;
+  ownerId: string;
+  name: string;
+  /** Day keys (YYYY-MM-DD), inclusive. */
+  startDate: string;
+  endDate: string;
+  workoutCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** Plan workout row: PK `USER#<userId>`, SK `PLAN#<planId>#WORKOUT#<nn>#<planWorkoutId>`. */
+export interface PlanWorkoutItem {
+  PK: string;
+  SK: string;
+  planId: string;
+  planWorkoutId: string;
+  orderIndex: number;
+  name: string;
+  schedule: PlanSchedule;
+  exercises: PlanExercise[];
+}
+
+export interface PlanWorkout {
+  planWorkoutId: string;
+  orderIndex: number;
+  name: string;
+  schedule: PlanSchedule;
+  exercises: PlanExercise[];
+}
+
+/** GET /plans item. */
+export interface WorkoutPlanSummary {
+  planId: string;
+  name: string;
+  startDate: string;
+  endDate: string;
+  workoutCount: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** GET /plans/{planId}, POST /plans and PUT /plans/{planId} response. */
+export interface WorkoutPlan extends WorkoutPlanSummary {
+  workouts: PlanWorkout[];
+}
+
+/** POST /heatmap/plan response: the plan's first 30 days. */
+export interface PlanHeatmapResponse {
+  days: number;
+  weeklyTarget: number;
+  /** Simulated sessions in the window (fractional with frequency schedules). */
+  sessionCount: number;
+  muscles: (HeatmapMuscleScore & { weeklySets: number })[];
+  unmappedExerciseIds: string[];
+}

@@ -219,6 +219,17 @@ export class RookStack extends cdk.Stack {
     });
     tables.workoutsTable.grantReadData(heatmapLambda);
 
+    // Workout plans (specs/workout-plan.md): rows live in the workouts table under USER#<id> / PLAN#<planId>.
+    const plansLambda = new NodejsFunction(this, 'PlansLambda', {
+      entry: path.join(__dirname, '../../lambdas/plans/src/index.ts'),
+      handler: 'handler',
+      runtime: lambda.Runtime.NODEJS_20_X,
+      memorySize: 256,
+      timeout: cdk.Duration.seconds(10),
+      environment: { WORKOUTS_TABLE: tables.workoutsTable.tableName },
+    });
+    tables.workoutsTable.grantReadWriteData(plansLambda);
+
     const goalsLambda = new NodejsFunction(this, 'GoalsLambda', {
       entry: path.join(__dirname, '../../lambdas/goals/src/index.ts'),
       handler: 'handler',
@@ -334,6 +345,12 @@ export class RookStack extends cdk.Stack {
     api.addRoute(apigwv2.HttpMethod.GET, '/metrics/me/exercises/{exerciseId}/sessions', metricsLambda, true);
     api.addRoute(apigwv2.HttpMethod.GET, '/heatmap/me', heatmapLambda, true);
     api.addRoute(apigwv2.HttpMethod.POST, '/heatmap/workout', heatmapLambda, true);
+    api.addRoute(apigwv2.HttpMethod.POST, '/heatmap/plan', heatmapLambda, true);
+    api.addRoute(apigwv2.HttpMethod.GET, '/plans', plansLambda, true);
+    api.addRoute(apigwv2.HttpMethod.POST, '/plans', plansLambda, true);
+    api.addRoute(apigwv2.HttpMethod.GET, '/plans/{planId}', plansLambda, true);
+    api.addRoute(apigwv2.HttpMethod.PUT, '/plans/{planId}', plansLambda, true);
+    api.addRoute(apigwv2.HttpMethod.DELETE, '/plans/{planId}', plansLambda, true);
     api.addRoute(apigwv2.HttpMethod.GET, '/goals/me', goalsLambda, true);
     api.addRoute(apigwv2.HttpMethod.POST, '/goals/me', goalsLambda, true);
     api.addRoute(apigwv2.HttpMethod.POST, '/goals/me/suggest', goalsAiLambda, true);

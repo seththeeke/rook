@@ -6,6 +6,8 @@
  *   L(W, m)     Σ S(x) × w(e_x, m)                         load of muscle m in workout W
  *   workout     score = min(100, round(100 × L / SESSION_TARGET))
  *   window D    weekly = Σ_W L(W, m) / (D / 7); score = min(100, round(100 × weekly / WEEKLY_TARGET))
+ *   plan        first PLAN_WINDOW_DAYS of the plan, each workout × its occurrences, scored like window D = 30
+ *               (specs/workout-plan.md, "Heatmap: 30-day plan coverage")
  */
 import {
   ExerciseModality,
@@ -13,6 +15,10 @@ import {
   type MuscleTarget,
   type DashboardHeatmapResponse,
   type HeatmapRange,
+  parseDayKey,
+  type PlanHeatmapResponse,
+  type PlanSchedule,
+  type Weekday,
   type WorkoutHeatmapResponse,
 } from '@rook/shared';
 
@@ -150,6 +156,82 @@ export function calculateDashboardHeatmap(
   const ranges: Record<string, HeatmapRange> = {};
   for (const days of HEATMAP_RANGES) ranges[String(days)] = calculateRange(workouts, catalog, days, now);
   return { generatedAt: now.toISOString(), weeklyTarget: WEEKLY_TARGET, ranges };
+}
+
+/** A plan's coverage preview always spans its first 30 days (workout-plan spec P4). */
+export const PLAN_WINDOW_DAYS = 30;
+export { parseDayKey };
+
+export interface PlanWorkoutInput {
+  schedule: PlanSchedule;
+  exercises: HeatmapExerciseInput[];
+}
+
+const WEEKDAY_BY_UTC_DAY: Weekday[] = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+
+/** Days in the preview window: the first 30 days of the plan, cut off by its (inclusive) end date. */
+export function planWindowLength(startDate: string, endDate: string): number {
+  const start = parseDayKey(startDate);
+  const end = parseDayKey(endDate);
+  if (!start || !end || end < start) return 0;
+  const planDays = Math.round((end.getTime() - start.getTime()) / DAY_MS) + 1;
+  return Math.min(PLAN_WINDOW_DAYS, planDays);
+}
+
+/** Sessions of one plan workout in the window: matching weekdays, or timesPerWeek × weeks (fractional). */
+export function occurrences(schedule: PlanSchedule, startDate: string, windowDays: number): number {
+  if (windowDays <= 0) return 0;
+  if (schedule.type === 'frequency') return nonNegative(schedule.timesPerWeek) * (windowDays / 7);
+  const start = parseDayKey(startDate);
+  if (!start) return 0;
+  const days = new Set(schedule.days);
+  let count = 0;
+  for (let i = 0; i < windowDays; i++) {
+    const weekday = WEEKDAY_BY_UTC_DAY[new Date(start.getTime() + i * DAY_MS).getUTCDay()];
+    if (days.has(weekday)) count += 1;
+  }
+  return count;
+}
+
+/** 30-day coverage heatmap of a plan (draft or saved). */
+export function calculatePlanHeatmap(
+  workouts: PlanWorkoutInput[],
+  catalog: CatalogLookup,
+  startDate: string,
+  endDate: string
+): PlanHeatmapResponse {
+  const windowDays = planWindowLength(startDate, endDate);
+  const total: MuscleLoad = new Map();
+  let sessionCount = 0;
+  for (const workout of workouts) {
+    const n = occurrences(workout.schedule, startDate, windowDays);
+    if (n <= 0) continue;
+    sessionCount += n;
+    for (const [muscle, sets] of workoutLoad(workout.exercises, catalog)) {
+      total.set(muscle, (total.get(muscle) ?? 0) + n * sets);
+    }
+  }
+  const weeks = PLAN_WINDOW_DAYS / 7;
+  const muscles = [...total.entries()]
+    .map(([muscle, sets]) => {
+      const weekly = sets / weeks;
+      return { muscle, score: scoreAgainst(weekly, WEEKLY_TARGET), weeklySets: round2(weekly) };
+    })
+    .filter((m) => m.score > 0)
+    .sort(byScoreThenName);
+  const unmapped = new Set<string>();
+  for (const workout of workouts) {
+    for (const exercise of workout.exercises) {
+      if (catalog.get(exercise.exerciseId)?.muscleTargets === undefined) unmapped.add(exercise.exerciseId);
+    }
+  }
+  return {
+    days: PLAN_WINDOW_DAYS,
+    weeklyTarget: WEEKLY_TARGET,
+    sessionCount: Math.round(sessionCount * 10) / 10,
+    muscles,
+    unmappedExerciseIds: [...unmapped],
+  };
 }
 
 function nonNegative(n: number): number {

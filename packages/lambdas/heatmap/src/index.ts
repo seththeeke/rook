@@ -9,10 +9,13 @@ import { loadCatalog } from './catalog';
 import {
   HEATMAP_RANGES,
   calculateDashboardHeatmap,
+  calculatePlanHeatmap,
   calculateWorkoutHeatmap,
   type HeatmapExerciseInput,
   type HeatmapWorkoutInput,
+  type PlanWorkoutInput,
 } from './heatmap-calculation-service';
+import { MAX_PLAN_WORKOUTS, parseSchedule, validatePlanDates } from '@rook/shared';
 
 const MAX_EXERCISES = 50;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -38,6 +41,13 @@ export const handler = async (
       if (typeof parsed === 'string') return res.badRequest(parsed);
       const catalog = await loadCatalog(parsed.map((e) => e.exerciseId));
       return res.ok(calculateWorkoutHeatmap(parsed, catalog));
+    }
+
+    if (method === 'POST' && path === '/heatmap/plan') {
+      const parsed = parsePlanBody(event.body, event.isBase64Encoded);
+      if (typeof parsed === 'string') return res.badRequest(parsed);
+      const catalog = await loadCatalog(parsed.workouts.flatMap((w) => w.exercises.map((e) => e.exerciseId)));
+      return res.ok(calculatePlanHeatmap(parsed.workouts, catalog, parsed.startDate, parsed.endDate));
     }
 
     return res.notFound('Route');
@@ -75,37 +85,34 @@ async function completedWorkoutsSince(userId: string, days: number, now: Date): 
   return workouts;
 }
 
-/** Validates the POST body; returns the exercises or an error message. */
-export function parseWorkoutBody(
-  body: string | undefined,
-  isBase64Encoded?: boolean
-): HeatmapExerciseInput[] | string {
+function parseJson(body: string | undefined, isBase64Encoded?: boolean): unknown | string {
   if (!body) return 'Request body is required';
-  let json: unknown;
   try {
-    json = JSON.parse(isBase64Encoded ? Buffer.from(body, 'base64').toString('utf8') : body);
+    return JSON.parse(isBase64Encoded ? Buffer.from(body, 'base64').toString('utf8') : body);
   } catch {
     return 'Request body must be valid JSON';
   }
-  const exercises = (json as { exercises?: unknown } | null)?.exercises;
-  if (!Array.isArray(exercises)) return 'exercises must be an array';
-  if (exercises.length > MAX_EXERCISES) return `exercises may contain at most ${MAX_EXERCISES} items`;
+}
 
+/** Validates an exercises array; `label` prefixes error messages (e.g. "workouts[0].exercises"). */
+function parseExercises(exercises: unknown, label: string): HeatmapExerciseInput[] | string {
+  if (!Array.isArray(exercises)) return `${label} must be an array`;
+  if (exercises.length > MAX_EXERCISES) return `${label} may contain at most ${MAX_EXERCISES} items`;
   const out: HeatmapExerciseInput[] = [];
   for (const [i, raw] of exercises.entries()) {
-    if (typeof raw !== 'object' || raw === null) return `exercises[${i}] must be an object`;
+    if (typeof raw !== 'object' || raw === null) return `${label}[${i}] must be an object`;
     const e = raw as Record<string, unknown>;
     if (typeof e.exerciseId !== 'string' || e.exerciseId.trim() === '') {
-      return `exercises[${i}].exerciseId is required`;
+      return `${label}[${i}].exerciseId is required`;
     }
     for (const field of ['sets', 'reps', 'durationSeconds'] as const) {
       const v = e[field];
       if (v != null && (typeof v !== 'number' || !Number.isFinite(v) || v < 0)) {
-        return `exercises[${i}].${field} must be a non-negative number`;
+        return `${label}[${i}].${field} must be a non-negative number`;
       }
     }
-    if (e.modality != null && typeof e.modality !== 'string') return `exercises[${i}].modality must be a string`;
-    if (e.skipped != null && typeof e.skipped !== 'boolean') return `exercises[${i}].skipped must be a boolean`;
+    if (e.modality != null && typeof e.modality !== 'string') return `${label}[${i}].modality must be a string`;
+    if (e.skipped != null && typeof e.skipped !== 'boolean') return `${label}[${i}].skipped must be a boolean`;
     out.push({
       exerciseId: e.exerciseId,
       modality: e.modality as string | null | undefined,
@@ -116,4 +123,39 @@ export function parseWorkoutBody(
     });
   }
   return out;
+}
+
+/** Validates the POST /heatmap/workout body; returns the exercises or an error message. */
+export function parseWorkoutBody(
+  body: string | undefined,
+  isBase64Encoded?: boolean
+): HeatmapExerciseInput[] | string {
+  const json = parseJson(body, isBase64Encoded);
+  if (typeof json === 'string') return json;
+  return parseExercises((json as { exercises?: unknown } | null)?.exercises, 'exercises');
+}
+
+/** Validates the POST /heatmap/plan body (a draft or saved plan; names are not needed). */
+export function parsePlanBody(
+  body: string | undefined,
+  isBase64Encoded?: boolean
+): { startDate: string; endDate: string; workouts: PlanWorkoutInput[] } | string {
+  const json = parseJson(body, isBase64Encoded);
+  if (typeof json === 'string') return json;
+  const b = (json ?? {}) as Record<string, unknown>;
+  const dateError = validatePlanDates(b.startDate, b.endDate);
+  if (dateError) return dateError;
+  if (!Array.isArray(b.workouts)) return 'workouts must be an array';
+  if (b.workouts.length > MAX_PLAN_WORKOUTS) return `workouts may contain at most ${MAX_PLAN_WORKOUTS} items`;
+  const workouts: PlanWorkoutInput[] = [];
+  for (const [i, raw] of b.workouts.entries()) {
+    const w = raw as Record<string, unknown> | null;
+    if (typeof w !== 'object' || w === null) return `workouts[${i}] must be an object`;
+    const schedule = parseSchedule(w.schedule, `workouts[${i}].schedule`);
+    if (typeof schedule === 'string') return schedule;
+    const exercises = parseExercises(w.exercises, `workouts[${i}].exercises`);
+    if (typeof exercises === 'string') return exercises;
+    workouts.push({ schedule, exercises });
+  }
+  return { startDate: b.startDate as string, endDate: b.endDate as string, workouts };
 }
